@@ -1,5 +1,7 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using CineVerse.EntityLayer.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 {
@@ -7,16 +9,36 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
     public class AdminMovieController : Controller
     {
         private readonly IMovieService _movieService;
+        private readonly IGenreService _genreService;
 
-        public AdminMovieController(IMovieService movieService)
+        public AdminMovieController(IMovieService movieService, IGenreService genreService)
         {
             _movieService = movieService;
+            _genreService = genreService;
         }
 
         public IActionResult MovieList()
         {
             var values = _movieService.TGetAll();
             return View(values);
+        }
+        [HttpGet]
+        public IActionResult CreateMovie()
+        {
+            List<SelectListItem> genre = (from x in _genreService.TGetAll()
+                                          select new SelectListItem
+                                          {
+                                              Text = x.GenreTitle,
+                                              Value = x.GenreId.ToString()
+                                          }).ToList();
+            ViewBag.Genres = genre;
+            return View();
+        }
+        [HttpPost]
+        public IActionResult CreateMovie(Movie movie)
+        {
+            _movieService.TInsert(movie);
+            return RedirectToAction("MovieList");
         }
     }
 }

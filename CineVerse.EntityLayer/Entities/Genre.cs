@@ -6,5 +6,6 @@
         public string GenreTitle { get; set; }
         public string GenreIcon { get; set; }
         public bool GenreStatus { get; set; } = true;
+        public List<Movie> Movies { get; set; }
     }
 }

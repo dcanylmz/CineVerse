@@ -114,6 +114,9 @@ namespace CineVerse.DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MovieId"));
 
+                    b.Property<int?>("GenreId")
+                        .HasColumnType("int");
+
                     b.Property<string>("MovieAgeRating")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -197,6 +200,8 @@ namespace CineVerse.DataAccessLayer.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("MovieId");
+
+                    b.HasIndex("GenreId");
 
                     b.ToTable("Movies");
                 });
@@ -283,6 +288,15 @@ namespace CineVerse.DataAccessLayer.Migrations
                     b.ToTable("Reviews");
                 });
 
+            modelBuilder.Entity("CineVerse.EntityLayer.Entities.Movie", b =>
+                {
+                    b.HasOne("CineVerse.EntityLayer.Entities.Genre", "Genre")
+                        .WithMany("Movies")
+                        .HasForeignKey("GenreId");
+
+                    b.Navigation("Genre");
+                });
+
             modelBuilder.Entity("CineVerse.EntityLayer.Entities.MovieActor", b =>
                 {
                     b.HasOne("CineVerse.EntityLayer.Entities.Actor", "Actor")
@@ -324,6 +338,11 @@ namespace CineVerse.DataAccessLayer.Migrations
             modelBuilder.Entity("CineVerse.EntityLayer.Entities.Actor", b =>
                 {
                     b.Navigation("MovieActors");
+                });
+
+            modelBuilder.Entity("CineVerse.EntityLayer.Entities.Genre", b =>
+                {
+                    b.Navigation("Movies");
                 });
 #pragma warning restore 612, 618
         }
