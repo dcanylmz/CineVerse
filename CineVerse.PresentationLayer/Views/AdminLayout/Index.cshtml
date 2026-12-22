@@ -32,7 +32,7 @@
 
     <!-- AdminSidebarComponent START -->
     @await Component.InvokeAsync("_AdminLayoutSidebarComponentPartial")
-    @await Component.InvokeAsync("_AdminLayoutNavbarComponentPartial")
+    
 
     <!-- AdminSidebarComponent END -->
 
@@ -42,9 +42,6 @@
         @await Component.InvokeAsync("_AdminLayoutNavbarComponentPartial")
 
         <!-- AdminNavbarComponent END -->
-
-
-
         @RenderBody();
 
 

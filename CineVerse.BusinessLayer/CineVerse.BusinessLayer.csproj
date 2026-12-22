@@ -14,7 +14,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CineVerse.DataAccessLayer\CineVerse.DataAccessLayer.csproj" />
-    <ProjectReference Include="..\CineVerse.PresentationLayer\CineVerse.PresentationLayer.csproj" />
   </ItemGroup>
 
 </Project>
