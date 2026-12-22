@@ -128,11 +128,9 @@ namespace CineVerse.DataAccessLayer.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("MovieCountry")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MovieCoverImageUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("MovieCreatedDate")
@@ -155,11 +153,9 @@ namespace CineVerse.DataAccessLayer.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("MovieLanguage")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MovieOriginalTitle")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MoviePosterUrl")
@@ -174,14 +170,12 @@ namespace CineVerse.DataAccessLayer.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("MovieSlug")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("MovieStatus")
                         .HasColumnType("bit");
 
                     b.Property<string>("MovieTagline")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MovieTitle")
@@ -189,11 +183,9 @@ namespace CineVerse.DataAccessLayer.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MovieTrailerUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MovieVideoUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("MovieViewCount")

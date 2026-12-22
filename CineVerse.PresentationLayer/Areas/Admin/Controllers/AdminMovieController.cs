@@ -58,7 +58,13 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                                           }).ToList();
             ViewBag.Genres = genre;
             var values = _movieService.TGetById(id);
-            return View();
+            return View(values);
+        }
+        [HttpPost]
+        public IActionResult UpdateMovie(Movie movie)
+        {
+            _movieService.TUpdate(movie);
+            return RedirectToAction("MovieList");
         }
     }
 }
