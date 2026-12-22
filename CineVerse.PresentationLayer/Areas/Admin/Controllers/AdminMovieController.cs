@@ -40,5 +40,25 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             _movieService.TInsert(movie);
             return RedirectToAction("MovieList");
         }
+
+        public IActionResult DeleteMovie(int id)
+        {
+            var value = _movieService.TGetById(id);
+            _movieService.TDelete(value);
+            return RedirectToAction("MovieList");
+        }
+        [HttpGet]
+        public IActionResult UpdateMovie(int id)
+        {
+            List<SelectListItem> genre = (from x in _genreService.TGetAll()
+                                          select new SelectListItem
+                                          {
+                                              Text = x.GenreTitle,
+                                              Value = x.GenreId.ToString()
+                                          }).ToList();
+            ViewBag.Genres = genre;
+            var values = _movieService.TGetById(id);
+            return View();
+        }
     }
 }
