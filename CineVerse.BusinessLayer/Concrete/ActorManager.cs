@@ -17,7 +17,7 @@ namespace CineVerse.BusinessLayer.Concrete
             _actorDal = actorDal;
         }
 
-        public List<Actor> GetListByFilter(Expression<Func<Actor, bool>> filter)
+        public List<Actor> TGetListByFilter(Expression<Func<Actor, bool>> filter)
         {
             throw new NotImplementedException();
         }

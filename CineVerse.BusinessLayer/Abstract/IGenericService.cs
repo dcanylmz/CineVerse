@@ -9,7 +9,7 @@ namespace CineVerse.BusinessLayer.Abstract
         void TDelete(T entity);
         List<T> TGetAll();
         T TGetById(int id);
-        List<T> GetListByFilter(Expression<Func<T, bool>> filter);
+        List<T> TGetListByFilter(Expression<Func<T, bool>> filter);
 
     }
 }

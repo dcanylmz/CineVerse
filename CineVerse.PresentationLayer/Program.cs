@@ -1,11 +1,4 @@
-using CineVerse.BusinessLayer.Abstract;
-using CineVerse.BusinessLayer.Concrete;
-using CineVerse.BusinessLayer.ValidationRules;
-using CineVerse.DataAccessLayer.Abstract;
-using CineVerse.DataAccessLayer.Context;
-using CineVerse.DataAccessLayer.EntityFramework;
-using CineVerse.EntityLayer.Entities;
-using FluentValidation;
+using CineVerse.BusinessLayer.Containers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,14 +7,10 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
 });
-builder.Services.AddDbContext<CineverseContext>();
-builder.Services.AddScoped<IGenreService, GenreManager>();
-builder.Services.AddScoped<IMovieService, MovieManager>();
 
-builder.Services.AddScoped<IGenreDal, EfGenreDal>();
-builder.Services.AddScoped<IMovieDal, EfMovieDal>();
+builder.Services.AddCineVerseServices();
 
-builder.Services.AddScoped<IValidator<Genre>, CategoryValidator>();
+
 
 var app = builder.Build();
 

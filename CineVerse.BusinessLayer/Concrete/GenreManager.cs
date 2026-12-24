@@ -20,7 +20,7 @@ namespace CineVerse.BusinessLayer.Concrete
             _validator = validator;
         }
 
-        public List<Genre> GetListByFilter(Expression<Func<Genre, bool>> filter)
+        public List<Genre> TGetListByFilter(Expression<Func<Genre, bool>> filter)
         {
             throw new NotImplementedException();
         }

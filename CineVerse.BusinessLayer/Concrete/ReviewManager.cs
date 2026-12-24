@@ -14,7 +14,7 @@ namespace CineVerse.BusinessLayer.Concrete
             _reviewDal = reviewDal;
         }
 
-        public List<Review> GetListByFilter(Expression<Func<Review, bool>> filter)
+        public List<Review> TGetListByFilter(Expression<Func<Review, bool>> filter)
         {
             throw new NotImplementedException();
         }

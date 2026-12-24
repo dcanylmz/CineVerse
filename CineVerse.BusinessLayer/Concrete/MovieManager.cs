@@ -1,4 +1,5 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using CineVerse.BusinessLayer.Helpers;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
@@ -15,7 +16,7 @@ namespace CineVerse.BusinessLayer.Concrete
             _movieDal = movieDal;
         }
 
-        public List<Movie> GetListByFilter(Expression<Func<Movie, bool>> filter)
+        public List<Movie> TGetListByFilter(Expression<Func<Movie, bool>> filter)
         {
             return _movieDal.GetListByFilter(filter);
         }
@@ -42,6 +43,7 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TInsert(Movie entity)
         {
+            entity.MovieSlug = SlugHelper.GenerateSlug(entity.MovieTitle);
             _movieDal.Insert(entity);
         }
 
