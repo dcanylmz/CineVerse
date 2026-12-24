@@ -7,5 +7,8 @@ namespace CineVerse.BusinessLayer.Abstract
 {
     public interface IMovieService : IGenericService<Movie>
     {
+        public List<Movie> TGetAllMoviesWithGenres();
+
+
     }
 }

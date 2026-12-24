@@ -1,5 +1,6 @@
 ﻿using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.DataAccessLayer.Context;
+using System.Linq.Expressions;
 
 namespace CineVerse.DataAccessLayer.Repositories
 {
@@ -26,6 +27,12 @@ namespace CineVerse.DataAccessLayer.Repositories
         public T GetById(int id)
         {
             return _context.Set<T>().Find(id);
+        }
+
+        public List<T> GetListByFilter(Expression<Func<T, bool>> filter)
+        {
+            return _context.Set<T>().Where(filter).ToList();
+           
         }
 
         public void Insert(T entity)

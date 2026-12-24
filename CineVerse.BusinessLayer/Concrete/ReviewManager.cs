@@ -1,6 +1,7 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
+using System.Linq.Expressions;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -11,6 +12,11 @@ namespace CineVerse.BusinessLayer.Concrete
         public ReviewManager(IReviewDal reviewDal)
         {
             _reviewDal = reviewDal;
+        }
+
+        public List<Review> GetListByFilter(Expression<Func<Review, bool>> filter)
+        {
+            throw new NotImplementedException();
         }
 
         public void TDelete(Review entity)

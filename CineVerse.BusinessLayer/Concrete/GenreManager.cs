@@ -4,6 +4,7 @@ using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 
 namespace CineVerse.BusinessLayer.Concrete
@@ -19,9 +20,13 @@ namespace CineVerse.BusinessLayer.Concrete
             _validator = validator;
         }
 
+        public List<Genre> GetListByFilter(Expression<Func<Genre, bool>> filter)
+        {
+            throw new NotImplementedException();
+        }
+
         public void TDelete(Genre entity)
         {
-            _genreDal.Delete(entity);
             _genreDal.Delete(entity);
         }
 

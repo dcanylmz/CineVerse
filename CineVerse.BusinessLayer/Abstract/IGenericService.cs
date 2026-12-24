@@ -1,4 +1,6 @@
-﻿namespace CineVerse.BusinessLayer.Abstract
+﻿using System.Linq.Expressions;
+
+namespace CineVerse.BusinessLayer.Abstract
 {
     public interface IGenericService<T> where T : class
     {
@@ -7,5 +9,7 @@
         void TDelete(T entity);
         List<T> TGetAll();
         T TGetById(int id);
+        List<T> GetListByFilter(Expression<Func<T, bool>> filter);
+
     }
 }

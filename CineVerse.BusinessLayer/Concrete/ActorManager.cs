@@ -3,6 +3,7 @@ using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text;
 
 namespace CineVerse.BusinessLayer.Concrete
@@ -14,6 +15,11 @@ namespace CineVerse.BusinessLayer.Concrete
         public ActorManager(IActorDal actorDal)
         {
             _actorDal = actorDal;
+        }
+
+        public List<Actor> GetListByFilter(Expression<Func<Actor, bool>> filter)
+        {
+            throw new NotImplementedException();
         }
 
         public void TDelete(Actor entity)
