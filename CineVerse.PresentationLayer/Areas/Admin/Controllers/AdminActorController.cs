@@ -29,7 +29,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult CreateActor()
         {
-            return View();
+            return View(new Actor { ActorStatus = true });
         }
         [HttpPost]
         public IActionResult CreateActor(Actor actor)
@@ -45,9 +45,37 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                 {
                     ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
                 }
-                return View(new Actor { ActorStatus = true });
+                return View(actor);
             }
 
+        }
+
+        [HttpGet]
+        public IActionResult UpdateActor(int id)
+        {
+            var value = _actorService.TGetById(id);
+            if (value == null)
+            {
+                return RedirectToAction("ActorList");
+            }
+            return View(value);
+        }
+        [HttpPost]
+        public IActionResult UpdateActor(Actor actor)
+        {
+            try
+            {
+                _actorService.TUpdate(actor);
+                return RedirectToAction("ActorList");
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(actor);
+            }
         }
     }
 }
