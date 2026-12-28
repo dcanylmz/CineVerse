@@ -558,6 +558,7 @@
                                                 data-edit-url="/Admin/AdminMovie/UpdateMovie/@item.MovieId">
                                             <i class="bi bi-eye"></i>
                                         </button>
+                                        <a class="row-action row-action--view" asp-controller="AdminMovieActor" asp-action="CastList" asp-route-id="@item.MovieId" title="Kadro"><i class="bi bi-people"></i></a>
                                         <a class="row-action row-action--edit" href="/Admin/AdminMovie/UpdateMovie/@item.MovieId"
                                            title="Düzenle" aria-label="@item.MovieTitle filmini düzenle"><i class="bi bi-pencil-square"></i></a>
                                         <a class="row-action row-action--delete" href="/Admin/AdminMovie/DeleteMovie/@item.MovieId"

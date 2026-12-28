@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 {
+    [Area("Admin")]
     public class AdminMovieActorController : Controller
     {
         private readonly IMovieActorService _movieActorService;
@@ -15,9 +16,23 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             _movieActorService = movieActorService;
         }
 
-        public IActionResult MovieActorList()
+        public IActionResult CastList(int id)      
         {
-            return View();
+            var movie = _movieService.TGetById(id);
+            if (movie == null)
+            {
+                return RedirectToAction("MovieList", "AdminMovie");
+            }
+
+            ViewBag.Movie = movie;
+            return View(_movieActorService.TGetCastByMovieId(id));
+        }
+
+        public IActionResult DeleteCast(int id)    
+        {
+            var value = _movieService.TGetById(id);
+            _movieService.TDelete(value);
+            return RedirectToAction("CastList", new { id = value.MovieId });
         }
     }
 }
