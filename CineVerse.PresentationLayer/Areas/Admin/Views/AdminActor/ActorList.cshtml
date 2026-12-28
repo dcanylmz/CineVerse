@@ -1,0 +1,72 @@
+﻿@model List<CineVerse.EntityLayer.Entities.Actor>
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<main class="admin-content" id="adminContent">
+
+    <section class="page-header">
+        <div>
+            <h1>Oyuncu Yönetimi</h1>
+            <p>Toplam @Model.Count oyuncu</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn ad-btn--primary" asp-action="CreateActor"><i class="bi bi-plus-lg"></i>Yeni Oyuncu Ekle</a>
+        </div>
+    </section>
+
+    <section class="ad-card table-card">
+        <div class="table-wrap">
+            @if (Model.Any())
+            {
+                <table class="ad-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>Oyuncu</th>
+                            <th>Uyruk</th>
+                            <th>Doğum Tarihi</th>
+                            <th class="col-status">Durum</th>
+                            <th class="col-actions">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="col-id"><span class="id-chip">#@item.ActorId</span></td>
+                                <td>@item.ActorName @item.ActorSurname</td>
+                                <td>@item.ActorNationality</td>
+                                <td>@(item.ActorBirthDate?.ToString("dd.MM.yyyy") ?? "-")</td>
+                                <td class="col-status">
+                                    @if (item.ActorStatus)
+                                    {
+                                        <span class="status-badge status-badge--active">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-badge--inactive">Pasif</span>
+                                    }
+                                </td>
+                                <td class="col-actions">
+                                    <div class="row-actions">
+                                        <a class="row-action row-action--edit" asp-action="UpdateActor" asp-route-id="@item.ActorId" title="Düzenle"><i class="bi bi-pencil-square"></i></a>
+                                        <a class="row-action row-action--delete" asp-action="DeleteActor" asp-route-id="@item.ActorId" title="Sil" onclick="return confirm('Bu oyuncu silinsin mi?');"><i class="bi bi-trash3"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-state__icon"><i class="bi bi-person-video2"></i></div>
+                    <h3>Henüz oyuncu yok</h3>
+                    <p>İlk oyuncuyu ekleyerek başlayın.</p>
+                </div>
+            }
+        </div>
+    </section>
+</main>

@@ -28,7 +28,9 @@
                 <li>
                     <a class="side-link @(current == "AdminCategory" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminCategory" asp-action="CategoryList" data-nav-item="Kategoriler"><i class="bi bi-tags"></i><span class="side-link__label">Kategoriler</span></a>
                 </li>
-                <li><a class="side-link" href="admin-actors.html" data-nav-item="Actors"><i class="bi bi-person-video2"></i><span class="side-link__label">Actors</span></a></li>
+                <li>
+                    <a class="side-link @(current == "AdminActor" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminActor" asp-action="ActorList" data-nav-item="Aktorler"><i class="bi bi-person-video2"></i><span class="side-link__label">Aktorler</span></a>
+                </li>
             </ul>
         </div>
         <div class="nav-group">

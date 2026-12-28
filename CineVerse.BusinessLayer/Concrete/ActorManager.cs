@@ -2,11 +2,7 @@
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
-using System.Text;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
