@@ -15,10 +15,7 @@
 
     <!-- AdminPageHeaderComponent START -->
     <section class="page-header" aria-labelledby="pageTitle">
-        @if (TempData["Error"] != null)
-        {
-            <div class="alert alert-danger">@TempData["Error"]</div>
-        }
+        
         <div>
             <span class="page-header__eyebrow"><i class="bi bi-tags-fill"></i>Content Management</span>
             <h1 id="pageTitle">Kategori Yönetimi</h1>
@@ -30,6 +27,10 @@
         </div>
     </section>
     <!-- AdminPageHeaderComponent END -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
     <!-- GenreStatisticsComponent START -->
     <section class="stats-grid" id="genreStatistics" aria-label="Genre statistics">
         <article class="ad-card stat-card">

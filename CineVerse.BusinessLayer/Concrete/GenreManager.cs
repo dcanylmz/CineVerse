@@ -58,36 +58,30 @@ namespace CineVerse.BusinessLayer.Concrete
         public void TInsert(Genre entity)
         {
             _validator.ValidateAndThrow(entity);
-            bool exists = _genreDal
-                    .GetListByFilter(x => x.GenreTitle == entity.GenreTitle)
-                    .Any();
-
-            if (exists)
-            {
-                throw new ValidationException(new[]
-                {
-                    new ValidationFailure(nameof(Genre.GenreTitle), GenreMessages.AlreadyExists)
-                });
-            }
+            CheckTitleIsUnique(entity);
             _genreDal.Insert(entity);
         }
 
         public void TUpdate(Genre entity)
         {
             _validator.ValidateAndThrow(entity);
+            CheckTitleIsUnique(entity);
+
+            _genreDal.Update(entity);
+        }
+        private void CheckTitleIsUnique(Genre entity)
+        {
             bool exists = _genreDal
-                    .GetListByFilter(x => x.GenreTitle == entity.GenreTitle && x.GenreId != entity.GenreId)
-                    .Any();
+                .GetListByFilter(x => x.GenreTitle == entity.GenreTitle && x.GenreId != entity.GenreId)
+                .Any();
 
             if (exists)
             {
                 throw new ValidationException(new[]
                 {
-                    new ValidationFailure(nameof(Genre.GenreTitle), GenreMessages.AlreadyExists)
-                });
+            new ValidationFailure(nameof(Genre.GenreTitle), GenreMessages.AlreadyExists)
+        });
             }
-
-            _genreDal.Update(entity);
         }
     }
 }
