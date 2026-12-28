@@ -17,7 +17,6 @@
             <span class="nav-group__label">Overview</span>
             <ul>
                 <li><a class="side-link" href="admin-dashboard.html" data-nav-item="Dashboard"><i class="bi bi-speedometer2"></i><span class="side-link__label">Dashboard</span></a></li>
-                <li><a class="side-link" href="admin-analytics.html" data-nav-item="Analytics"><i class="bi bi-graph-up-arrow"></i><span class="side-link__label">Analytics</span></a></li>
             </ul>
         </div>
         <div class="nav-group">
@@ -26,8 +25,6 @@
                 <li>
                     <a class="side-link @(current == "AdminMovie" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminMovie" asp-action="MovieList" data-nav-item="Filmler"><i class="bi bi-film"></i><span class="side-link__label">Filmler</span></a>
                 </li>
-                <li><a class="side-link" href="admin-series.html" data-nav-item="TV Series"><i class="bi bi-tv"></i><span class="side-link__label">TV Series</span></a></li>
-                <li><a class="side-link" href="admin-episodes.html" data-nav-item="Seasons &amp; Episodes"><i class="bi bi-collection-play"></i><span class="side-link__label">Seasons &amp; Episodes</span></a></li>
                 <li>
                     <a class="side-link @(current == "AdminCategory" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminCategory" asp-action="CategoryList" data-nav-item="Kategoriler"><i class="bi bi-tags"></i><span class="side-link__label">Kategoriler</span></a>
                 </li>
@@ -41,15 +38,7 @@
                 <li><a class="side-link" href="admin-reviews.html" data-nav-item="Reviews"><i class="bi bi-chat-square-quote"></i><span class="side-link__label">Reviews</span><span class="side-link__badge" aria-label="12 pending reviews">12</span></a></li>
             </ul>
         </div>
-        <div class="nav-group">
-            <span class="nav-group__label">Platform</span>
-            <ul>
-                <li><a class="side-link" href="admin-hero-sliders.html" data-nav-item="Hero Sliders"><i class="bi bi-window-stack"></i><span class="side-link__label">Hero Sliders</span></a></li>
-                <li><a class="side-link" href="admin-featured.html" data-nav-item="Featured Content"><i class="bi bi-star"></i><span class="side-link__label">Featured Content</span></a></li>
-                <li><a class="side-link" href="admin-notifications.html" data-nav-item="Notifications"><i class="bi bi-bell"></i><span class="side-link__label">Notifications</span></a></li>
-                <li><a class="side-link" href="admin-settings.html" data-nav-item="Settings"><i class="bi bi-gear"></i><span class="side-link__label">Settings</span></a></li>
-            </ul>
-        </div>
+        
         <div class="nav-group">
             <span class="nav-group__label">System</span>
             <ul>
