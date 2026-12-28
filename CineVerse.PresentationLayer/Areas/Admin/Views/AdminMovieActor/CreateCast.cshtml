@@ -1,0 +1,57 @@
+﻿@model CineVerse.EntityLayer.Entities.MovieActor
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    var movie = ViewBag.Movie as CineVerse.EntityLayer.Entities.Movie;
+}
+
+<style>
+    .cast-form {
+        padding: 1.4rem;
+    }
+
+        .cast-form .validation-text {
+            display: block;
+            font-size: .76rem;
+            color: #fca5a5;
+            margin-top: .35rem;
+        }
+</style>
+
+<main class="admin-content" id="adminContent">
+
+    <section class="page-header">
+        <div>
+            <h1>@movie.MovieTitle – Oyuncu Ekle</h1>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn" asp-action="CastList" asp-route-id="@movie.MovieId"><i class="bi bi-arrow-left"></i>Kadroya Dön</a>
+        </div>
+    </section>
+
+    <form asp-action="CreateCast" method="post" class="ad-card cast-form" novalidate>
+        <input type="hidden" asp-for="MovieId">
+        <div class="form-grid">
+            <div>
+                <label class="form-label-ad" asp-for="ActorId">Oyuncu *</label>
+                <select class="ad-select w-100" asp-for="ActorId" asp-items="ViewBag.Actors">
+                    <option value="0">Oyuncu seçin…</option>
+                </select>
+                <span asp-validation-for="ActorId" class="validation-text"></span>
+            </div>
+            <div>
+                <label class="form-label-ad" asp-for="CharacterName">Karakter Adı *</label>
+                <input class="ad-input" asp-for="CharacterName">
+                <span asp-validation-for="CharacterName" class="validation-text"></span>
+            </div>
+            <div>
+                <label class="form-label-ad" asp-for="CastOrder">Sıra *</label>
+                <input class="ad-input" asp-for="CastOrder" type="number" min="1">
+                <span asp-validation-for="CastOrder" class="validation-text"></span>
+            </div>
+            <div>
+                <label><input class="form-check-input" asp-for="IsLeadingRole"> Başrol</label>
+            </div>
+        </div>
+        <button type="submit" class="ad-btn ad-btn--primary mt-3"><i class="bi bi-plus-lg"></i>Kadroya Ekle</button>
+    </form>
+</main>
