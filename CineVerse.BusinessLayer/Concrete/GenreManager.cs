@@ -14,11 +14,13 @@ namespace CineVerse.BusinessLayer.Concrete
     public class GenreManager : IGenreService
     {
         private readonly IGenreDal _genreDal;
+        private readonly IMovieDal _movieDal;
         private readonly IValidator<Genre> _validator;
 
-        public GenreManager(IGenreDal genreDal, IValidator<Genre> validator)
+        public GenreManager(IGenreDal genreDal, IMovieDal movieDal, IValidator<Genre> validator)
         {
             _genreDal = genreDal;
+            _movieDal = movieDal;
             _validator = validator;
         }
 
@@ -29,6 +31,18 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TDelete(Genre entity)
         {
+            _validator.ValidateAndThrow(entity);
+            bool hasMovies = _movieDal
+                .GetListByFilter(x => x.GenreId == entity.GenreId)
+                .Any();
+
+            if (hasMovies)
+            {
+                throw new ValidationException(new[]
+                {
+                    new ValidationFailure("", GenreMessages.HasMovies)
+                });
+            }
             _genreDal.Delete(entity);
         }
 

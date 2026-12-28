@@ -48,7 +48,16 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         public IActionResult DeleteGenre(int id)
         {
             var value = _genreService.TGetById(id);
-            _genreService.TDelete(value);
+
+            try
+            {
+                _genreService.TDelete(value);
+            }
+            catch (ValidationException ex)
+            {
+                TempData["Error"] = ex.Errors.First().ErrorMessage;
+            }
+
             return RedirectToAction("CategoryList");
         }
 

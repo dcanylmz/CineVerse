@@ -12,6 +12,7 @@ namespace CineVerse.BusinessLayer.Messages
         public const string Deleted = "Kategori başarıyla silindi.";
         public const string NotFound = "Kategori bulunamadı.";
         public const string AlreadyExists = "Bu kategori zaten mevcut.";
+        public const string HasMovies = "Bu kategoride bir film bulunuyor.";
 
         // Validation Messages
         public const string TitleRequired = "Kategori adı boş geçilemez.";
