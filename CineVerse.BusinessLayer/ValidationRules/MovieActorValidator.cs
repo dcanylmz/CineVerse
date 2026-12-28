@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using CineVerse.EntityLayer.Entities;
+using FluentValidation;
 
 namespace CineVerse.BusinessLayer.ValidationRules
 {
-    public class MovieActorValidator
+    public class MovieActorValidator : AbstractValidator<MovieActor>
     {
     }
 }

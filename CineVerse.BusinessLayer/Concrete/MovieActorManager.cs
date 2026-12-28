@@ -1,5 +1,6 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
+using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using System;
@@ -14,44 +15,44 @@ namespace CineVerse.BusinessLayer.Concrete
         private readonly IMovieActorDal _movieActorDal;
 
 
-        public MovieActorManager(IMovieActorDal movieActorDal, IValidator validator)
+        public MovieActorManager(IMovieActorDal movieActorDal)
         {
             _movieActorDal = movieActorDal;
 
         }
-        public List<MovieActor> TGetCastByMovieId()
+        public List<MovieActor> TGetCastByMovieId(int movieId)
         {
-            throw new NotImplementedException();
+            return _movieActorDal.GetCastByMovieId(movieId);
         }
 
         public void TInsert(MovieActor entity)
         {
-            throw new NotImplementedException();
+            _movieActorDal.Insert(entity);
         }
 
         public void TUpdate(MovieActor entity)
         {
-            throw new NotImplementedException();
+            _movieActorDal.Update(entity);
         }
 
         public void TDelete(MovieActor entity)
         {
-            throw new NotImplementedException();
+            _movieActorDal.Delete(entity);
         }
 
         public List<MovieActor> TGetAll()
         {
-            throw new NotImplementedException();
+            return _movieActorDal.GetAll();
         }
 
         public MovieActor TGetById(int id)
         {
-            throw new NotImplementedException();
+            return _movieActorDal.GetById(id);
         }
 
         public List<MovieActor> TGetListByFilter(Expression<Func<MovieActor, bool>> filter)
         {
-            throw new NotImplementedException();
+            return _movieActorDal.GetListByFilter(filter);
         }
     }
 }
