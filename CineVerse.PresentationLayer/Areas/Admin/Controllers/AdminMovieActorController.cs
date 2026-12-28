@@ -1,5 +1,4 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
-using CineVerse.DataAccessLayer.Abstract;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
@@ -30,8 +29,8 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
         public IActionResult DeleteCast(int id)    
         {
-            var value = _movieService.TGetById(id);
-            _movieService.TDelete(value);
+            var value = _movieActorService.TGetById(id);
+            _movieActorService.TDelete(value);
             return RedirectToAction("CastList", new { id = value.MovieId });
         }
     }
