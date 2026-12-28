@@ -1,7 +1,9 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using CineVerse.BusinessLayer.Messages;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
+using FluentValidation.Results;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
@@ -43,6 +45,17 @@ namespace CineVerse.BusinessLayer.Concrete
         public void TInsert(Genre entity)
         {
             _validator.ValidateAndThrow(entity);
+            bool exists = _genreDal
+                    .GetListByFilter(x => x.GenreTitle == entity.GenreTitle)
+                    .Any();
+
+            if (exists)
+            {
+                throw new ValidationException(new[]
+                {
+                    new ValidationFailure(nameof(Genre.GenreTitle), GenreMessages.AlreadyExists)
+                });
+            }
             _genreDal.Insert(entity);
         }
 
