@@ -11,7 +11,7 @@ namespace CineVerse.BusinessLayer.Messages
         public const string SurnameRequired = "Oyuncu soyadı boş geçilemez.";
         public const string SurnameMaxLength = "Oyuncu soyadı en fazla 50 karakter olmalıdır.";
         public const string BirthPlaceRequired = "Doğum yeri boş geçilemez.";
-        public const string HasMovies = "Bu kategoride bir film bulunuyor.";
+        public const string HasMovies = "Bu oyuncu bir filmin kadrosunda. Önce kadrodan çıkarın.";
 
         public const string NationalityRequired = "Uyruk boş geçilemez.";
         public const string BiographyMaxLength = "Biyografi en fazla 2000 karakter olmalıdır.";

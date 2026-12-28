@@ -14,7 +14,10 @@
             <a class="ad-btn ad-btn--primary" asp-action="CreateActor"><i class="bi bi-plus-lg"></i>Yeni Oyuncu Ekle</a>
         </div>
     </section>
-
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
     <section class="ad-card table-card">
         <div class="table-wrap">
             @if (Model.Any())

@@ -1,7 +1,6 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.BusinessLayer.Messages;
 using CineVerse.DataAccessLayer.Abstract;
-using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using FluentValidation.Results;
@@ -31,17 +30,17 @@ namespace CineVerse.BusinessLayer.Concrete
         public void TDelete(Actor entity)
         {
             bool hasMovies = _movieActorDal
-                .GetListByFilter(x => x.MovieActorId == entity.MovieActorId)
+                .GetListByFilter(x => x.ActorId == entity.ActorId)
                 .Any();
 
             if (hasMovies)
             {
                 throw new ValidationException(new[]
                 {
-                    new ValidationFailure("", GenreMessages.HasMovies)
+                    new ValidationFailure("", ActorMessages.HasMovies)
                 });
             }
-            _movieActorDal.Delete(entity);
+            _actorDal.Delete(entity);
         }
 
         public List<Actor> TGetAll()

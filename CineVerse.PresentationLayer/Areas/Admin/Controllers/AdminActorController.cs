@@ -23,7 +23,16 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         public IActionResult DeleteActor(int id)
         {
             var value = _actorService.TGetById(id);
-            _actorService.TDelete(value);
+
+            try
+            {
+                _actorService.TDelete(value);
+            }
+            catch (ValidationException ex)
+            {
+                TempData["Error"] = ex.Errors.First().ErrorMessage;
+            }
+
             return RedirectToAction("ActorList");
         }
         [HttpGet]
