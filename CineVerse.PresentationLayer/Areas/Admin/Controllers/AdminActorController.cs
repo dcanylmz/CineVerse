@@ -1,4 +1,6 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using CineVerse.EntityLayer.Entities;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
@@ -22,7 +24,30 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         {
             var value = _actorService.TGetById(id);
             _actorService.TDelete(value);
-            return View("ActorList");
+            return RedirectToAction("ActorList");
+        }
+        [HttpGet]
+        public IActionResult CreateActor()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult CreateActor(Actor actor)
+        {
+            try
+            {
+                _actorService.TInsert(actor);
+                return RedirectToAction("ActorList");
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(new Actor { ActorStatus = true });
+            }
+
         }
     }
 }

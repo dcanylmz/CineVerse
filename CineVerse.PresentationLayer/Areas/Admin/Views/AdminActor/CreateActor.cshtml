@@ -1,0 +1,81 @@
+﻿@model CineVerse.EntityLayer.Entities.Actor
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .actor-form {
+        padding: 1.4rem;
+    }
+
+        .actor-form textarea.ad-input {
+            height: auto;
+            min-height: 120px;
+            padding: .7rem .8rem;
+        }
+
+        .actor-form .validation-text {
+            display: block;
+            font-size: .76rem;
+            color: #fca5a5;
+            margin-top: .35rem;
+        }
+</style>
+
+<main class="admin-content" id="adminContent">
+
+    <section class="page-header">
+        <div>
+            <h1>Yeni Oyuncu Ekle</h1>
+            <p>Yıldızlı alanlar zorunludur.</p>
+        </div>
+        <div class="page-header__actions">
+            <a class="ad-btn" asp-action="ActorList"><i class="bi bi-arrow-left"></i>Oyunculara Dön</a>
+        </div>
+    </section>
+
+    <form asp-action="CreateActor" method="post" class="ad-card actor-form" novalidate>
+        <div class="form-grid">
+            <div>
+                <label class="form-label-ad" asp-for="ActorName">Ad *</label>
+                <input class="ad-input" asp-for="ActorName">
+                <span asp-validation-for="ActorName" class="validation-text"></span>
+            </div>
+            <div>
+                <label class="form-label-ad" asp-for="ActorSurname">Soyad *</label>
+                <input class="ad-input" asp-for="ActorSurname">
+                <span asp-validation-for="ActorSurname" class="validation-text"></span>
+            </div>
+
+            <div>
+                <label class="form-label-ad" asp-for="ActorBirthPlace">Doğum Yeri *</label>
+                <input class="ad-input" asp-for="ActorBirthPlace">
+                <span asp-validation-for="ActorBirthPlace" class="validation-text"></span>
+            </div>
+            <div>
+                <label class="form-label-ad" asp-for="ActorNationality">Uyruk *</label>
+                <input class="ad-input" asp-for="ActorNationality">
+                <span asp-validation-for="ActorNationality" class="validation-text"></span>
+            </div>
+            <div>
+                <label class="form-label-ad" asp-for="ActorBirthDate">Doğum Tarihi</label>
+                <input class="ad-input" asp-for="ActorBirthDate" type="date">
+                <span asp-validation-for="ActorBirthDate" class="validation-text"></span>
+            </div>
+            <div>
+                <label class="form-label-ad" asp-for="ActorImageUrl">Fotoğraf URL</label>
+                <input class="ad-input" asp-for="ActorImageUrl">
+                <span asp-validation-for="ActorImageUrl" class="validation-text"></span>
+            </div>
+            <div class="span-2">
+                <label class="form-label-ad" asp-for="ActorBiography">Biyografi</label>
+                <textarea class="ad-input" asp-for="ActorBiography"></textarea>
+                <span asp-validation-for="ActorBiography" class="validation-text"></span>
+            </div>
+            <div class="span-2">
+                <label><input class="form-check-input" asp-for="ActorStatus"> Aktif</label>
+            </div>
+        </div>
+        <button type="submit" class="ad-btn ad-btn--primary mt-3"><i class="bi bi-plus-lg"></i>Oyuncuyu Kaydet</button>
+    </form>
+</main>
