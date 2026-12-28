@@ -1,10 +1,8 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.BusinessLayer.Helpers;
 using CineVerse.DataAccessLayer.Abstract;
-using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
-using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
 
 namespace CineVerse.BusinessLayer.Concrete
@@ -51,11 +49,13 @@ namespace CineVerse.BusinessLayer.Concrete
         {
             _validator.ValidateAndThrow(entity);
             entity.MovieSlug = SlugHelper.GenerateSlug(entity.MovieTitle);
+            entity.MovieCreatedDate = DateTime.Now;
             _movieDal.Insert(entity);
         }
 
         public void TUpdate(Movie entity)
         {
+            _validator.ValidateAndThrow(entity);
             _movieDal.Update(entity);
         }
     }

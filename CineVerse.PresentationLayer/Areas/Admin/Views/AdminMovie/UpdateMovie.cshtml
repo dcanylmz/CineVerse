@@ -346,6 +346,7 @@
                             <div class="span-2">
                                 <label class="form-label-ad" asp-for="MovieDescription"><span>Açıklama <span class="req">*</span></span><small><span id="descCount">0</span> karakter</small></label>
                                 <textarea class="ad-textarea" asp-for="MovieDescription" maxlength="2000" required></textarea>
+                                <span asp-validation-for="MovieDescription" class="validation-text"></span>
                             </div>
                         </div>
                     </section>
@@ -360,6 +361,7 @@
                             <div>
                                 <label class="form-label-ad" asp-for="MovieReleaseDate"><span>Çıkış Tarihi <span class="req">*</span></span></label>
                                 <input class="ad-input" asp-for="MovieReleaseDate" type="date" asp-format="{0:yyyy-MM-dd}" required>
+                                <span asp-validation-for="MovieReleaseDate" class="validation-text"></span>
                             </div>
                             <div>
                                 <label class="form-label-ad" asp-for="MovieDuration"><span>Süre <span class="req">*</span></span></label>
@@ -367,6 +369,7 @@
                                     <input class="ad-input" asp-for="MovieDuration" type="number" min="1" max="600" step="1" required>
                                     <span>dakika</span>
                                 </div>
+                                <span asp-validation-for="MovieDuration" class="validation-text"></span>
                             </div>
                             <div>
                                 <label class="form-label-ad" asp-for="MovieImdbRating"><span>IMDb Puanı</span></label>
@@ -374,6 +377,8 @@
                                     <input class="ad-input" asp-for="MovieImdbRating" type="number" min="0" max="10" step="0.1">
                                     <span>/ 10</span>
                                 </div>
+                                <span asp-validation-for="MovieImdbRating" class="validation-text"></span>
+
                             </div>
                             <div>
                                 <label class="form-label-ad" asp-for="MovieAgeRating"><span>Yaş Sınırı</span></label>
@@ -446,6 +451,8 @@
                             <div>
                                 <label class="form-label-ad" asp-for="MoviePosterUrl"><span>Afiş URL <span class="req">*</span></span><small>Dikey (2:3)</small></label>
                                 <input class="ad-input" asp-for="MoviePosterUrl" type="url" required spellcheck="false">
+                                <span asp-validation-for="MoviePosterUrl" class="validation-text"></span>
+
                             </div>
                             <div>
                                 <label class="form-label-ad" asp-for="MovieCoverImageUrl"><span>Kapak Görseli URL</span><small>Yatay (16:9)</small></label>

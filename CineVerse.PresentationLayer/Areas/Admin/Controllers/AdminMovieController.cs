@@ -64,8 +64,20 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult UpdateMovie(Movie movie)
         {
-            _movieService.TUpdate(movie);
-            return RedirectToAction("MovieList");
+            try
+            {
+                _movieService.TUpdate(movie);
+                return RedirectToAction("MovieList");
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                LoadGenres();
+                return View(movie);
+            }
         }
 
         public IActionResult MovieListWithGenres()
