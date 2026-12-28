@@ -71,13 +71,30 @@ namespace CineVerse.DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AppUserId"));
 
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Surname")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("AppUserId");
 
-                    b.ToTable("AppUser");
+                    b.ToTable("AppUsers");
                 });
 
             modelBuilder.Entity("CineVerse.EntityLayer.Entities.Genre", b =>
@@ -309,7 +326,7 @@ namespace CineVerse.DataAccessLayer.Migrations
             modelBuilder.Entity("CineVerse.EntityLayer.Entities.Review", b =>
                 {
                     b.HasOne("CineVerse.EntityLayer.Entities.AppUser", "AppUser")
-                        .WithMany()
+                        .WithMany("Reviews")
                         .HasForeignKey("AppUserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -328,6 +345,11 @@ namespace CineVerse.DataAccessLayer.Migrations
             modelBuilder.Entity("CineVerse.EntityLayer.Entities.Actor", b =>
                 {
                     b.Navigation("MovieActors");
+                });
+
+            modelBuilder.Entity("CineVerse.EntityLayer.Entities.AppUser", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 
             modelBuilder.Entity("CineVerse.EntityLayer.Entities.Genre", b =>

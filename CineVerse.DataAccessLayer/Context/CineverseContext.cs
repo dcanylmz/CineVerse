@@ -17,6 +17,7 @@ namespace CineVerse.DataAccessLayer.Context
         public DbSet<Movie> Movies { get; set; }
         public DbSet<MovieActor> MovieActors { get; set; }
         public DbSet<Review> Reviews { get; set; }
+        public DbSet<AppUser> AppUsers { get; set; }
     }
 }
 
