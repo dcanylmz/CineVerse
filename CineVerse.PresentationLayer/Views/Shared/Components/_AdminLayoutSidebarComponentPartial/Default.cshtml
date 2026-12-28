@@ -29,12 +29,9 @@
                 <li><a class="side-link" href="admin-series.html" data-nav-item="TV Series"><i class="bi bi-tv"></i><span class="side-link__label">TV Series</span></a></li>
                 <li><a class="side-link" href="admin-episodes.html" data-nav-item="Seasons &amp; Episodes"><i class="bi bi-collection-play"></i><span class="side-link__label">Seasons &amp; Episodes</span></a></li>
                 <li>
-                    <a class="side-link @(current == "AdminMovie" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminCategory" asp-action="CategoryList" data-nav-item="Kategoriler"><i class="bi bi-film"></i><span class="side-link__label">Kategoriler</span></a>
+                    <a class="side-link @(current == "AdminCategory" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminCategory" asp-action="CategoryList" data-nav-item="Kategoriler"><i class="bi bi-tags"></i><span class="side-link__label">Kategoriler</span></a>
                 </li>
                 <li><a class="side-link" href="admin-actors.html" data-nav-item="Actors"><i class="bi bi-person-video2"></i><span class="side-link__label">Actors</span></a></li>
-                <li><a class="side-link" href="admin-directors.html" data-nav-item="Directors"><i class="bi bi-camera-reels"></i><span class="side-link__label">Directors</span></a></li>
-                <li><a class="side-link" href="admin-awards.html" data-nav-item="Awards"><i class="bi bi-trophy"></i><span class="side-link__label">Awards</span></a></li>
-                <li><a class="side-link" href="admin-media.html" data-nav-item="Media Library"><i class="bi bi-images"></i><span class="side-link__label">Media Library</span></a></li>
             </ul>
         </div>
         <div class="nav-group">
@@ -42,8 +39,6 @@
             <ul>
                 <li><a class="side-link" href="admin-users.html" data-nav-item="Users"><i class="bi bi-people"></i><span class="side-link__label">Users</span></a></li>
                 <li><a class="side-link" href="admin-reviews.html" data-nav-item="Reviews"><i class="bi bi-chat-square-quote"></i><span class="side-link__label">Reviews</span><span class="side-link__badge" aria-label="12 pending reviews">12</span></a></li>
-                <li><a class="side-link" href="admin-watch-history.html" data-nav-item="Watch History"><i class="bi bi-clock-history"></i><span class="side-link__label">Watch History</span></a></li>
-                <li><a class="side-link" href="admin-favorites.html" data-nav-item="Favorites"><i class="bi bi-heart"></i><span class="side-link__label">Favorites</span></a></li>
             </ul>
         </div>
         <div class="nav-group">
