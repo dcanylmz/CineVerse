@@ -31,7 +31,6 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TDelete(Genre entity)
         {
-            _validator.ValidateAndThrow(entity);
             bool hasMovies = _movieDal
                 .GetListByFilter(x => x.GenreId == entity.GenreId)
                 .Any();
