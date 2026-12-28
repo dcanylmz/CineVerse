@@ -62,8 +62,21 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult UpdateGenre(Genre genre)
         {
-            _genreService.TUpdate(genre);
-            return RedirectToAction("CategoryList");
+            try
+            {
+                _genreService.TUpdate(genre);
+                return RedirectToAction("CategoryList");
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                return View(genre);
+            }
+
+
         }
 
     }

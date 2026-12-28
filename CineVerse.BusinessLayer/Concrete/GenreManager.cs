@@ -61,6 +61,19 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TUpdate(Genre entity)
         {
+            _validator.ValidateAndThrow(entity);
+            bool exists = _genreDal
+                    .GetListByFilter(x => x.GenreTitle == entity.GenreTitle && x.GenreId != entity.GenreId)
+                    .Any();
+
+            if (exists)
+            {
+                throw new ValidationException(new[]
+                {
+                    new ValidationFailure(nameof(Genre.GenreTitle), GenreMessages.AlreadyExists)
+                });
+            }
+
             _genreDal.Update(entity);
         }
     }
