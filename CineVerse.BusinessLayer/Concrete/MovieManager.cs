@@ -3,6 +3,8 @@ using CineVerse.BusinessLayer.Helpers;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
+using FluentValidation;
+using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
 
 namespace CineVerse.BusinessLayer.Concrete
@@ -10,10 +12,14 @@ namespace CineVerse.BusinessLayer.Concrete
     public class MovieManager : IMovieService
     {
         private readonly IMovieDal _movieDal;
+        private readonly IValidator<Movie> _validator;
 
-        public MovieManager(IMovieDal movieDal)
+        
+
+        public MovieManager(IMovieDal movieDal, IValidator<Movie> validator)
         {
             _movieDal = movieDal;
+            _validator = validator;
         }
 
         public List<Movie> TGetListByFilter(Expression<Func<Movie, bool>> filter)
@@ -43,6 +49,7 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TInsert(Movie entity)
         {
+            _validator.ValidateAndThrow(entity);
             entity.MovieSlug = SlugHelper.GenerateSlug(entity.MovieTitle);
             _movieDal.Insert(entity);
         }

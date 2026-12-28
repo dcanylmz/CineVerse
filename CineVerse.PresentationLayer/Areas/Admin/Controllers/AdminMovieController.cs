@@ -2,6 +2,7 @@
 using CineVerse.EntityLayer.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using FluentValidation;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 {
@@ -25,20 +26,26 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult CreateMovie()
         {
-            List<SelectListItem> genre = (from x in _genreService.TGetAll()
-                                          select new SelectListItem
-                                          {
-                                              Text = x.GenreTitle,
-                                              Value = x.GenreId.ToString()
-                                          }).ToList();
-            ViewBag.Genres = genre;
+            LoadGenres();
             return View();
         }
         [HttpPost]
         public IActionResult CreateMovie(Movie movie)
         {
-            _movieService.TInsert(movie);
-            return RedirectToAction("MovieList");
+            try
+            {
+                _movieService.TInsert(movie);
+                return RedirectToAction("MovieList");
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+                LoadGenres();          
+                return View(movie);
+            }
         }
 
         public IActionResult DeleteMovie(int id)
@@ -50,13 +57,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult UpdateMovie(int id)
         {
-            List<SelectListItem> genre = (from x in _genreService.TGetAll()
-                                          select new SelectListItem
-                                          {
-                                              Text = x.GenreTitle,
-                                              Value = x.GenreId.ToString()
-                                          }).ToList();
-            ViewBag.Genres = genre;
+            LoadGenres();
             var values = _movieService.TGetById(id);
             return View(values);
         }
@@ -76,6 +77,16 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             var values = _movieService.TGetListByFilter(x => x.MovieStatus == true).ToList();
             var values2 = _movieService.TGetListByFilter(x => x.MovieTitle.Length >= 20).ToList();
             return View(values);
+        }
+        private void LoadGenres()
+        {
+            List<SelectListItem> genre = (from x in _genreService.TGetAll()
+                                          select new SelectListItem
+                                          {
+                                              Text = x.GenreTitle,
+                                              Value = x.GenreId.ToString()
+                                          }).ToList();
+            ViewBag.Genres = genre;
         }
     }
 }
