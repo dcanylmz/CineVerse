@@ -437,7 +437,7 @@
                 </select>
             </div>
             <span class="toolbar-spacer"></span>
-            <a class="ad-btn" href="/Admin/AdminMovie/Index/" aria-label="Listeyi yenile"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-xl-inline">Yenile</span></a>
+            <a class="ad-btn" href="/Admin/AdminMovie/MovieList/" aria-label="Listeyi yenile"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-xl-inline">Yenile</span></a>
         </div>
         <!-- MovieTableToolbarComponent END -->
         <!-- MovieTableComponent START -->
@@ -451,6 +451,7 @@
                             <th scope="col">Film</th>
                             <th scope="col">Yıl</th>
                             <th scope="col">Süre</th>
+                            <th scope="col">Kategori</th>
                             <th scope="col">IMDb</th>
                             <th scope="col">Kalite / Yaş</th>
                             <th scope="col">Etiketler</th>
@@ -486,6 +487,7 @@
                                 </td>
                                 <td>@item.MovieReleaseDate.Year</td>
                                 <td>@FormatDuration(item.MovieDuration)</td>
+                                <td>@(item.Genre?.GenreTitle ?? "Kategorisiz")</td>
                                 <td><span class="imdb-cell"><i class="bi bi-star-fill"></i>@item.MovieImdbRating.ToString("0.0", tr)</span></td>
                                 <td>
                                     <div class="cell-stack">

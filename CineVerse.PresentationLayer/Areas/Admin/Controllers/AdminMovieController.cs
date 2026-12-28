@@ -20,7 +20,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 
         public IActionResult MovieList()
         {
-            var values = _movieService.TGetAll();
+            var values = _movieService.TGetAllMoviesWithGenres();
             return View(values);
         }
         [HttpGet]
@@ -43,7 +43,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                 {
                     ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
                 }
-                LoadGenres();          
+                LoadGenres();
                 return View(movie);
             }
         }
@@ -80,16 +80,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             }
         }
 
-        public IActionResult MovieListWithGenres()
-        {
-            return View(_movieService.TGetAllMoviesWithGenres());
-        }
-        public IActionResult MovieListWithFilter()
-        {
-            var values = _movieService.TGetListByFilter(x => x.MovieStatus == true).ToList();
-            var values2 = _movieService.TGetListByFilter(x => x.MovieTitle.Length >= 20).ToList();
-            return View(values);
-        }
+
         private void LoadGenres()
         {
             List<SelectListItem> genre = (from x in _genreService.TGetAll()

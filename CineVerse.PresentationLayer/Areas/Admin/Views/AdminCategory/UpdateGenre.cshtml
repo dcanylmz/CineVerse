@@ -187,7 +187,7 @@
             <p>Update the details of <strong>@Model?.GenreTitle</strong> <span class="id-chip">#@Model?.GenreId</span></p>
         </div>
         <div class="page-header__actions">
-            <a class="ad-btn" asp-action="Index"><i class="bi bi-arrow-left"></i>Back to Genres</a>
+            <a class="ad-btn" asp-action="CategoryList"><i class="bi bi-arrow-left"></i>Back to Genres</a>
         </div>
     </section>
     <!-- AdminPageHeaderComponent END -->
@@ -198,7 +198,7 @@
                 <div class="empty-state__icon"><i class="bi bi-exclamation-circle"></i></div>
                 <h3>Genre Not Found</h3>
                 <p>The genre you are trying to edit does not exist or may have been deleted.</p>
-                <a class="ad-btn ad-btn--primary" asp-action="Index"><i class="bi bi-arrow-left"></i>Back to Genres</a>
+                <a class="ad-btn ad-btn--primary" asp-action="CategoryList"><i class="bi bi-arrow-left"></i>Back to Genres</a>
             </div>
         </section>
     }
@@ -280,7 +280,7 @@
                     </div>
 
                     <div class="create-actions">
-                        <a class="ad-btn" asp-action="Index">Cancel</a>
+                        <a class="ad-btn" asp-action="CategoryList">Cancel</a>
                         <button type="submit" class="ad-btn ad-btn--primary"><i class="bi bi-check2"></i>Save Changes</button>
                     </div>
                 </section>
