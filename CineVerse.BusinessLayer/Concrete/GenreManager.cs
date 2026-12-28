@@ -26,7 +26,7 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public List<Genre> TGetListByFilter(Expression<Func<Genre, bool>> filter)
         {
-            _genreDal.GetListByFilter(filter);
+            return _genreDal.GetListByFilter(filter);
         }
 
         public void TDelete(Genre entity)
