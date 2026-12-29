@@ -1,10 +1,8 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
-using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using System.Linq.Expressions;
-using static System.Net.WebRequestMethods;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -63,14 +61,14 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TChangeApproval(int id)
         {
-            var user = _reviewDal.GetById(id);
-            if (user == null)
+            var review = _reviewDal.GetById(id);
+            if (review == null)
             {
                 return;
             }
 
-            user.ReviewIsApproved = !user.ReviewIsApproved;
-            _reviewDal.Update(user);
+            review.ReviewIsApproved = !review.ReviewIsApproved;
+            _reviewDal.Update(review);
         }
     }
 }
