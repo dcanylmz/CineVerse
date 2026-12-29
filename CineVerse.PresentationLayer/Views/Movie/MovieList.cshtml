@@ -1,0 +1,61 @@
+﻿@model List<CineVerse.EntityLayer.Entities.Movie>
+@{
+    Layout = "~/Views/UILayout/Index.cshtml";
+    ViewData["Title"] = "Filmler";
+}
+
+@section Styles {
+    <link href="~/ui/movies.css" rel="stylesheet">
+}
+<section class="discovery-hero">
+    <div class="discovery-hero__media">
+        <img src="https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg" alt="">
+    </div>
+    <div class="cv-container">
+        <div class="discovery-hero__inner">
+            <div>
+                <span class="discovery-hero__eyebrow">Sinema Dünyası</span>
+                <h1 class="discovery-hero__title">Yeni Favori <span>Filmini Keşfet</span></h1>
+                <p class="discovery-hero__desc">Klasiklerden yeni yapımlara, izleyecek film burada.</p>
+                <form class="hero-search" asp-controller="Movie" asp-action="MovieList" method="get">
+                    <i class="bi bi-search hero-search__icon"></i>
+                    <input class="hero-search__input" name="search" type="search" value="@ViewBag.Search" placeholder="Film adı yaz" aria-label="Film ara">
+                    <button class="btn-cv btn-cv--primary" type="submit"><i class="bi bi-search"></i><span>Film Ara</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="catalog-section" id="catalog">
+    <div class="cv-container">
+        <div class="catalog-toolbar">
+            <h2 class="catalog-title">Filmler</h2>
+            <p class="catalog-count"><strong>@Model.Count</strong> film bulundu</p>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="movie-results" data-view="grid">
+                @foreach (var movie in Model)
+                {
+                    <partial name="_MovieCard" model="movie" />
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state__visual">
+                    <i class="bi bi-camera-reels"></i>
+                    <i class="bi bi-search"></i>
+                </div>
+                <h3>Film Bulunamadı</h3>
+                <p>Aradığın kritere uygun film yok. Başka bir isim dene ya da tüm filmlere bak.</p>
+                <div class="empty-state__actions">
+                    <a class="btn-cv btn-cv--primary btn-cv--sm" asp-controller="Movie" asp-action="MovieList">Tüm Filmler</a>
+                </div>
+            </div>
+        }
+    </div>
+</section>
