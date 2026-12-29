@@ -3,7 +3,6 @@ using CineVerse.DataAccessLayer.Context;
 using CineVerse.DataAccessLayer.Repositories;
 using CineVerse.EntityLayer.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.CompilerServices;
 
 namespace CineVerse.DataAccessLayer.EntityFramework
 {
