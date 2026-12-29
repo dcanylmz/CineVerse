@@ -9,5 +9,6 @@ namespace CineVerse.DataAccessLayer.Abstract
         List<Movie> GetTopRatedMovies(int count);
         List<Movie> GetFeaturedMovies(int count);
         List<Movie> GetLatestMovies(int count);
+        List<Movie> GetFilteredMovies(string? search, int? genreId);
     }
 }

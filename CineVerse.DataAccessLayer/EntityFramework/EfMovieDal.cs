@@ -56,5 +56,24 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .Take(count)
                 .ToList();
         }
+        public List<Movie> GetFilteredMovies(string? search, int? genreId)
+        {
+            IQueryable<Movie> query = _context.Movies
+                .Where(x => x.MovieStatus)
+                .Include(x => x.Genre);
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                query = query.Where(x => x.MovieTitle.Contains(search)
+                    || (x.MovieOriginalTitle != null && x.MovieOriginalTitle.Contains(search)));
+            }
+
+            if (genreId.HasValue)
+            {
+                query = query.Where(x => x.GenreId == genreId.Value);
+            }
+
+            return query.OrderByDescending(x => x.MovieReleaseDate).ToList();
+        }
     }
 }
