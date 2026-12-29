@@ -23,8 +23,8 @@ namespace CineVerse.DataAccessLayer.Seed
                 new() { GenreTitle = "Macera", GenreIcon = "bi bi-compass" },
                 new() { GenreTitle = "Fantastik", GenreIcon = "bi bi-magic" },
                 new() { GenreTitle = "Animasyon", GenreIcon = "bi bi-palette" },
-                
-                
+                new() { GenreTitle = "Dram", GenreIcon = "bi bi-mask" },
+
             };
 
             foreach (var genre in genres)
