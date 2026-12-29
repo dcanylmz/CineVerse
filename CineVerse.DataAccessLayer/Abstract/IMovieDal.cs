@@ -1,4 +1,5 @@
 ﻿using CineVerse.EntityLayer.Entities;
+using CineVerse.EntityLayer.Filters;
 
 namespace CineVerse.DataAccessLayer.Abstract
 {
@@ -9,6 +10,6 @@ namespace CineVerse.DataAccessLayer.Abstract
         List<Movie> GetTopRatedMovies(int count);
         List<Movie> GetFeaturedMovies(int count);
         List<Movie> GetLatestMovies(int count);
-        List<Movie> GetFilteredMovies(string? search, int? genreId);
+        List<Movie> GetFilteredMovies(MovieFilter filter);
     }
 }

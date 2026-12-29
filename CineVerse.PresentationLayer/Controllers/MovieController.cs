@@ -1,4 +1,5 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using CineVerse.EntityLayer.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineVerse.PresentationLayer.Controllers
@@ -12,10 +13,10 @@ namespace CineVerse.PresentationLayer.Controllers
             _movieService = movieService;
         }
 
-        public IActionResult MovieList(string? search, int? genreId)
+        public IActionResult MovieList(MovieFilter filter)
         {
-            var movies = _movieService.TGetFilteredMovies(search, genreId);
-            ViewBag.Search = search;
+            var movies = _movieService.TGetFilteredMovies(filter);
+            ViewBag.Search = filter.Search;
             return View(movies);
         }
     }

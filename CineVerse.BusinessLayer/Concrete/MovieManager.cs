@@ -2,6 +2,7 @@
 using CineVerse.BusinessLayer.Helpers;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
+using CineVerse.EntityLayer.Filters;
 using FluentValidation;
 using System.Linq.Expressions;
 
@@ -79,9 +80,9 @@ namespace CineVerse.BusinessLayer.Concrete
             return _movieDal.GetLatestMovies(count);
         }
 
-        public List<Movie> TGetFilteredMovies(string? search, int? genreId)
+        public List<Movie> TGetFilteredMovies(MovieFilter filter)
         {
-            return _movieDal.GetFilteredMovies(search, genreId);
+            return _movieDal.GetFilteredMovies(filter);
         }
     }
 }

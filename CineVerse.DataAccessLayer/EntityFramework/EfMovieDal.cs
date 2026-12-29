@@ -2,6 +2,7 @@
 using CineVerse.DataAccessLayer.Context;
 using CineVerse.DataAccessLayer.Repositories;
 using CineVerse.EntityLayer.Entities;
+using CineVerse.EntityLayer.Filters;
 using Microsoft.EntityFrameworkCore;
 
 namespace CineVerse.DataAccessLayer.EntityFramework
@@ -56,23 +57,31 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .Take(count)
                 .ToList();
         }
-        public List<Movie> GetFilteredMovies(string? search, int? genreId)
+        public List<Movie> GetFilteredMovies(MovieFilter filter)
         {
             IQueryable<Movie> query = _context.Movies
                 .Where(x => x.MovieStatus)
                 .Include(x => x.Genre);
 
-            if (!string.IsNullOrEmpty(search))
+            if (!string.IsNullOrEmpty(filter.Search))
             {
-                query = query.Where(x => x.MovieTitle.Contains(search)
-                    || (x.MovieOriginalTitle != null && x.MovieOriginalTitle.Contains(search)));
+                query = query.Where(x => x.MovieTitle.Contains(filter.Search)
+                    || (x.MovieOriginalTitle != null && x.MovieOriginalTitle.Contains(filter.Search)));
             }
 
-            if (genreId.HasValue)
+            if (filter.GenreId.HasValue)
             {
-                query = query.Where(x => x.GenreId == genreId.Value);
+                query = query.Where(x => x.GenreId == filter.GenreId.Value);
             }
 
+            if (filter.MinImdb.HasValue)
+            {
+                query = query.Where(x => x.MovieReleaseDate.Year >= filter.MinImdb.Value);
+            }
+            if (filter.MaxYear.HasValue)
+            {
+                query = query.Where(x => x.MovieReleaseDate.Year <= filter.MaxYear.Value);
+            }
             return query.OrderByDescending(x => x.MovieReleaseDate).ToList();
         }
     }
