@@ -64,6 +64,23 @@
                             <partial name="_MovieCard" model="movie" />
                         }
                     </div>
+
+                    if (Model.TotalPages > 1)
+                    {
+                        <nav class="catalog-pagination" aria-label="Sayfalar">
+                            <p class="pagination-info">Sayfa <strong>@Model.Filter.PageNumber</strong> / @Model.TotalPages</p>
+                            <div class="cv-pagination">
+                                @for (var i = 1; i <= Model.TotalPages; i++)
+                                {
+                                    <button class="page-btn" type="submit" form="filterForm" name="pageNumber" value="@i"
+                                            aria-current="@(i == Model.Filter.PageNumber ? "page" : null)">
+                                        @i
+                                    </button>
+                                }
+                            </div>
+                        </nav>
+                    }
+
                 }
                 else
                 {
