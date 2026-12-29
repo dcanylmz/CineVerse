@@ -1,0 +1,34 @@
+﻿@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<header>
+    <nav class="cv-navbar navbar navbar-expand-lg" id="site-navbar" aria-label="Ana menü">
+        <div class="cv-container">
+            <a class="cv-logo" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="cv-logo__mark" aria-hidden="true">
+                    <svg viewBox="0 0 14 16" fill="#fff"><path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" /></svg>
+                </span>
+                <span class="cv-logo__text">Cine<span>Verse</span></span>
+            </a>
+
+            <div class="collapse navbar-collapse" id="primaryNav">
+                <ul class="navbar-nav cv-nav-links">
+                    <li class="nav-item"><a class="nav-link @(current == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link @(current == "Movie" ? "active" : "")" href="/Movie/MovieList">Filmler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#genres">Kategoriler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#trending">Trendler</a></li>
+                </ul>
+            </div>
+
+            <div class="cv-nav-actions">
+                <form class="cv-search-form" action="/Movie/MovieList" method="get" role="search">
+                    <button class="nav-icon-btn" type="submit" aria-label="Ara"><i class="bi bi-search"></i></button>
+                    <input type="search" name="search" placeholder="Film ara" aria-label="Film ara">
+                </form>
+                <button class="cv-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-label="Menüyü aç">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>

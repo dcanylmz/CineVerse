@@ -78,10 +78,16 @@ namespace CineVerse.BusinessLayer.Concrete
             if (exists)
             {
                 throw new ValidationException(new[]
-                {
-            new ValidationFailure(nameof(Genre.GenreTitle), GenreMessages.AlreadyExists)
-        });
+                    {
+                        new ValidationFailure(nameof(Genre.GenreTitle), GenreMessages.AlreadyExists)
+                    }
+                );
             }
+        }
+
+        public List<Genre> TGetPopularGenres(int count)
+        {
+            return _genreDal.GetPopularGenres(count);
         }
     }
 }

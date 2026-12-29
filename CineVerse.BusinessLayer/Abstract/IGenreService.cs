@@ -7,5 +7,6 @@ namespace CineVerse.BusinessLayer.Abstract
 {
     public interface IGenreService : IGenericService<Genre>
     {
+        List<Genre> TGetPopularGenres(int count);
     }
 }

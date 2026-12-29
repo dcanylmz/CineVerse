@@ -15,14 +15,12 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-    @* Menü buraya gelecek *@
-
+    @await Component.InvokeAsync("_UILayoutNavbarComponentPartial")
     <main id="main-content">
         @RenderBody()
     </main>
 
-    @* Alt kısım buraya gelecek *@
-
+    @await Component.InvokeAsync("_UILayoutFooterComponentPartial")
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/ui/ui.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
