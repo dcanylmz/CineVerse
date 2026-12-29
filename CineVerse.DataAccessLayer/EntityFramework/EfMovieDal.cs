@@ -86,7 +86,17 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             {
                 query = query.Where(x => x.MovieReleaseDate.Year <= filter.MaxYear.Value);
             }
-            return query.OrderByDescending(x => x.MovieReleaseDate).ToList();
+            query = filter.SortBy switch
+            {
+                "oldest" => query.OrderBy(x => x.MovieReleaseDate),
+                "rating" => query.OrderByDescending(x => x.MovieImdbRating),
+                "popular" => query.OrderBy(x => x.MovieImdbRating),
+                "title" => query.OrderBy(x => x.MovieTitle),
+                // "popular" ve "title" satırlarını sen yaz
+                _ => query.OrderByDescending(x => x.MovieReleaseDate)
+            };
+
+            return query.ToList();
         }
     }
 }

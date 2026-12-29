@@ -17,10 +17,10 @@
                 <span class="discovery-hero__eyebrow">Sinema Dünyası</span>
                 <h1 class="discovery-hero__title">Yeni Favori <span>Filmini Keşfet</span></h1>
                 <p class="discovery-hero__desc">Klasiklerden yeni yapımlara, izleyecek film burada.</p>
-                <div class="hero-search" asp-controller="Movie" asp-action="MovieList" method="get">
+                <div class="hero-search">
                     <i class="bi bi-search hero-search__icon"></i>
                     <input class="hero-search__input" name="search" type="search" value="@Model.Filter.Search" placeholder="Film adı yaz" aria-label="Film ara" form="filterForm">
-                    <button class="btn-cv btn-cv--primary" type="submit"><i class="bi bi-search" form="filterForm"></i><span>Film Ara</span></button>
+                    <button class="btn-cv btn-cv--primary" type="submit" form="filterForm"><i class="bi bi-search"></i><span>Film Ara</span></button>
                 </div>
             </div>
         </div>
@@ -35,9 +35,25 @@
 
             <div class="catalog-main">
                 <div class="catalog-toolbar">
-                    <h2 class="catalog-title">Filmler</h2>
-                    <p class="catalog-count"><strong>@Model.Movies.Count</strong> film bulundu</p>
-                    <button class="btn-filter-toggle d-lg-none mt-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterSidebar"><i class="bi bi-sliders2"></i>Filtreler</button>
+                    <div class="catalog-toolbar__top">
+                        <div>
+                            <h2 class="catalog-title">Filmler</h2>
+                            <p class="catalog-count"><strong>@Model.Movies.Count</strong> film bulundu</p>
+                        </div>
+                        <div class="catalog-toolbar__controls">
+                            <button class="btn-filter-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterSidebar"><i class="bi bi-sliders2"></i>Filtreler</button>
+                            <div class="sort-control">
+                                <label for="sortBy">Sırala</label>
+                                <select class="cv-select" id="sortBy" name="sortBy" form="filterForm" onchange="this.form.submit()">
+                                    <option value="">En Yeni</option>
+                                    <option value="oldest" selected="@(Model.Filter.SortBy == "oldest")">En Eski</option>
+                                    <option value="rating" selected="@(Model.Filter.SortBy == "rating")">En Yüksek IMDb</option>
+                                    <option value="popular" selected="@(Model.Filter.SortBy == "popular")">En Çok İzlenen</option>
+                                    <option value="title" selected="@(Model.Filter.SortBy == "title")">İsim (A-Z)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 @if (Model.Movies.Any())

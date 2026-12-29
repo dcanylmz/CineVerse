@@ -7,5 +7,6 @@
         public decimal? MinImdb { get; set; }
         public int? MinYear { get; set; }
         public int? MaxYear { get; set; }
+        public string? SortBy { get; set; }
     }
 }
