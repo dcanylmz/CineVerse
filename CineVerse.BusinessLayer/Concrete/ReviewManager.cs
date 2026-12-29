@@ -4,6 +4,7 @@ using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using System.Linq.Expressions;
+using static System.Net.WebRequestMethods;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -53,6 +54,23 @@ namespace CineVerse.BusinessLayer.Concrete
         {
             _validator.ValidateAndThrow(entity);
             _reviewDal.Update(entity);
+        }
+
+        public List<Review> TGetAllWithDetails()
+        {
+            return _reviewDal.GetAllWithDetails();
+        }
+
+        public void TChangeApproval(int id)
+        {
+            var user = _reviewDal.GetById(id);
+            if (user == null)
+            {
+                return;
+            }
+
+            user.ReviewIsApproved = !user.ReviewIsApproved;
+            _reviewDal.Update(user);
         }
     }
 }

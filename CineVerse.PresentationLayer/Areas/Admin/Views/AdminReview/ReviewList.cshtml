@@ -1,0 +1,79 @@
+﻿@model List<CineVerse.EntityLayer.Entities.Review>
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<main class="admin-content" id="adminContent">
+
+    <section class="page-header">
+        <div>
+            <h1>Yorum Yönetimi</h1>
+            <p>Toplam @Model.Count yorum, @Model.Count(x => !x.ReviewIsApproved) onay bekliyor</p>
+        </div>
+    </section>
+
+    <section class="ad-card table-card">
+        <div class="table-wrap">
+            @if (Model.Any())
+            {
+                <table class="ad-table">
+                    <thead>
+                        <tr>
+                            <th>Film</th>
+                            <th>Kullanıcı</th>
+                            <th>Yorum</th>
+                            <th>Tarih</th>
+                            <th>Puan</th>
+                            <th class="col-status">Durum</th>
+                            <th class="col-actions">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Movie.MovieTitle</td>
+
+                                <td>@item.AppUser.Name @item.AppUser.Surname</td>
+                                
+                                <td>
+                                    <strong>@item.ReviewTitle</strong>
+                                    <div>@item.ReviewComment</div>
+                                </td>
+
+                                <td>@(item.ReviewDate.ToString("dd.MM.yyyy") ?? "-")</td>
+
+                                <td>@item.ReviewRating</td>
+                                
+                                <td class="col-status">
+                                    @if (item.ReviewStatus)
+                                    {
+                                        <span class="status-badge status-badge--active">Yayında</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-badge--inactive">Bekliyor</span>
+                                    }
+                                </td>
+
+                                <td class="col-actions">
+                                    <form asp-action="ChangeApproval" asp-route-id="@item.ReviewId" method="post">
+                                        <button type="submit" class="ad-btn">@(item.ReviewIsApproved ? "Yayından Kaldır" : "Onayla")</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-state__icon"><i class="bi bi-chat-square-quote"></i></div>
+                    <h3>Henüz yorum yok</h3>
+                    <p>Kullanıcılar yorum yaptıkça burada listelenecek.</p>
+                </div>
+            }
+        </div>
+    </section>
+</main>

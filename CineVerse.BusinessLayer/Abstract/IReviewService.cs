@@ -7,5 +7,7 @@ namespace CineVerse.BusinessLayer.Abstract
 {
     public interface IReviewService:IGenericService<Review>
     {
+        public List<Review> TGetAllWithDetails();
+        void TChangeApproval(int id);
     }
 }
