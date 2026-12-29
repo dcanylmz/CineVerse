@@ -84,7 +84,7 @@ namespace CineVerse.DataAccessLayer.Seed
                     continue;
                 }
 
-                if (context.MovieActors.Any(x => x.Actor.ActorId == x.Movie.MovieId))
+                if (context.MovieActors.Any(x => x.MovieId == movie.MovieId && x.ActorId == actor.ActorId))
                 {
                     continue;
                 }
@@ -96,6 +96,33 @@ namespace CineVerse.DataAccessLayer.Seed
                     CharacterName = item.CharacterName,
                     CastOrder = item.CastOrder,
                     IsLeadingRole = item.IsLeadingRole
+                });
+            }
+
+            context.SaveChanges();
+        }
+
+        private static void SeedReviews(CineverseContext context)
+        {
+            foreach (var item in ReviewSeedData.GetReviews())
+            {
+                var movie = context.Movies.FirstOrDefault(x => x.MovieTitle == item.MovieTitle);
+                var user = context.Reviews.FirstOrDefault(x=> x.rew );
+
+                // 1. İkisinden biri yoksa atla
+                // 2. Bu kullanıcının bu filme yorumu varsa atla
+
+                context.Reviews.Add(new Review
+                {
+                    MovieId = movie.MovieId,
+                    AppUserId = user.AppUserId,
+                    ReviewTitle = item.Title,
+                    ReviewComment = item.Comment,
+                    ReviewRating = item.Rating,
+                    ReviewDate = DateTime.Now.AddDays(-item.DaysAgo),
+                    ReviewIsApproved = item.IsApproved,
+                    ReviewContainsSpoiler = item.ContainsSpoiler,
+                    ReviewStatus = true
                 });
             }
 
