@@ -16,14 +16,20 @@ namespace CineVerse.PresentationLayer.Controllers
             _genreService = genreService;
         }
 
-        
+
         public IActionResult MovieList(MovieFilter filter)
         {
+            if (filter.PageNumber < 1)
+            {
+                filter.PageNumber = 1;
+            }
+
             var model = new MovieListViewModel
             {
                 Movies = _movieService.TGetFilteredMovies(filter),
                 Genres = _genreService.TGetListByFilter(x => x.GenreStatus),
-                Filter = filter
+                Filter = filter,
+                TotalCount = _movieService.TGetFilteredMovieCount(filter)
             };
 
             return View(model);

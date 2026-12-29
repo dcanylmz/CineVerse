@@ -84,5 +84,10 @@ namespace CineVerse.BusinessLayer.Concrete
         {
             return _movieDal.GetFilteredMovies(filter);
         }
+
+        public int TGetFilteredMovieCount(MovieFilter filter)
+        {
+            return _movieDal.GetFilteredMovieCount(filter);
+        }
     }
 }

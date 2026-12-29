@@ -11,5 +11,6 @@ namespace CineVerse.DataAccessLayer.Abstract
         List<Movie> GetFeaturedMovies(int count);
         List<Movie> GetLatestMovies(int count);
         List<Movie> GetFilteredMovies(MovieFilter filter);
+        int GetFilteredMovieCount(MovieFilter filter);
     }
 }

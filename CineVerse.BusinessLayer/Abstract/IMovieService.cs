@@ -14,6 +14,6 @@ namespace CineVerse.BusinessLayer.Abstract
         public List<Movie> TGetFeaturedMovies(int count);
         public List<Movie> TGetLatestMovies(int count);
         List<Movie> TGetFilteredMovies(MovieFilter filter);
-
+        int TGetFilteredMovieCount(MovieFilter filter);
     }
 }
