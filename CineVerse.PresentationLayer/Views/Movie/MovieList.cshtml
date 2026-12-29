@@ -1,4 +1,4 @@
-﻿@model List<CineVerse.EntityLayer.Entities.Movie>
+﻿@model CineVerse.PresentationLayer.Models.MovieListViewModel
 @{
     Layout = "~/Views/UILayout/Index.cshtml";
     ViewData["Title"] = "Filmler";
@@ -17,11 +17,11 @@
                 <span class="discovery-hero__eyebrow">Sinema Dünyası</span>
                 <h1 class="discovery-hero__title">Yeni Favori <span>Filmini Keşfet</span></h1>
                 <p class="discovery-hero__desc">Klasiklerden yeni yapımlara, izleyecek film burada.</p>
-                <form class="hero-search" asp-controller="Movie" asp-action="MovieList" method="get">
+                <div class="hero-search" asp-controller="Movie" asp-action="MovieList" method="get">
                     <i class="bi bi-search hero-search__icon"></i>
-                    <input class="hero-search__input" name="search" type="search" value="@ViewBag.Search" placeholder="Film adı yaz" aria-label="Film ara">
-                    <button class="btn-cv btn-cv--primary" type="submit"><i class="bi bi-search"></i><span>Film Ara</span></button>
-                </form>
+                    <input class="hero-search__input" name="search" type="search" value="@Model.Filter.Search" placeholder="Film adı yaz" aria-label="Film ara" form="filterForm">
+                    <button class="btn-cv btn-cv--primary" type="submit"><i class="bi bi-search" form="filterForm"></i><span>Film Ara</span></button>
+                </div>
             </div>
         </div>
     </div>
@@ -29,33 +29,42 @@
 
 <section class="catalog-section" id="catalog">
     <div class="cv-container">
-        <div class="catalog-toolbar">
-            <h2 class="catalog-title">Filmler</h2>
-            <p class="catalog-count"><strong>@Model.Count</strong> film bulundu</p>
-        </div>
+        <div class="catalog-layout">
 
-        @if (Model.Any())
-        {
-            <div class="movie-results" data-view="grid">
-                @foreach (var movie in Model)
+            <partial name="_MovieFilterPanel" />
+
+            <div class="catalog-main">
+                <div class="catalog-toolbar">
+                    <h2 class="catalog-title">Filmler</h2>
+                    <p class="catalog-count"><strong>@Model.Movies.Count</strong> film bulundu</p>
+                    <button class="btn-filter-toggle d-lg-none mt-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterSidebar"><i class="bi bi-sliders2"></i>Filtreler</button>
+                </div>
+
+                @if (Model.Movies.Any())
                 {
-                    <partial name="_MovieCard" model="movie" />
+                    <div class="movie-results" data-view="grid">
+                        @foreach (var movie in Model.Movies)
+                        {
+                            <partial name="_MovieCard" model="movie" />
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <div class="empty-state__visual">
+                            <i class="bi bi-camera-reels"></i>
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h3>Film Bulunamadı</h3>
+                        <p>Aradığın kritere uygun film yok. Başka bir isim dene ya da tüm filmlere bak.</p>
+                        <div class="empty-state__actions">
+                            <a class="btn-cv btn-cv--primary btn-cv--sm" asp-controller="Movie" asp-action="MovieList">Tüm Filmler</a>
+                        </div>
+                    </div>
                 }
             </div>
-        }
-        else
-        {
-            <div class="empty-state">
-                <div class="empty-state__visual">
-                    <i class="bi bi-camera-reels"></i>
-                    <i class="bi bi-search"></i>
-                </div>
-                <h3>Film Bulunamadı</h3>
-                <p>Aradığın kritere uygun film yok. Başka bir isim dene ya da tüm filmlere bak.</p>
-                <div class="empty-state__actions">
-                    <a class="btn-cv btn-cv--primary btn-cv--sm" asp-controller="Movie" asp-action="MovieList">Tüm Filmler</a>
-                </div>
-            </div>
-        }
+
+        </div>
     </div>
 </section>
