@@ -19,5 +19,42 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             var values = _context.Movies.Include(x => x.Genre).ToList();
             return values;
         }
+        public List<Movie> GetTrendingMovies(int count)
+        {
+            return _context.Movies
+                .Where(x => x.MovieStatus && x.MovieIsTrending)
+                .Include(x => x.Genre)
+                .OrderByDescending(x => x.MovieViewCount)
+                .Take(count)
+                .ToList();
+        }
+
+        public List<Movie> GetTopRatedMovies(int count)
+        {
+            return _context.Movies
+                .Where(x => x.MovieStatus)
+                .Include(x => x.Genre)
+                .OrderByDescending(x => x.MovieImdbRating)
+                .Take(count)
+                .ToList();
+        }
+        public List<Movie> GetFeaturedMovies(int count)
+        {
+            return _context.Movies
+                .Where(x => x.MovieStatus && x.MovieIsFeatured)
+                .Include(x => x.Genre)
+                .OrderByDescending(x => x.MovieImdbRating)
+                .Take(count)
+                .ToList();
+        }
+        public List<Movie> GetLatestMovies(int count)
+        {
+            return _context.Movies
+                .Where(x => x.MovieStatus)
+                .Include(x => x.Genre)
+                .OrderByDescending(x => x.MovieReleaseDate)
+                .Take(count)
+                .ToList();
+        }
     }
 }

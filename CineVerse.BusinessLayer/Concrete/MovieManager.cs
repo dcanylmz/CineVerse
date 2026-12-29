@@ -58,5 +58,25 @@ namespace CineVerse.BusinessLayer.Concrete
             _validator.ValidateAndThrow(entity);
             _movieDal.Update(entity);
         }
+
+        public List<Movie> TGetTrendingMovies(int count)
+        {
+            return _movieDal.GetTrendingMovies(count);
+        }
+
+        public List<Movie> TGetTopRatedMovies(int count)
+        {
+            return _movieDal.GetTopRatedMovies(count);
+        }
+
+        public List<Movie> TGetFeaturedMovies(int count)
+        {
+            return _movieDal.GetFeaturedMovies(count);
+        }
+
+        public List<Movie> TGetLatestMovies(int count)
+        {
+            return _movieDal.GetLatestMovies(count);
+        }
     }
 }
