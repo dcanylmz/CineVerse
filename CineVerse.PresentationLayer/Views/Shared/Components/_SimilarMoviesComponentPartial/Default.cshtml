@@ -1,0 +1,20 @@
+﻿@model List<CineVerse.EntityLayer.Entities.Movie>
+
+@if (Model.Any())
+{
+    <section class="detail-section" id="similar">
+        <div class="cv-container">
+            <span class="section-kicker">Bunlar da Var</span>
+            <h2 class="section-title mb-4">Benzer Filmler</h2>
+
+            <div class="content-row">
+                <div class="content-row__track" id="similarTrack">
+                    @foreach (var movie in Model)
+                    {
+                        <partial name="_MovieCard" model="movie" />
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}

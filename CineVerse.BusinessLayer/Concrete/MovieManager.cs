@@ -94,5 +94,10 @@ namespace CineVerse.BusinessLayer.Concrete
         {
             return _movieDal.GetMovieDetail(id);
         }
+
+        public List<Movie> TGetSimilarMovies(int movieId, int? genreId, int count)
+        {
+            return _movieDal.GetSimilarMovies(movieId, genreId, count);
+        }
     }
 }

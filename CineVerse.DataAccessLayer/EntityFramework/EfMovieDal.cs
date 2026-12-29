@@ -122,5 +122,15 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .Include(x => x.Genre)
                 .FirstOrDefault(x => x.MovieId == id && x.MovieStatus);
         }
+
+        public List<Movie> GetSimilarMovies(int movieId, int? genreId, int count)
+        {
+            return _context.Movies
+                .Where(x => x.MovieStatus && x.GenreId == genreId && x.MovieId != movieId)
+                .Include(x => x.Genre)
+                .OrderByDescending(x => x.MovieImdbRating)
+                .Take(count)
+                .ToList();
+        }
     }
 }

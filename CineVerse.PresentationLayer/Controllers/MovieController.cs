@@ -20,7 +20,7 @@ namespace CineVerse.PresentationLayer.Controllers
             _reviewService = reviewService;
         }
 
-
+        
         public IActionResult MovieList(MovieFilter filter)
         {
             if (filter.PageNumber < 1)
@@ -44,7 +44,8 @@ namespace CineVerse.PresentationLayer.Controllers
 
             if (movie == null)
             {
-                return NotFound();
+                Response.StatusCode = 404;
+                return View("MovieNotFound");
             }
 
             return View(movie);
@@ -57,7 +58,8 @@ namespace CineVerse.PresentationLayer.Controllers
 
             if (movie == null)
             {
-                return NotFound();
+                Response.StatusCode = 404;
+                return View("MovieNotFound");
             }
 
             try
