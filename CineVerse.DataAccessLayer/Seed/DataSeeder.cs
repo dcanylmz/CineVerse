@@ -11,6 +11,8 @@ namespace CineVerse.DataAccessLayer.Seed
             SeedActors(context);
             SeedMovies(context);
             SeedCast(context);
+            SeedUsers(context);
+            SeedReviews(context);
         }
 
         private static void SeedGenres(CineverseContext context)
@@ -102,15 +104,37 @@ namespace CineVerse.DataAccessLayer.Seed
             context.SaveChanges();
         }
 
+        private static void SeedUsers(CineverseContext context)
+        {
+            foreach (var user in ReviewSeedData.GetUsers())
+            {
+                if (!context.AppUsers.Any(x => x.Email == user.Email))
+                {
+                    context.AppUsers.Add(user);
+                }
+            }
+
+            context.SaveChanges();
+        }
+
         private static void SeedReviews(CineverseContext context)
         {
             foreach (var item in ReviewSeedData.GetReviews())
             {
                 var movie = context.Movies.FirstOrDefault(x => x.MovieTitle == item.MovieTitle);
-                var user = context.Reviews.FirstOrDefault(x=> x.rew );
+                var user = context.AppUsers.FirstOrDefault(x => x.Email == item.UserEmail);
+                
+                // İkisinden biri yoksa bu yorumu atla
+                if (movie == null || user == null)
+                {
+                    continue;
+                }
 
-                // 1. İkisinden biri yoksa atla
-                // 2. Bu kullanıcının bu filme yorumu varsa atla
+                // Bu kullanıcı bu filme zaten yorum yazdıysa atla
+                if (context.Reviews.Any(x => x.MovieId == movie.MovieId && x.AppUserId == user.AppUserId))
+                {
+                    continue;
+                }
 
                 context.Reviews.Add(new Review
                 {
@@ -128,5 +152,6 @@ namespace CineVerse.DataAccessLayer.Seed
 
             context.SaveChanges();
         }
+        
     }
 }
