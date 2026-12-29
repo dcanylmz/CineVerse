@@ -1,0 +1,32 @@
+﻿@model List<CineVerse.EntityLayer.Entities.MovieActor>
+
+<section class="detail-section" id="cast">
+    <div class="cv-container">
+        <span class="section-kicker">Kadro</span>
+        <h2 class="section-title mb-4">Oyuncular</h2>
+
+        @if (Model.Any())
+        {
+            <div class="full-cast-grid">
+                @foreach (var item in Model)
+                {
+                    <article class="cast-card">
+                        <div class="cast-card__portrait">
+                            <span class="cast-card__initials">@item.Actor.ActorName[0]@item.Actor.ActorSurname[0]</span>
+                            @if (!string.IsNullOrEmpty(item.Actor.ActorImageUrl))
+                            {
+                                <img src="@item.Actor.ActorImageUrl" alt="@item.Actor.ActorName @item.Actor.ActorSurname" loading="lazy">
+                            }
+                        </div>
+                        <h3 class="cast-card__name">@item.Actor.ActorName @item.Actor.ActorSurname</h3>
+                        <p class="cast-card__role">@item.CharacterName</p>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="cast-empty">Bu film için kadro bilgisi henüz eklenmedi.</p>
+        }
+    </div>
+</section>
