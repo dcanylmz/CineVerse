@@ -10,6 +10,7 @@ namespace CineVerse.DataAccessLayer.Seed
             SeedGenres(context);
             SeedActors(context);
             SeedMovies(context);
+            SeedCast(context);
         }
 
         private static void SeedGenres(CineverseContext context)
@@ -67,6 +68,35 @@ namespace CineVerse.DataAccessLayer.Seed
                 var genre = context.Genres.First(x => x.GenreTitle == item.GenreTitle);
                 item.Movie.GenreId = genre.GenreId;
                 context.Movies.Add(item.Movie);
+            }
+
+            context.SaveChanges();
+        }
+        private static void SeedCast(CineverseContext context)
+        {
+            foreach (var item in CastSeedData.GetCast())
+            {
+                var movie = context.Movies.FirstOrDefault(x => x.MovieTitle == item.MovieTitle);
+                var actor = context.Actors.FirstOrDefault(x => x.ActorName == item.ActorName && x.ActorSurname == item.ActorSurname);
+
+                if (movie == null || actor == null)
+                {
+                    continue;
+                }
+
+                if (context.MovieActors.Any(x => x.Actor.ActorId == x.Movie.MovieId))
+                {
+                    continue;
+                }
+
+                context.MovieActors.Add(new MovieActor
+                {
+                    MovieId = movie.MovieId,
+                    ActorId = actor.ActorId,
+                    CharacterName = item.CharacterName,
+                    CastOrder = item.CastOrder,
+                    IsLeadingRole = item.IsLeadingRole
+                });
             }
 
             context.SaveChanges();
