@@ -8,5 +8,7 @@
         public int? MinYear { get; set; }
         public int? MaxYear { get; set; }
         public string? SortBy { get; set; }
+        public int PageNumber { get; set; } = 1;
+        public int PageSize { get; } = 12;
     }
 }

@@ -57,7 +57,7 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .Take(count)
                 .ToList();
         }
-        public List<Movie> GetFilteredMovies(MovieFilter filter)
+        private IQueryable<Movie> ApplyFilters(MovieFilter filter)
         {
             IQueryable<Movie> query = _context.Movies
                 .Where(x => x.MovieStatus)
@@ -73,6 +73,7 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             {
                 query = query.Where(x => x.GenreId == filter.GenreId.Value);
             }
+
             if (filter.MinImdb.HasValue)
             {
                 query = query.Where(x => x.MovieImdbRating >= filter.MinImdb.Value);
@@ -82,21 +83,36 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             {
                 query = query.Where(x => x.MovieReleaseDate.Year >= filter.MinYear.Value);
             }
+
             if (filter.MaxYear.HasValue)
             {
                 query = query.Where(x => x.MovieReleaseDate.Year <= filter.MaxYear.Value);
             }
-            query = filter.SortBy switch
+
+            return query;
+        }
+        public List<Movie> GetFilteredMovies(MovieFilter filter)
+        {
+            var query = ApplyFilters(filter); 
+
+            var ordered = filter.SortBy switch
             {
                 "oldest" => query.OrderBy(x => x.MovieReleaseDate),
                 "rating" => query.OrderByDescending(x => x.MovieImdbRating),
-                "popular" => query.OrderBy(x => x.MovieImdbRating),
+                "popular" => query.OrderByDescending(x => x.MovieViewCount),
                 "title" => query.OrderBy(x => x.MovieTitle),
-                // "popular" ve "title" satırlarını sen yaz
                 _ => query.OrderByDescending(x => x.MovieReleaseDate)
             };
 
-            return query.ToList();
+            return ordered
+                .ThenBy(x => x.MovieId)                            
+                .Skip((filter.PageNumber - 1) * filter.PageSize)  
+                .Take(filter.PageSize)                            
+                .ToList();                                        
+        }
+        public int GetFilteredMovieCount(MovieFilter filter)
+        {
+            return ApplyFilters(filter).Count();
         }
     }
 }
