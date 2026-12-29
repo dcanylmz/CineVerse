@@ -3,6 +3,7 @@
     Layout = "~/Views/UILayout/Index.cshtml";
     ViewData["Title"] = Model.MovieTitle;
     var hasCover = !string.IsNullOrEmpty(Model.MovieCoverImageUrl);
+    var trailerUrl = CineVerse.BusinessLayer.Helpers.YouTubeHelper.GetEmbedUrl(Model.MovieTrailerUrl);
 }
 
 @section Styles {
@@ -46,8 +47,26 @@
                 </div>
 
                 <p class="detail-description">@Model.MovieDescription</p>
+                @if (trailerUrl != null)
+                {
+                    <div class="detail-actions">
+                        <a class="btn-cv btn-cv--primary" href="#trailer"><i class="bi bi-play-fill"></i>Fragmanı İzle</a>
+                    </div>
+                }
             </div>
         </div>
     </div>
 </section>
+@if (trailerUrl != null)
+{
+    <section class="detail-section" id="trailer">
+        <div class="cv-container">
+            <span class="section-kicker">Fragman</span>
+            <h2 class="section-title mb-4">@Model.MovieTitle Fragmanı</h2>
+            <div class="trailer-stage rounded-4 overflow-hidden">
+                <iframe class="w-100 h-100" src="@trailerUrl" title="@Model.MovieTitle fragmanı" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+    </section>
+}
 @await Component.InvokeAsync("_MovieCastComponentPartial", new { movieId = Model.MovieId })

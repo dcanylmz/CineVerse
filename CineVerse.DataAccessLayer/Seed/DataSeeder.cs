@@ -11,6 +11,7 @@ namespace CineVerse.DataAccessLayer.Seed
             SeedActors(context);
             SeedMovies(context);
             SeedCovers(context);
+            SeedTrailers(context);
             SeedCast(context);
             SeedUsers(context);
             SeedReviews(context);
@@ -171,6 +172,29 @@ namespace CineVerse.DataAccessLayer.Seed
                 if (movie != null && string.IsNullOrEmpty(movie.MovieCoverImageUrl))
                 {
                     movie.MovieCoverImageUrl = cover.Value;
+                }
+            }
+
+            context.SaveChanges();
+        }
+        private static void SeedTrailers(CineverseContext context)
+        {
+            var trailers = new Dictionary<string, string>
+            {
+                ["Başlangıç"] = "https://www.youtube.com/watch?v=YoHD9XEInc0",
+                ["Yıldızlararası"] = "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+                ["Kara Şövalye"] = "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+                ["Esaretin Bedeli"] = "https://www.youtube.com/watch?v=PLl99DlL6b4",
+                ["Matrix"] = "https://www.youtube.com/watch?v=vKQi3bBA1y8"
+            };
+
+            foreach (var trailer in trailers)
+            {
+                var movie = context.Movies.FirstOrDefault(x => x.MovieTitle == trailer.Key);
+
+                if (movie != null && string.IsNullOrEmpty(movie.MovieTrailerUrl))
+                {
+                    movie.MovieTrailerUrl = trailer.Value;
                 }
             }
 
