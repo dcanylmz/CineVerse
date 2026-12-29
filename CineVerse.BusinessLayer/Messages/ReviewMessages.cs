@@ -9,5 +9,6 @@
         public const string RatingRange = "Puan 1 ile 10 arasında olmalıdır.";
         public const string MovieRequired = "Yorum yapılacak film bulunamadı.";
         public const string UserRequired = "Lütfen bir kullanıcı seçin.";
+        public const string AlreadyReviewed = "Bu filme zaten yorum yaptınız.";
     }
 }
