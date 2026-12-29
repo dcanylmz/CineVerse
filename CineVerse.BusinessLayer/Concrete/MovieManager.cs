@@ -5,7 +5,6 @@ using CineVerse.EntityLayer.Entities;
 using CineVerse.EntityLayer.Filters;
 using FluentValidation;
 using System.Linq.Expressions;
-using static System.Net.WebRequestMethods;
 
 namespace CineVerse.BusinessLayer.Concrete
 {

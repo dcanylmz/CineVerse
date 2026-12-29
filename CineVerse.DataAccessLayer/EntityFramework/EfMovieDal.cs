@@ -66,7 +66,8 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             if (!string.IsNullOrEmpty(filter.Search))
             {
                 query = query.Where(x => x.MovieTitle.Contains(filter.Search)
-                    || (x.MovieOriginalTitle != null && x.MovieOriginalTitle.Contains(filter.Search)));
+                    || (x.MovieOriginalTitle != null
+                        && EF.Functions.Collate(x.MovieOriginalTitle, "Latin1_General_CI_AI").Contains(filter.Search)));
             }
 
             if (filter.GenreId.HasValue)

@@ -1,0 +1,52 @@
+﻿@model CineVerse.EntityLayer.Entities.Movie
+@{
+    Layout = "~/Views/UILayout/Index.cshtml";
+    ViewData["Title"] = Model.MovieTitle;
+    var hasCover = !string.IsNullOrEmpty(Model.MovieCoverImageUrl);
+}
+
+@section Styles {
+    <link href="~/ui/movie-detail.css" rel="stylesheet">
+}
+
+<section class="detail-hero @(hasCover ? "" : "detail-hero--poster-bg")">
+    <div class="detail-hero__media"><img src="@(hasCover ? Model.MovieCoverImageUrl : Model.MoviePosterUrl)" alt=""></div>
+    <div class="detail-hero__overlay detail-hero__overlay--h"></div>
+    <div class="detail-hero__overlay detail-hero__overlay--v"></div>
+
+    <div class="cv-container">
+        <div class="detail-hero__inner">
+            <figure class="detail-poster">
+                <img src="@Model.MoviePosterUrl" alt="@Model.MovieTitle afişi">
+            </figure>
+
+            <div class="detail-hero__info">
+                <ol class="cv-breadcrumb">
+                    <li><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                    <li><a asp-controller="Movie" asp-action="MovieList">Filmler</a></li>
+                    <li><span aria-current="page">@Model.MovieTitle</span></li>
+                </ol>
+
+                <div class="detail-hero__badges">
+                    <span class="imdb-chip"><i class="bi bi-star-fill"></i>@Model.MovieImdbRating.ToString("0.0")<small>IMDb</small></span>
+                </div>
+
+                <h1 class="detail-title">@Model.MovieTitle</h1>
+                <p class="detail-original-title">@Model.MovieOriginalTitle</p>
+
+                <div class="meta-list detail-meta">
+                    <span>@Model.MovieReleaseDate.ToString("dd.MM.yyyy")</span>
+                    <span class="meta-dot">@Model.MovieDuration dk</span>
+                    <span class="age-rating">@Model.MovieAgeRating</span>
+                    <span class="cv-badge cv-badge--outline">@Model.MovieQuality</span>
+                </div>
+
+                <div class="genre-badges">
+                    <a class="genre-badge" asp-controller="Movie" asp-action="MovieList" asp-route-genreId="@Model.GenreId">@Model.Genre?.GenreTitle</a>
+                </div>
+
+                <p class="detail-description">@Model.MovieDescription</p>
+            </div>
+        </div>
+    </div>
+</section>
