@@ -2,6 +2,8 @@
 using CineVerse.EntityLayer.Filters;
 using CineVerse.PresentationLayer.Models;
 using Microsoft.AspNetCore.Mvc;
+using CineVerse.EntityLayer.Entities;
+using FluentValidation;
 
 namespace CineVerse.PresentationLayer.Controllers
 {
@@ -9,11 +11,13 @@ namespace CineVerse.PresentationLayer.Controllers
     {
         private readonly IMovieService _movieService;
         private readonly IGenreService _genreService;
+        private readonly IReviewService _reviewService;
 
-        public MovieController(IMovieService movieService, IGenreService genreService)
+        public MovieController(IMovieService movieService, IGenreService genreService, IReviewService reviewService)
         {
             _movieService = movieService;
             _genreService = genreService;
+            _reviewService = reviewService;
         }
 
 
@@ -44,6 +48,34 @@ namespace CineVerse.PresentationLayer.Controllers
             }
 
             return View(movie);
+        }
+
+        [HttpPost]
+        public IActionResult AddReview([Bind("MovieId,AppUserId,ReviewTitle,ReviewComment,ReviewRating,ReviewContainsSpoiler")] Review review)
+        {
+            var movie = _movieService.TGetMovieDetail(review.MovieId);
+
+            if (movie == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                _reviewService.TInsert(review);
+            }
+            catch (ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                }
+
+                return View("MovieDetail", movie);
+            }
+
+            TempData["ReviewSuccess"] = "Yorumun alındı. Onaylandıktan sonra yayınlanacak.";
+            return RedirectToAction("MovieDetail", "Movie", new { id = review.MovieId }, "review-form");
         }
     }
 }
