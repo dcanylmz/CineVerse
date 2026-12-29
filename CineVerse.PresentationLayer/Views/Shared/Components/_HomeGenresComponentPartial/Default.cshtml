@@ -1,0 +1,30 @@
+﻿@model List<CineVerse.EntityLayer.Entities.Genre>
+@{
+    var tints = new[] { "229, 9, 70", "0, 170, 255", "186, 104, 200", "255, 170, 0", "72, 199, 142", "255, 92, 180", "230, 190, 120", "120, 110, 255" };
+    var index = 0;
+}
+
+<section class="content-section" id="genres">
+    <div class="cv-container">
+        <div class="section-head">
+            <h2 class="section-title"><span class="section-title__icon"><i class="bi bi-grid-1x2"></i></span>Popüler Kategoriler</h2>
+        </div>
+
+        <div class="genre-grid">
+            @foreach (var genre in Model)
+            {
+                <a class="genre-card" href="/Movie/MovieList?genreId=@genre.GenreId" style="--genre-tint: @tints[index % tints.Length]">
+                    <div class="genre-card__content">
+                        <div>
+                            <i class="@genre.GenreIcon fs-2"></i>
+                            <h3 class="genre-card__name">@genre.GenreTitle</h3>
+                            <span class="genre-card__count">@genre.Movies.Count film</span>
+                        </div>
+                        <span class="genre-card__arrow"><i class="bi bi-arrow-right"></i></span>
+                    </div>
+                </a>
+                index++;
+            }
+        </div>
+    </div>
+</section>
