@@ -1,0 +1,41 @@
+﻿using CineVerse.DataAccessLayer.Context;
+using CineVerse.EntityLayer.Entities;
+
+namespace CineVerse.DataAccessLayer.Seed
+{
+    public static class DataSeeder
+    {
+        public static void Seed(CineverseContext context)
+        {
+            SeedGenres(context);
+        }
+
+        private static void SeedGenres(CineverseContext context)
+        {
+            var genres = new List<Genre>
+            {
+                new() { GenreTitle = "Aksiyon", GenreIcon = "bi bi-lightning-charge" },
+                new() { GenreTitle = "Bilim Kurgu", GenreIcon = "bi bi-rocket-takeoff" },
+                new() { GenreTitle = "Komedi", GenreIcon = "bi bi-emoji-laughing" },
+                new() { GenreTitle = "Romantik", GenreIcon = "bi bi-heart" },
+                new() { GenreTitle = "Korku", GenreIcon = "bi bi-moon-stars" },
+                new() { GenreTitle = "Gerilim", GenreIcon = "bi bi-search" },
+                new() { GenreTitle = "Macera", GenreIcon = "bi bi-compass" },
+                new() { GenreTitle = "Fantastik", GenreIcon = "bi bi-magic" },
+                new() { GenreTitle = "Animasyon", GenreIcon = "bi bi-palette" },
+                
+                
+            };
+
+            foreach (var genre in genres)
+            {
+                if (!context.Genres.Any(x => x.GenreTitle == genre.GenreTitle))
+                {
+                    context.Genres.Add(genre);
+                }
+            }
+
+            context.SaveChanges();
+        }
+    }
+}

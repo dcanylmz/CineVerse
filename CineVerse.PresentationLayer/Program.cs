@@ -14,6 +14,8 @@ builder.Services.AddCineVerseServices();
 
 var app = builder.Build();
 
+app.Services.SeedCineVerseData();
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

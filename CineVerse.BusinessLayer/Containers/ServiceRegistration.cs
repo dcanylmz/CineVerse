@@ -4,6 +4,7 @@ using CineVerse.BusinessLayer.ValidationRules;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.DataAccessLayer.Context;
 using CineVerse.DataAccessLayer.EntityFramework;
+using CineVerse.DataAccessLayer.Seed;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,6 +40,13 @@ namespace CineVerse.BusinessLayer.Containers
             services.AddScoped<IValidator<Actor>, ActorValidator>();
             services.AddScoped<IValidator<MovieActor>, MovieActorValidator>();
             services.AddScoped<IValidator<Review>, ReviewValidator>();
+        }
+
+        public static void SeedCineVerseData(this IServiceProvider provider)
+        {
+            using var scope = provider.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<CineverseContext>();
+            DataSeeder.Seed(context);
         }
     }
 }
