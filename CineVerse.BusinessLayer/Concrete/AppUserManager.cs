@@ -1,6 +1,5 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
-using CineVerse.DataAccessLayer.EntityFramework;
 using CineVerse.EntityLayer.Entities;
 using System.Linq.Expressions;
 

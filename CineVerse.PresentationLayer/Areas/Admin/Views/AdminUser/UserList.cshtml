@@ -1,0 +1,68 @@
+﻿@model List<CineVerse.EntityLayer.Entities.AppUser>
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<main class="admin-content" id="adminContent">
+
+    <section class="page-header">
+        <div>
+            <h1>Kullanıcı Yönetimi</h1>
+            <p>Toplam @Model.Count kullanıcı</p>
+        </div>
+    </section>
+
+    <section class="ad-card table-card">
+        <div class="table-wrap">
+            @if (Model.Any())
+            {
+                <table class="ad-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>Kullanıcı</th>
+                            <th>E-posta</th>
+                            <th>Kayıt Tarihi</th>
+                            <th class="col-status">Durum</th>
+                            <th class="col-actions">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="col-id"><span class="id-chip">#@item.AppUserId</span></td>
+                                <td>@item.Name @item.Surname</td>
+                                <td>@item.Email</td>
+                                <td>@(item.CreatedDate.ToString("dd.MM.yyyy") ?? "-")</td>
+                                <td class="col-status">
+                                    @if (item.Status)
+                                    {
+                                        <span class="status-badge status-badge--active">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-badge--inactive">Pasif</span>
+                                    }
+                                </td>
+                                <td class="col-actions">
+                                    <form asp-action="ChangeStatus" asp-route-id="@item.AppUserId" method="post">
+                                        <button type="submit" class="ad-btn">@(item.Status ? "Pasif Yap" : "Aktif Yap")</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-state__icon"><i class="bi bi-people"></i></div>
+                    <h3>Henüz kullanıcı yok</h3>
+                    <p>Kullanıcılar kayıt oldukça burada listelenecek.</p>
+                </div>
+            }
+        </div>
+    </section>
+</main>
