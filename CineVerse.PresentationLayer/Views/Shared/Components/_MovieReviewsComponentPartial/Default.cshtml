@@ -1,0 +1,44 @@
+﻿@model List<CineVerse.EntityLayer.Entities.Review>
+
+<section class="detail-section" id="reviews">
+    <div class="cv-container">
+        <span class="section-kicker">Topluluk</span>
+        <h2 class="section-title mb-4">Puanlar ve Yorumlar</h2>
+
+        @if (Model.Any())
+        {
+            <div class="rating-card rating-card--community mb-4">
+                <div class="rating-card__label"><i class="bi bi-people-fill"></i>Kullanıcı Puanı</div>
+                <div class="rating-big"><strong>@Model.Average(x => x.ReviewRating).ToString("0.0")</strong><span>/ 10</span></div>
+                <p class="rating-card__count mt-2"><strong>@Model.Count</strong> yorum</p>
+            </div>
+
+            <div class="reviews-grid">
+                @foreach (var review in Model)
+                {
+                    <article class="review-card">
+                        <header class="review-card__head">
+                            <span class="review-avatar">@review.AppUser.Name[0]@review.AppUser.Surname[0]</span>
+                            <div>
+                                <p class="review-card__author">@review.AppUser.Name @review.AppUser.Surname</p>
+                                <span class="review-card__date">@review.ReviewDate.ToString("dd.MM.yyyy")</span>
+                            </div>
+                            <span class="review-score"><i class="bi bi-star-fill"></i>@review.ReviewRating<small>/10</small></span>
+                        </header>
+                        <h3 class="review-card__title">@review.ReviewTitle</h3>
+                        <div class="review-card__body @(review.ReviewContainsSpoiler ? "is-spoiler" : "")">
+                            <p class="review-card__text">@review.ReviewComment</p>
+                            <div class="reveal-spoiler">
+                                <button class="btn-cv btn-cv--glass btn-cv--xs" type="button" onclick="this.closest('.review-card__body').classList.remove('is-spoiler')"><i class="bi bi-eye"></i>Spoiler'ı Göster</button>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="reviews-empty">Bu film için henüz yorum yok.</p>
+        }
+    </div>
+</section>

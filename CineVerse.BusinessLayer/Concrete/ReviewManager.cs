@@ -70,6 +70,11 @@ namespace CineVerse.BusinessLayer.Concrete
             review.ReviewIsApproved = !review.ReviewIsApproved;
             _reviewDal.Update(review);
         }
+
+        public List<Review> TGetApprovedReviewsByMovieId(int movieId)
+        {
+            return _reviewDal.GetApprovedReviewsByMovieId(movieId);
+        }
     }
 }
 

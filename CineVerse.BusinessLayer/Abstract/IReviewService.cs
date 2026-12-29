@@ -9,5 +9,7 @@ namespace CineVerse.BusinessLayer.Abstract
     {
         public List<Review> TGetAllWithDetails();
         void TChangeApproval(int id);
+        List<Review> TGetApprovedReviewsByMovieId(int movieId);
+
     }
 }

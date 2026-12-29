@@ -22,5 +22,13 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 .OrderByDescending(x => x.ReviewDate)
                 .ToList();
         }
+        public List<Review> GetApprovedReviewsByMovieId(int movieId)
+        {
+            return _context.Reviews
+                .Where(x => x.MovieId == movieId && x.ReviewIsApproved)
+                .Include(x => x.AppUser)
+                .OrderByDescending(x => x.ReviewDate)
+                .ToList();
+        }
     }
 }
