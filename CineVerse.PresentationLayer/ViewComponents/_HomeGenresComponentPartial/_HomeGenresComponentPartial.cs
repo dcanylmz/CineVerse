@@ -1,6 +1,5 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using Microsoft.AspNetCore.Mvc;
-using System.Runtime.CompilerServices;
 
 namespace CineVerse.PresentationLayer.ViewComponents._HomeGenresComponentPartial
 {

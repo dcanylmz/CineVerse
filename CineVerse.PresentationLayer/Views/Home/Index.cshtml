@@ -3,7 +3,8 @@
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<div style="height: 90px;"></div>
+@await Component.InvokeAsync("_HomeHeroComponentPartial")
+
 @await Component.InvokeAsync("_HomeTrendingComponentPartial")
 @await Component.InvokeAsync("_HomeGenresComponentPartial")
 @await Component.InvokeAsync("_HomeLatestComponentPartial")

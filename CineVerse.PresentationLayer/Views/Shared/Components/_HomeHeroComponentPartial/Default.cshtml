@@ -1,0 +1,56 @@
+﻿@model List<CineVerse.EntityLayer.Entities.Movie>
+
+@if (Model.Any())
+{
+    <section class="hero" id="hero">
+        <div class="hero-slides">
+            @foreach (var movie in Model)
+            {
+                <article class="hero-slide">
+                    <div class="hero-slide__media">
+                        <img src="@movie.MovieCoverImageUrl" alt="@movie.MovieTitle kapak görseli">
+                    </div>
+                    <div class="hero-slide__overlay hero-slide__overlay--h"></div>
+                    <div class="hero-slide__overlay hero-slide__overlay--v"></div>
+                    <div class="cv-container hero-slide__content">
+                        <div class="hero-slide__inner">
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="cv-badge cv-badge--accent"><i class="bi bi-fire"></i>Öne Çıkan</span>
+                                <span class="cv-badge cv-badge--outline">@movie.MovieQuality</span>
+                            </div>
+                            <h1 class="hero-title">@movie.MovieTitle</h1>
+                            <div class="meta-list hero-meta">
+                                <span class="imdb"><span class="imdb__logo">IMDb</span>@movie.MovieImdbRating.ToString("0.0")</span>
+                                <span class="meta-dot">@movie.MovieReleaseDate.Year</span>
+                                <span class="meta-dot">@movie.Genre?.GenreTitle</span>
+                                <span class="meta-dot">@movie.MovieDuration dk</span>
+                                <span class="age-rating">@movie.MovieAgeRating</span>
+                            </div>
+                            <p class="hero-desc">@movie.MovieDescription</p>
+                            <div class="hero-actions">
+                                <a class="btn-cv btn-cv--primary" href="/Movie/MovieDetail/@movie.MovieId"><i class="bi bi-info-circle"></i>Detayları Gör</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+
+        <div class="hero-controls">
+            <div class="cv-container">
+                <div class="d-flex align-items-center">
+                    <div class="hero-indicators" id="heroIndicators"></div>
+                    <div class="hero-counter"><strong id="heroCurrent">01</strong> / <span id="heroTotal"></span></div>
+                </div>
+                <div class="hero-arrows">
+                    <button class="hero-arrow" type="button" id="heroPrev" aria-label="Önceki"><i class="bi bi-chevron-left"></i></button>
+                    <button class="hero-arrow" type="button" id="heroNext" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+else
+{
+    <div style="height: 90px;"></div>
+}

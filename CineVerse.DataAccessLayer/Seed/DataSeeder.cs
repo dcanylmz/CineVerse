@@ -10,9 +10,11 @@ namespace CineVerse.DataAccessLayer.Seed
             SeedGenres(context);
             SeedActors(context);
             SeedMovies(context);
+            SeedCovers(context);
             SeedCast(context);
             SeedUsers(context);
             SeedReviews(context);
+
         }
 
         private static void SeedGenres(CineverseContext context)
@@ -152,6 +154,28 @@ namespace CineVerse.DataAccessLayer.Seed
 
             context.SaveChanges();
         }
-        
+        private static void SeedCovers(CineverseContext context)
+        {
+            var covers = new Dictionary<string, string>
+            {
+                ["Esaretin Bedeli"] = "https://image.tmdb.org/t/p/w1280/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg",
+                ["Kara Şövalye"] = "https://image.tmdb.org/t/p/w1280/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg",
+                ["Başlangıç"] = "https://image.tmdb.org/t/p/w1280/s3TBrRGB1iav7gFOCNx3H31MoES.jpg",
+                ["Yıldızlararası"] = "https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
+            };
+
+            foreach (var cover in covers)
+            {
+                var movie = context.Movies.FirstOrDefault(x => x.MovieTitle == cover.Key);
+
+                if (movie != null && string.IsNullOrEmpty(movie.MovieCoverImageUrl))
+                {
+                    movie.MovieCoverImageUrl = cover.Value;
+                }
+            }
+
+            context.SaveChanges();
+        }
+
     }
 }
