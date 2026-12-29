@@ -73,10 +73,14 @@ namespace CineVerse.DataAccessLayer.EntityFramework
             {
                 query = query.Where(x => x.GenreId == filter.GenreId.Value);
             }
-
             if (filter.MinImdb.HasValue)
             {
-                query = query.Where(x => x.MovieReleaseDate.Year >= filter.MinImdb.Value);
+                query = query.Where(x => x.MovieImdbRating >= filter.MinImdb.Value);
+            }
+
+            if (filter.MinYear.HasValue)
+            {
+                query = query.Where(x => x.MovieReleaseDate.Year >= filter.MinYear.Value);
             }
             if (filter.MaxYear.HasValue)
             {
