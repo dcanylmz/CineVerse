@@ -5,6 +5,7 @@ using CineVerse.EntityLayer.Entities;
 using CineVerse.EntityLayer.Filters;
 using FluentValidation;
 using System.Linq.Expressions;
+using static System.Net.WebRequestMethods;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -88,6 +89,11 @@ namespace CineVerse.BusinessLayer.Concrete
         public int TGetFilteredMovieCount(MovieFilter filter)
         {
             return _movieDal.GetFilteredMovieCount(filter);
+        }
+
+        public Movie? TGetMovieDetail(int id)
+        {
+            return _movieDal.GetMovieDetail(id);
         }
     }
 }

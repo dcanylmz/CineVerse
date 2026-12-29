@@ -34,5 +34,16 @@ namespace CineVerse.PresentationLayer.Controllers
 
             return View(model);
         }
+        public IActionResult MovieDetail(int id)
+        {
+            var movie = _movieService.TGetMovieDetail(id);
+
+            if (movie == null)
+            {
+                return NotFound();
+            }
+
+            return View(movie);
+        }
     }
 }

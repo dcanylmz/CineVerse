@@ -114,5 +114,12 @@ namespace CineVerse.DataAccessLayer.EntityFramework
         {
             return ApplyFilters(filter).Count();
         }
+
+        public Movie? GetMovieDetail(int id)
+        {
+            return _context.Movies
+                .Include(x => x.Genre)
+                .FirstOrDefault(x => x.MovieId == id && x.MovieStatus);
+        }
     }
 }
