@@ -1,6 +1,4 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
-using CineVerse.EntityLayer.Entities;
-using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
@@ -20,7 +18,7 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             var values = _appUserService.TGetAll();
             return View(values);
         }
-
+        [HttpPost]
         public IActionResult ChangeStatus(int id)
         {
             _appUserService.TChangeStatus(id);
