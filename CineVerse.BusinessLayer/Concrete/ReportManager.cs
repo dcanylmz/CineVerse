@@ -33,6 +33,7 @@ namespace CineVerse.BusinessLayer.Concrete
                     {
                         column.Item().Text("CineVerse Film Raporu").FontSize(20).Bold();
                         column.Item().Text($"Rapor tarihi: {DateTime.Now:dd.MM.yyyy HH:mm}");
+                        column.Item().Text($"Toplam film: {movies.Count}");
                     });
 
                     page.Content().PaddingVertical(15).Table(table =>
