@@ -29,8 +29,9 @@ namespace CineVerse.BusinessLayer.Concrete
                 {
                     contents = new[]
                     {
-                new { parts = new[] { new { text = prompt } } }
-            }
+                        new { parts = new[] { new { text = prompt } } }
+                    },
+                    generationConfig = new { responseMimeType = "application/json" }
                 });
 
                 var response = await _httpClient.SendAsync(request);

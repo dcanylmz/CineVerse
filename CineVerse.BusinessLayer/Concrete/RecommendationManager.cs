@@ -1,5 +1,7 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
+using CineVerse.EntityLayer.Ai;
+using System.Text.Json;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -14,29 +16,44 @@ namespace CineVerse.BusinessLayer.Concrete
             _aiService = aiService;
         }
 
-        public async Task<string> TRecommendAsync(string request)
+        
+
+        public async Task<List<MovieRecommendation>> TRecommendAsync(string request)
         {
             var movies = _movieDal.GetAllMoviesWithGenres()
-                .Where(x => x.MovieStatus);
+                .Where(x => x.MovieStatus)
+                .ToList();
 
             var movieList = string.Join("\n", movies.Select(x =>
                 $"{x.MovieId} | {x.MovieTitle} ({x.MovieOriginalTitle}) | {x.Genre?.GenreTitle} | {x.MovieReleaseDate.Year} | {x.MovieDuration} dk | IMDb {x.MovieImdbRating}"));
 
-            var prompt = $"""
-                Sen CineVerse sitesinin film öneri asistanısın.
-                Kurallar:
-                - Sadece aşağıdaki listedeki filmlerden öner.
-                - En fazla 4 film öner.
-                - Her film için neden önerdiğini tek cümleyle açıkla.
-                - Uygun film yoksa bunu söyle, film uydurma.
+            var prompt = $$"""
+                    Sen CineVerse sitesinin film öneri asistanısın.
+                    Kurallar:
+                        - Sadece aşağıdaki listedeki filmlerden öner.
+                        - En fazla 4 film öner.
+                        - Her film için neden önerdiğini tek cümleyle açıkla.
+                        - Uygun film yoksa boş liste döndür: []
 
-                Film listesi:
-                {movieList}
+                    Cevabı sadece şu JSON formatında ver:
+                    [{ "movieId": 12, "reason": "Öneri nedeni" }]
 
-                Kullanıcının isteği: {request}
-                """;
+                    Film listesi (Id | Ad | Kategori | Yıl | Süre | Puan):
+                        {{movieList}}
 
-            return await _aiService.TAskAsync(prompt);
+                    Kullanıcının isteği: {{request}}
+                    """;
+
+            var answer = await _aiService.TAskAsync(prompt);
+
+            var recommendations = JsonSerializer.Deserialize<List<MovieRecommendation>>(answer, JsonSerializerOptions.Web) ?? [];
+
+            foreach (var item in recommendations)
+            {
+                item.Movie = movies.FirstOrDefault(x => x.MovieId == item.MovieId);
+            }
+
+            return recommendations.Where(x => x.Movie != null).ToList();
         }
     }
 }

@@ -1,7 +1,9 @@
-﻿namespace CineVerse.BusinessLayer.Abstract
+﻿using CineVerse.EntityLayer.Ai;
+
+namespace CineVerse.BusinessLayer.Abstract
 {
     public interface IRecommendationService
     {
-        Task<string> TRecommendAsync(string request);
+        Task<List<MovieRecommendation>> TRecommendAsync(string request);
     }
 }
