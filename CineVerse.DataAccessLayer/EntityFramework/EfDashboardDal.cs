@@ -20,7 +20,15 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 MovieCount = _context.Movies.Count(),
                 GenreCount = _context.Genres.Count(),
                 ReviewCount = _context.Reviews.Count(),
-                PendingReviewCount = _context.Reviews.Count(x => !x.ReviewIsApproved)
+                PendingReviewCount = _context.Reviews.Count(x => !x.ReviewIsApproved),
+                MoviesByGenre = _context.Genres
+                    .OrderByDescending(x => x.Movies.Count)
+                    .Select(x => new ChartItem
+                    {
+                        Label = x.GenreTitle,
+                        Count = x.Movies.Count
+                    })
+                    .ToList()
             };
         }
     }

@@ -6,5 +6,6 @@
         public int GenreCount { get; set; }
         public int ReviewCount { get; set; }
         public int PendingReviewCount { get; set; }
+        public List<ChartItem> MoviesByGenre { get; set; }
     }
 }

@@ -44,4 +44,42 @@
             </div>
         </article>
     </section>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <section class="ad-card p-4">
+                <h2 class="h5 mb-3">Kategorilere Göre Filmler</h2>
+                <div style="height: 320px;">
+                    <canvas id="genreChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </div>
+
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"></script>
+<script>
+    const genreData = @Json.Serialize(Model.MoviesByGenre);
+
+    new Chart(document.getElementById('genreChart'), {
+        type: 'bar',
+        data: {
+            labels: genreData.map(x => x.label),
+            datasets: [{
+                label: 'Film sayısı',
+                data: genreData.map(x => x.count),
+                backgroundColor: '#E50946',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { ticks: { color: '#94A3B8' }, grid: { display: false } },
+                y: { beginAtZero: true, ticks: { color: '#94A3B8', precision: 0 }, grid: { color: '#252B38' } }
+            }
+        }
+    });
+</script>

@@ -6,10 +6,5 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Compile Remove="Dash\**" />
-    <EmbeddedResource Remove="Dash\**" />
-    <None Remove="Dash\**" />
-  </ItemGroup>
 
 </Project>
