@@ -18,6 +18,9 @@ namespace CineVerse.BusinessLayer.Containers
             QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
             services.AddDbContext<CineverseContext>();
 
+            services.AddHttpClient<IAiService, GeminiManager>();
+            services.AddHttpClient<IRecommendationService, RecommendationManager>();
+
             services.AddScoped<IActorDal, EfActorDal>();
             services.AddScoped<IActorService, ActorManager>();
 
