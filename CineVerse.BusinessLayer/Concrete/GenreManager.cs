@@ -89,5 +89,17 @@ namespace CineVerse.BusinessLayer.Concrete
         {
             return _genreDal.GetPopularGenres(count);
         }
+
+        public void TChangeStatus(int id)
+        {
+            var genre = _genreDal.GetById(id);
+            if (genre == null)
+            {
+                return;
+            }
+
+            genre.GenreStatus = !genre.GenreStatus;
+            _genreDal.Update(genre);
+        }
     }
 }

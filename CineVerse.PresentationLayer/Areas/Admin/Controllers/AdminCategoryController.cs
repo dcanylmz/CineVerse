@@ -2,7 +2,6 @@
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Identity.Client;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 {
@@ -58,6 +57,13 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
                 TempData["Error"] = ex.Errors.First().ErrorMessage;
             }
 
+            return RedirectToAction("CategoryList");
+        }
+
+        [HttpPost]
+        public IActionResult ChangeStatus(int id)
+        {
+            _genreService.TChangeStatus(id);
             return RedirectToAction("CategoryList");
         }
 

@@ -17,8 +17,9 @@ namespace CineVerse.DataAccessLayer.EntityFramework
         public List<Genre> GetPopularGenres(int count)
         {
             return _context.Genres
-                .Include(x => x.Movies)
-                .OrderByDescending(x => x.Movies.Count)
+                .Where(x => x.GenreStatus)
+                .Include(x => x.Movies.Where(m => m.MovieStatus))
+                .OrderByDescending(x => x.Movies.Count(m => m.MovieStatus))
                 .Take(count)
                 .ToList();
         }

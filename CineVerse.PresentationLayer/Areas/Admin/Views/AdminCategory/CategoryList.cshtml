@@ -17,13 +17,12 @@
     <section class="page-header" aria-labelledby="pageTitle">
         
         <div>
-            <span class="page-header__eyebrow"><i class="bi bi-tags-fill"></i>Content Management</span>
+            <span class="page-header__eyebrow"><i class="bi bi-tags-fill"></i>İçerik Yönetimi</span>
             <h1 id="pageTitle">Kategori Yönetimi</h1>
-            <p>Organize your movie and TV series catalog with genres.</p>
+            <p>Film kataloğunu kategorilerle düzenle.</p>
         </div>
         <div class="page-header__actions">
-            <button class="ad-btn" type="button" id="exportCsvBtn"><i class="bi bi-download"></i>Export CSV</button>
-            <a class="ad-btn ad-btn--primary" href="/Admin/AdminCategory/CreateGenre/"><i class="bi bi-plus-lg"></i>Add New Genre</a>
+            <a class="ad-btn ad-btn--primary" href="/Admin/AdminCategory/CreateGenre/"><i class="bi bi-plus-lg"></i>Yeni Kategori Ekle</a>
         </div>
     </section>
     <!-- AdminPageHeaderComponent END -->
@@ -32,11 +31,11 @@
         <div class="alert alert-danger">@TempData["Error"]</div>
     }
     <!-- GenreStatisticsComponent START -->
-    <section class="stats-grid" id="genreStatistics" aria-label="Genre statistics">
+    <section class="stats-grid" id="genreStatistics" aria-label="Kategori istatistikleri">
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-accent"><i class="bi bi-layers"></i></span>
             <div class="stat-card__body">
-                <span class="stat-card__label">Total Genres</span>
+                <span class="stat-card__label">Toplam Kategori</span>
                 <div class="stat-card__value"><span>@totalCount</span></div>
             </div>
             <div class="stat-card__meter"><span style="width: @(totalCount > 0 ? 100 : 0)%; background: var(--ad-accent)"></span></div>
@@ -44,23 +43,23 @@
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-success"><i class="bi bi-check-circle"></i></span>
             <div class="stat-card__body">
-                <span class="stat-card__label">Active Genres</span>
-                <div class="stat-card__value"><span>@activeCount</span><small>@activeShare% of all</small></div>
+                <span class="stat-card__label">Aktif Kategori</span>
+                <div class="stat-card__value"><span>@activeCount</span><small>Oran: %@activeShare</small></div>
             </div>
             <div class="stat-card__meter"><span style="width: @activeShare%; background: var(--ad-success)"></span></div>
         </article>
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-warning"><i class="bi bi-pause-circle"></i></span>
             <div class="stat-card__body">
-                <span class="stat-card__label">Inactive Genres</span>
-                <div class="stat-card__value"><span>@inactiveCount</span><small>hidden from website</small></div>
+                <span class="stat-card__label">Pasif Kategori</span>
+                <div class="stat-card__value"><span>@inactiveCount</span><small>sitede listelenmez</small></div>
             </div>
             <div class="stat-card__meter"><span style="width: @inactiveShare%; background: var(--ad-warning)"></span></div>
         </article>
         <article class="ad-card stat-card">
             <span class="stat-card__icon tone-info"><i class="bi bi-clock-history"></i></span>
             <div class="stat-card__body">
-                <span class="stat-card__label">Latest Genre</span>
+                <span class="stat-card__label">Son Eklenen</span>
                 <div class="stat-card__value stat-card__value--text">
                     <span>@(latestGenre?.GenreTitle ?? "–")</span>
                     @if (latestGenre != null)
@@ -77,28 +76,28 @@
     <section class="ad-card table-card" id="genreTableCard" aria-labelledby="tableTitle">
         <div class="table-card__head">
             <div>
-                <h2 class="table-card__title" id="tableTitle">All Genres</h2>
-                <p class="table-card__subtitle">Manage, organize, and update content genres.</p>
+                <h2 class="table-card__title" id="tableTitle">Tüm Kategoriler</h2>
+                <p class="table-card__subtitle">Kategorileri görüntüle, düzenle ve yönet.</p>
             </div>
         </div>
 
         <!-- GenreTableToolbarComponent START -->
-        <form class="table-toolbar" id="genreFilterForm" role="search" aria-label="Filter genres" novalidate>
+        <form class="table-toolbar" id="genreFilterForm" role="search" aria-label="Kategorileri filtrele" novalidate onsubmit="return false">
             <div class="toolbar-search">
                 <i class="bi bi-search" aria-hidden="true"></i>
-                <label class="visually-hidden" for="genreSearch">Search genres by title, ID or icon class</label>
-                <input class="ad-input" type="search" id="genreSearch" name="search" placeholder="Search by title, ID or icon…" autocomplete="off">
+                <label class="visually-hidden" for="genreSearch">Kategori ara</label>
+                <input class="ad-input" type="search" id="genreSearch" name="search" placeholder="Ad, ID veya ikon ile ara…" autocomplete="off">
             </div>
             <div class="toolbar-field">
-                <label for="statusFilter">Status</label>
+                <label for="statusFilter">Durum</label>
                 <select class="ad-select" id="statusFilter" name="status">
-                    <option value="all">All Statuses</option>
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
+                    <option value="all">Tümü</option>
+                    <option value="active">Aktif</option>
+                    <option value="inactive">Pasif</option>
                 </select>
             </div>
             <span class="toolbar-spacer"></span>
-            <a class="ad-btn" asp-action="CategoryList" aria-label="Refresh genres"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-xl-inline">Refresh</span></a>
+            <a class="ad-btn" asp-action="CategoryList" aria-label="Listeyi yenile"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-xl-inline">Yenile</span></a>
         </form>
         <!-- GenreTableToolbarComponent END -->
         <!-- GenreTableComponent START -->
@@ -108,26 +107,24 @@
                 <table class="ad-table" id="genreTable" aria-describedby="tableInfo">
                     <thead>
                         <tr>
-                            <th class="col-check" scope="col"><input class="form-check-input ad-check" type="checkbox" aria-label="Select all genres"></th>
                             <th class="col-id" scope="col">ID</th>
-                            <th scope="col">Genre</th>
-                            <th scope="col">Icon Class</th>
-                            <th class="col-status" scope="col">Status</th>
-                            <th class="col-actions" scope="col">Actions</th>
+                            <th scope="col">Kategori</th>
+                            <th scope="col">İkon</th>
+                            <th class="col-status" scope="col">Durum</th>
+                            <th class="col-actions" scope="col">İşlemler</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var item in genres)
                         {
-                            <tr data-genre-id="@item.GenreId" class="@(item.GenreStatus ? "" : "is-inactive")">
-                                <td class="col-check"><input class="form-check-input ad-check" type="checkbox" aria-label="Select @item.GenreTitle"></td>
+                            <tr data-search="#@item.GenreId @item.GenreTitle @item.GenreIcon" class="@(item.GenreStatus ? "" : "is-inactive")">
                                 <td class="col-id"><span class="id-chip">#@item.GenreId</span></td>
                                 <td>
                                     <div class="genre-cell">
                                         <span class="genre-icon"><i class="@item.GenreIcon"></i></span>
                                         <div>
                                             <span class="genre-cell__title">@item.GenreTitle</span>
-                                            <span class="genre-cell__meta">@(item.GenreStatus ? "Visible on website" : "Hidden from website")</span>
+                                            <span class="genre-cell__meta">@(item.GenreStatus ? "Sitede listeleniyor" : "Sitede listelenmiyor")</span>
                                         </div>
                                     </div>
                                 </td>
@@ -135,29 +132,25 @@
                                 <td class="col-status">
                                     @if (item.GenreStatus)
                                     {
-                                        <span class="status-badge status-badge--active">Active</span>
+                                        <span class="status-badge status-badge--active">Aktif</span>
                                     }
                                     else
                                     {
-                                        <span class="status-badge status-badge--inactive">Inactive</span>
+                                        <span class="status-badge status-badge--inactive">Pasif</span>
                                     }
                                 </td>
                                 <td class="col-actions">
                                     <div class="row-actions">
-                                        <a class="row-action row-action--edit" href="/Admin/AdminCategory/UpdateGenre/@item.GenreId" title="Edit genre"><i class="bi bi-pencil-square"></i></a>
+                                        <a class="row-action row-action--edit" href="/Admin/AdminCategory/UpdateGenre/@item.GenreId" title="Düzenle"><i class="bi bi-pencil-square"></i></a>
 
-                                        @if (item.GenreStatus)
-                                        {
-                                            <a class="row-action row-action--toggle" asp-action="DeactivateGenre" asp-route-id="@item.GenreId"
-                                               title="Deactivate" aria-label="Deactivate @item.GenreTitle"><i class="bi bi-pause-circle"></i></a>
-                                        }
-                                        else
-                                        {
-                                            <a class="row-action row-action--toggle is-inactive-action" asp-action="ActivateGenre" asp-route-id="@item.GenreId"
-                                               title="Activate" aria-label="Activate @item.GenreTitle"><i class="bi bi-play-circle"></i></a>
-                                        }
+                                        <form asp-action="ChangeStatus" asp-route-id="@item.GenreId" method="post">
+                                            <button class="row-action row-action--toggle @(item.GenreStatus ? "" : "is-inactive-action")" type="submit" title="@(item.GenreStatus ? "Pasif yap" : "Aktif yap")">
+                                                <i class="bi @(item.GenreStatus ? "bi-pause-circle" : "bi-play-circle")"></i>
+                                            </button>
+                                        </form>
 
-                                        <a class="row-action row-action--delete"href="/Admin/AdminCategory/DeleteGenre/@item.GenreId"><i class="bi bi-trash3"></i></a>
+                                        <a class="row-action row-action--delete" href="/Admin/AdminCategory/DeleteGenre/@item.GenreId" title="Sil"
+                                           onclick="return confirm('@item.GenreTitle kategorisi silinsin mi?');"><i class="bi bi-trash3"></i></a>
                                     </div>
                                 </td>
                             </tr>
@@ -169,9 +162,9 @@
             {
                 <div class="empty-state">
                     <div class="empty-state__icon"><i class="bi bi-collection"></i></div>
-                    <h3>No Genres Yet</h3>
-                    <p>Your catalog has no genres. Create the first one to start organizing movies and TV series.</p>
-                    <a class="ad-btn ad-btn--primary" asp-action="CreateGenre"><i class="bi bi-plus-lg"></i>Add New Genre</a>
+                    <h3>Henüz Kategori Yok</h3>
+                    <p>Katalogda kategori yok. Filmleri düzenlemek için ilkini ekle.</p>
+                    <a class="ad-btn ad-btn--primary" asp-action="CreateGenre"><i class="bi bi-plus-lg"></i>Yeni Kategori Ekle</a>
                 </div>
             }
         </div>
@@ -179,10 +172,38 @@
         <!-- GenrePaginationComponent START -->
         <div class="table-footer">
             <p class="table-info" id="tableInfo">
-                Showing <strong>@(totalCount > 0 ? 1 : 0)</strong> to <strong>@totalCount</strong> of <strong>@totalCount</strong> genres
+                <strong id="visibleCount">@totalCount</strong> / @totalCount kategori gösteriliyor
             </p>
         </div>
         <!-- GenrePaginationComponent END -->
     </section>
 </main>
+
+<script>
+    // Arama ve durum filtresi: uymayan satırları gizler
+    (function () {
+        const search = document.getElementById('genreSearch');
+        const status = document.getElementById('statusFilter');
+        const rows = document.querySelectorAll('#genreTable tbody tr');
+
+        function filterRows() {
+            const text = search.value.trim().toLocaleLowerCase('tr');
+            let visible = 0;
+
+            rows.forEach(row => {
+                const isActive = !row.classList.contains('is-inactive');
+                const matchesText = row.dataset.search.toLocaleLowerCase('tr').includes(text);
+                const matchesStatus = status.value === 'all' || (status.value === 'active') === isActive;
+
+                row.hidden = !(matchesText && matchesStatus);
+                if (!row.hidden) visible++;
+            });
+
+            document.getElementById('visibleCount').textContent = visible;
+        }
+
+        search.addEventListener('input', filterRows);
+        status.addEventListener('change', filterRows);
+    })();
+</script>
 
