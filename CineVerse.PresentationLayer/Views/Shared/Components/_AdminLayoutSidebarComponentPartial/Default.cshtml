@@ -1,20 +1,20 @@
 ﻿@{
     var current = ViewContext.RouteData.Values["controller"]?.ToString();
 }
-<aside class="admin-sidebar offcanvas-lg offcanvas-start" id="adminSidebar" tabindex="-1" aria-label="Administration navigation">
+<aside class="admin-sidebar offcanvas-lg offcanvas-start" id="adminSidebar" tabindex="-1" aria-label="Yönetim menüsü">
     <div class="sidebar__brand">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 14 16" fill="#fff"><path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" /></svg></span>
-        <a class="sidebar__brand-text" asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" aria-label="CineVerse Administration dashboard">
+        <a class="sidebar__brand-text" asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" aria-label="CineVerse Yönetim Paneli">
             <span class="sidebar__brand-name">Cine<span>Verse</span></span>
-            <span class="sidebar__brand-label">Administration</span>
+            <span class="sidebar__brand-label">Yönetim Paneli</span>
         </a>
-        <button class="icon-btn icon-btn--sm sidebar__collapse" type="button" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-controls="adminSidebar" aria-expanded="true"><i class="bi bi-chevron-double-left"></i></button>
-        <button class="icon-btn icon-btn--sm d-lg-none ms-auto" type="button" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Close navigation"><i class="bi bi-x-lg"></i></button>
+        <button class="icon-btn icon-btn--sm sidebar__collapse" type="button" id="sidebarCollapseBtn" aria-label="Menüyü daralt" aria-controls="adminSidebar" aria-expanded="true"><i class="bi bi-chevron-double-left"></i></button>
+        <button class="icon-btn icon-btn--sm d-lg-none ms-auto" type="button" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Menüyü kapat"><i class="bi bi-x-lg"></i></button>
     </div>
 
-    <nav class="sidebar__nav" id="sidebarNav" aria-label="Admin sections">
+    <nav class="sidebar__nav" id="sidebarNav" aria-label="Yönetim bölümleri">
         <div class="nav-group">
-            <span class="nav-group__label">Overview</span>
+            <span class="nav-group__label">Genel</span>
             <ul>
                 <li>
                     <a class="side-link @(current == "AdminDashboard" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" data-nav-item="Dashboard"><i class="bi bi-speedometer2"></i><span class="side-link__label">Dashboard</span></a>
@@ -22,7 +22,7 @@
             </ul>
         </div>
         <div class="nav-group">
-            <span class="nav-group__label">Content Management</span>
+            <span class="nav-group__label">İçerik Yönetimi</span>
             <ul>
                 <li>
                     <a class="side-link @(current == "AdminMovie" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminMovie" asp-action="MovieList" data-nav-item="Filmler"><i class="bi bi-film"></i><span class="side-link__label">Filmler</span></a>
@@ -36,7 +36,7 @@
             </ul>
         </div>
         <div class="nav-group">
-            <span class="nav-group__label">Community</span>
+            <span class="nav-group__label">Topluluk</span>
             <ul>
                 <li>
                     <a class="side-link @(current == "AdminUser" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminUser" asp-action="UserList" data-nav-item="Kullanıcılar"><i class="bi bi-people"></i><span class="side-link__label">Kullanıcılar</span></a>
@@ -49,21 +49,19 @@
         </div>
         
         <div class="nav-group">
-            <span class="nav-group__label">System</span>
+            <span class="nav-group__label">Site</span>
             <ul>
-                <li><a class="side-link" href="index.html" target="_blank" rel="noopener" data-nav-item="View Website"><i class="bi bi-box-arrow-up-right"></i><span class="side-link__label">View Website</span><i class="bi bi-arrow-up-right side-link__external" aria-hidden="true"></i></a></li>
-                <li><a class="side-link" href="admin-help.html" data-nav-item="Help &amp; Support"><i class="bi bi-life-preserver"></i><span class="side-link__label">Help &amp; Support</span></a></li>
-                <li><button class="side-link side-link--danger" type="button" data-action="sign-out" data-nav-item="Sign Out"><i class="bi bi-box-arrow-right"></i><span class="side-link__label">Sign Out</span></button></li>
+                <li><a class="side-link" asp-area="" asp-controller="Home" asp-action="Index" target="_blank" rel="noopener" data-nav-item="Siteyi Görüntüle"><i class="bi bi-box-arrow-up-right"></i><span class="side-link__label">Siteyi Görüntüle</span><i class="bi bi-arrow-up-right side-link__external" aria-hidden="true"></i></a></li>
             </ul>
         </div>
     </nav>
 
-    <div class="sidebar__profile" data-nav-item="Doğancan Yılmaz · Super Administrator">
+    <div class="sidebar__profile" data-nav-item="Doğancan Yılmaz · Süper Yönetici">
         <span class="avatar" aria-hidden="true">DY</span>
         <span class="sidebar__profile-text">
             <span class="sidebar__profile-name">Doğancan Yılmaz</span>
-            <span class="sidebar__profile-role">Super Administrator</span>
+            <span class="sidebar__profile-role">Süper Yönetici</span>
         </span>
-        <span class="status-dot" title="Online"></span>
+        <span class="status-dot" title="Çevrimiçi"></span>
     </div>
 </aside>
