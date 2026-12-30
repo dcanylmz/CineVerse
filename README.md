@@ -20,6 +20,7 @@ Yapay zekâ destekli film asistanı, Türkçe ve İngilizce arayüz, PDF raporu 
 - **Ana sayfa:** öne çıkan filmler için slider, trend filmler, popüler kategoriler, yeni filmler ve en yüksek puanlılar
 - **Film listesi:** film adına göre arama, kategori, IMDb puanı ve yıl filtreleri, sıralama ve sayfalama
 - **Film detayı:** film bilgileri, fragman, oyuncu kadrosu, onaylı yorumlar, kullanıcı puanı ortalaması ve benzer filmler
+- **AI yorum özeti:** film detayında izleyici yorumlarını birkaç cümleyle özetler
 - **Yorum yazma:** yorumlar yönetici onayından sonra yayınlanır, bir kullanıcı aynı filme yalnızca bir yorum yazabilir
 - **AI Film Asistanı:** ziyaretçi ne izlemek istediğini kendi cümlesiyle yazar, asistan sitedeki filmlerden öneri yapar ve nedenini açıklar
 - **Çoklu dil:** Türkçe ve İngilizce; seçilen dil cookie'de saklanır, film adları ve açıklamaları da dile göre değişir
@@ -27,10 +28,12 @@ Yapay zekâ destekli film asistanı, Türkçe ve İngilizce arayüz, PDF raporu 
 
 ### Admin paneli
 
+- **Yönetici girişi:** panel yalnızca giriş yapan yöneticiye açılır (cookie authentication)
 - **Dashboard:** film, kategori, oyuncu, kullanıcı ve yorum sayıları, grafikler, en çok izlenen filmler, son yorumlar ve eksik içerikler
 - **Film, kategori ve oyuncu yönetimi:** listeleme, ekleme, güncelleme ve silme
 - **Kadro yönetimi:** filme oyuncu, karakter adı ve rol sırası ekleme
-- **Yorum yönetimi:** yorumları onaylama ve yayından kaldırma
+- **Yorum yönetimi:** yorumları onaylama ve yayından kaldırma, spoiler işaretleme
+- **AI yorum analizi:** yorumların duygusunu (olumlu, olumsuz, nötr) ve spoiler içerip içermediğini bulur
 - **Kullanıcı yönetimi:** kullanıcıları aktif veya pasif yapma
 - **PDF raporu:** film listesini PDF olarak indirme
 - **TMDB bağlantısı:** oyuncu fotoğraflarını tek düğmeyle getirme
@@ -162,12 +165,16 @@ erDiagram
    Update-Database
    ```
 
-4. **API anahtarlarını ekle**
+4. **Yönetici hesabını ve API anahtarlarını ekle**
 
    `CineVerse.PresentationLayer` projesine sağ tıkla, **Manage User Secrets** seç ve şunu yapıştır:
 
    ```json
    {
+     "AdminSettings": {
+       "UserName": "admin",
+       "Password": "KENDI_SIFREN"
+     },
      "AiSettings": {
        "ApiKey": "GEMINI_API_KEY"
      },
@@ -177,7 +184,7 @@ erDiagram
    }
    ```
 
-   Anahtarlar kaynak kodda tutulmaz. Anahtar eklemeden de site çalışır; yalnızca AI asistanı ve fotoğraf getirme özelliği kullanılamaz.
+   Bu bilgiler kaynak kodda tutulmaz. Admin paneline girmek için `AdminSettings` gereklidir. API anahtarları olmadan da site çalışır; yalnızca AI özellikleri ve fotoğraf getirme kullanılamaz.
 
 5. **Projeyi çalıştır**
 
@@ -186,9 +193,7 @@ erDiagram
 | Sayfa | Adres |
 |---|---|
 | Site | `https://localhost:7028` |
-| Admin paneli | `https://localhost:7028/Admin/AdminDashboard/Index` |
-
-> Admin panelinde giriş sistemi yoktur. Proje internette yayınlanacaksa admin alanı korunmalıdır.
+| Admin paneli | `https://localhost:7028/Admin` |
 
 ## Ekran görüntüleri
 
