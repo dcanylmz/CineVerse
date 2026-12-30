@@ -1,5 +1,6 @@
 using CineVerse.BusinessLayer.Containers;
 using CineVerse.PresentationLayer;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
@@ -14,6 +15,15 @@ builder.Services.AddControllersWithViews(options =>
 });
 
 builder.Services.AddCineVerseServices();
+
+// Admin girişi: giriş yapmayan kişi giriş sayfasına yönlendirilir
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Admin/Login";
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.Cookie.SameSite = SameSiteMode.Strict;
+    });
 
 // Çoklu dil: çeviriler Resources klasöründe, seçilen dil cookie'de tutulur
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
@@ -58,13 +68,14 @@ app.UseHttpsRedirection();
 app.UseRequestLocalization();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "areas",
-    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}")
+    pattern: "{area:exists}/{controller=AdminDashboard}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 

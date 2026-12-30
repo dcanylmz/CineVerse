@@ -1,4 +1,5 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
@@ -7,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize]
     public class AdminMovieActorController : Controller
     {
         private readonly IMovieActorService _movieActorService;

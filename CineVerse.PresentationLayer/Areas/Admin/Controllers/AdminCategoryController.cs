@@ -1,11 +1,13 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize]
     public class AdminCategoryController : Controller
     {
         private readonly IGenreService _genreService;
