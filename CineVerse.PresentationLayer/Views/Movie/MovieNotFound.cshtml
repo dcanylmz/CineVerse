@@ -1,6 +1,6 @@
 ﻿@{
     Layout = "~/Views/UILayout/Index.cshtml";
-    ViewData["Title"] = "Film Bulunamadı";
+    ViewData["Title"] = L["Film Bulunamadı"].Value;
 }
 
 @section Styles {
@@ -10,8 +10,8 @@
 <section class="not-found">
     <div>
         <div class="not-found__code">404</div>
-        <h1>Film Bulunamadı</h1>
-        <p>Aradığın film kaldırılmış ya da adres yanlış yazılmış olabilir.</p>
-        <a class="btn-cv btn-cv--primary" asp-controller="Movie" asp-action="MovieList"><i class="bi bi-arrow-left"></i>Filmlere Dön</a>
+        <h1>@L["Film Bulunamadı"]</h1>
+        <p>@L["Aradığın film kaldırılmış ya da adres yanlış yazılmış olabilir."]</p>
+        <a class="btn-cv btn-cv--primary" asp-controller="Movie" asp-action="MovieList"><i class="bi bi-arrow-left"></i>@L["Filmlere Dön"]</a>
     </div>
 </section>

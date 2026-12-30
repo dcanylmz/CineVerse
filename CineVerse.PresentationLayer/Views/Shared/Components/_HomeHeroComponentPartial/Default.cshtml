@@ -8,27 +8,27 @@
             {
                 <article class="hero-slide">
                     <div class="hero-slide__media">
-                        <img src="@movie.MovieCoverImageUrl" alt="@movie.MovieTitle kapak görseli">
+                        <img src="@movie.MovieCoverImageUrl" alt="@L["{0} kapak görseli", movie.MovieTitle]">
                     </div>
                     <div class="hero-slide__overlay hero-slide__overlay--h"></div>
                     <div class="hero-slide__overlay hero-slide__overlay--v"></div>
                     <div class="cv-container hero-slide__content">
                         <div class="hero-slide__inner">
                             <div class="d-flex flex-wrap gap-2">
-                                <span class="cv-badge cv-badge--accent"><i class="bi bi-fire"></i>Öne Çıkan</span>
+                                <span class="cv-badge cv-badge--accent"><i class="bi bi-fire"></i>@L["Öne Çıkan"]</span>
                                 <span class="cv-badge cv-badge--outline">@movie.MovieQuality</span>
                             </div>
                             <h1 class="hero-title">@movie.MovieTitle</h1>
                             <div class="meta-list hero-meta">
                                 <span class="imdb"><span class="imdb__logo">IMDb</span>@movie.MovieImdbRating.ToString("0.0")</span>
                                 <span class="meta-dot">@movie.MovieReleaseDate.Year</span>
-                                <span class="meta-dot">@movie.Genre?.GenreTitle</span>
-                                <span class="meta-dot">@movie.MovieDuration dk</span>
+                                <span class="meta-dot">@L[movie.Genre?.GenreTitle ?? ""]</span>
+                                <span class="meta-dot">@L["{0} dk", movie.MovieDuration]</span>
                                 <span class="age-rating">@movie.MovieAgeRating</span>
                             </div>
                             <p class="hero-desc">@movie.MovieDescription</p>
                             <div class="hero-actions">
-                                <a class="btn-cv btn-cv--primary" href="/Movie/MovieDetail/@movie.MovieId"><i class="bi bi-info-circle"></i>Detayları Gör</a>
+                                <a class="btn-cv btn-cv--primary" href="/Movie/MovieDetail/@movie.MovieId"><i class="bi bi-info-circle"></i>@L["Detayları Gör"]</a>
                             </div>
                         </div>
                     </div>
@@ -43,8 +43,8 @@
                     <div class="hero-counter"><strong id="heroCurrent">01</strong> / <span id="heroTotal"></span></div>
                 </div>
                 <div class="hero-arrows">
-                    <button class="hero-arrow" type="button" id="heroPrev" aria-label="Önceki"><i class="bi bi-chevron-left"></i></button>
-                    <button class="hero-arrow" type="button" id="heroNext" aria-label="Sonraki"><i class="bi bi-chevron-right"></i></button>
+                    <button class="hero-arrow" type="button" id="heroPrev" aria-label="@L["Önceki"]"><i class="bi bi-chevron-left"></i></button>
+                    <button class="hero-arrow" type="button" id="heroNext" aria-label="@L["Sonraki"]"><i class="bi bi-chevron-right"></i></button>
                 </div>
             </div>
         </div>

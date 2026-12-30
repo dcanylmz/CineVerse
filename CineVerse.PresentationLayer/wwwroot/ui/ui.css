@@ -1047,3 +1047,10 @@ body.has-toast .back-to-top { bottom: 6rem; }
 .cv-search-form input { width: 190px; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font-size: .92rem; padding-right: 1rem; }
 .cv-search-form input::placeholder { color: var(--cv-text-3); }
 @media (max-width: 479.98px) { .cv-search-form input { width: 110px; } }
+
+/* Dil seçici (TR / EN) */
+.lang-switch { display: flex; align-items: center; height: 42px; padding: 4px; gap: 2px; border: 1px solid var(--cv-border-strong); border-radius: 22px; background: rgba(8, 11, 18, .6); }
+.lang-switch a { display: grid; place-items: center; height: 100%; min-width: 34px; padding: 0 .5rem; border-radius: 18px; font-size: .78rem; font-weight: 700; color: var(--cv-text-2); }
+.lang-switch a:hover { color: #fff; }
+.lang-switch a.is-active { background: var(--cv-accent); color: #fff; }
+@media (max-width: 479.98px) { .lang-switch a { min-width: 28px; padding: 0 .3rem; } .cv-search-form input { width: 84px; } }

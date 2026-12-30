@@ -2,15 +2,15 @@
 
 <section class="detail-section" id="reviews">
     <div class="cv-container">
-        <span class="section-kicker">Topluluk</span>
-        <h2 class="section-title mb-4">Puanlar ve Yorumlar</h2>
+        <span class="section-kicker">@L["Topluluk"]</span>
+        <h2 class="section-title mb-4">@L["Puanlar ve Yorumlar"]</h2>
 
         @if (Model.Any())
         {
             <div class="rating-card rating-card--community mb-4">
-                <div class="rating-card__label"><i class="bi bi-people-fill"></i>Kullanıcı Puanı</div>
+                <div class="rating-card__label"><i class="bi bi-people-fill"></i>@L["Kullanıcı Puanı"]</div>
                 <div class="rating-big"><strong>@Model.Average(x => x.ReviewRating).ToString("0.0")</strong><span>/ 10</span></div>
-                <p class="rating-card__count mt-2"><strong>@Model.Count</strong> yorum</p>
+                <p class="rating-card__count mt-2">@L["Yorum sayısı"]: <strong>@Model.Count</strong></p>
             </div>
 
             <div class="reviews-grid">
@@ -29,7 +29,7 @@
                         <div class="review-card__body @(review.ReviewContainsSpoiler ? "is-spoiler" : "")">
                             <p class="review-card__text">@review.ReviewComment</p>
                             <div class="reveal-spoiler">
-                                <button class="btn-cv btn-cv--glass btn-cv--xs" type="button" onclick="this.closest('.review-card__body').classList.remove('is-spoiler')"><i class="bi bi-eye"></i>Spoiler'ı Göster</button>
+                                <button class="btn-cv btn-cv--glass btn-cv--xs" type="button" onclick="this.closest('.review-card__body').classList.remove('is-spoiler')"><i class="bi bi-eye"></i>@L["Spoiler'ı Göster"]</button>
                             </div>
                         </div>
                     </article>
@@ -38,7 +38,7 @@
         }
         else
         {
-            <p class="reviews-empty">Bu film için henüz yorum yok.</p>
+            <p class="reviews-empty">@L["Bu film için henüz yorum yok."]</p>
         }
     </div>
 </section>

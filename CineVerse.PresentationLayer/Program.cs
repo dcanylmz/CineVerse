@@ -1,4 +1,9 @@
 using CineVerse.BusinessLayer.Containers;
+using CineVerse.PresentationLayer;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +14,31 @@ builder.Services.AddControllersWithViews(options =>
 });
 
 builder.Services.AddCineVerseServices();
+
+// Çoklu dil: çeviriler Resources klasöründe, seçilen dil cookie'de tutulur
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    // Sayı ve tarih biçimi değişmez, sadece arayüz metinleri değişir
+    var formatCulture = CultureInfo.CurrentCulture;
+
+    options.DefaultRequestCulture = new RequestCulture(formatCulture, new CultureInfo("tr"));
+    options.SupportedCultures = [formatCulture];
+    options.SupportedUICultures = [new CultureInfo("tr"), new CultureInfo("en")];
+    options.RequestCultureProviders = [new CookieRequestCultureProvider()];
+});
+
+// Boş ya da hatalı alanlarda çıkan hazır mesajlar da seçilen dilde olsun
+builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizerFactory>((options, factory) =>
+{
+    var localizer = factory.Create(typeof(SharedResource));
+    var messages = options.ModelBindingMessageProvider;
+
+    messages.SetValueMustNotBeNullAccessor(value => localizer["Bu alan boş geçilemez."]);
+    messages.SetValueIsInvalidAccessor(value => localizer["Geçerli bir değer girin."]);
+    messages.SetAttemptedValueIsInvalidAccessor((value, field) => localizer["Geçerli bir değer girin."]);
+});
 
 
 
@@ -25,6 +55,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRequestLocalization();
 app.UseRouting();
 
 app.UseAuthorization();

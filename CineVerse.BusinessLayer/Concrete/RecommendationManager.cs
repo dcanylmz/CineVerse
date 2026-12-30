@@ -1,6 +1,7 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Ai;
+using System.Globalization;
 using System.Text.Json;
 
 namespace CineVerse.BusinessLayer.Concrete
@@ -27,12 +28,15 @@ namespace CineVerse.BusinessLayer.Concrete
             var movieList = string.Join("\n", movies.Select(x =>
                 $"{x.MovieId} | {x.MovieTitle} ({x.MovieOriginalTitle}) | {x.Genre?.GenreTitle} | {x.MovieReleaseDate.Year} | {x.MovieDuration} dk | IMDb {x.MovieImdbRating}"));
 
+            // Öneri nedenleri ziyaretçinin seçtiği dilde yazılsın
+            var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "İngilizce" : "Türkçe";
+
             var prompt = $$"""
                     Sen CineVerse sitesinin film öneri asistanısın.
                     Kurallar:
                         - Sadece aşağıdaki listedeki filmlerden öner.
                         - En fazla 4 film öner.
-                        - Her film için neden önerdiğini tek cümleyle açıkla.
+                        - Her film için neden önerdiğini {{language}} tek cümleyle açıkla.
                         - Uygun film yoksa boş liste döndür: []
 
                     Cevabı sadece şu JSON formatında ver:

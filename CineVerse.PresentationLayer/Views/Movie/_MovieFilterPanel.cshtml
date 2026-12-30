@@ -1,32 +1,32 @@
 @model CineVerse.PresentationLayer.Models.MovieListViewModel
 
 <aside class="catalog-sidebar">
-    <div class="offcanvas-lg offcanvas-start filter-panel" tabindex="-1" id="filterSidebar" aria-label="Filtreler">
+    <div class="offcanvas-lg offcanvas-start filter-panel" tabindex="-1" id="filterSidebar" aria-label="@L["Filtreler"]">
         <div class="offcanvas-header">
-            <h2 class="filter-panel__title"><i class="bi bi-sliders2"></i>Filtreler</h2>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#filterSidebar" aria-label="Kapat"></button>
+            <h2 class="filter-panel__title"><i class="bi bi-sliders2"></i>@L["Filtreler"]</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#filterSidebar" aria-label="@L["Kapat"]"></button>
         </div>
 
         <div class="offcanvas-body">
             <form id="filterForm" asp-controller="Movie" asp-action="MovieList" method="get">
                 <div class="filter-panel__head">
-                    <h2 class="filter-panel__title d-none d-lg-flex"><i class="bi bi-sliders2"></i>Filtreler</h2>
-                    <a class="btn-clear" asp-controller="Movie" asp-action="MovieList"><i class="bi bi-arrow-counterclockwise"></i>Temizle</a>
+                    <h2 class="filter-panel__title d-none d-lg-flex"><i class="bi bi-sliders2"></i>@L["Filtreler"]</h2>
+                    <a class="btn-clear" asp-controller="Movie" asp-action="MovieList"><i class="bi bi-arrow-counterclockwise"></i>@L["Temizle"]</a>
                 </div>
 
                 @* KATEGORİ *@
                 <div class="filter-group">
-                    <div class="filter-group__toggle">Kategori</div>
+                    <div class="filter-group__toggle">@L["Kategori"]</div>
                     <div class="filter-group__body">
                         <label class="cv-check">
                             <input type="radio" name="genreId" value="" checked="@(Model.Filter.GenreId == null)">
-                            <span class="cv-check__box"></span><span class="cv-check__label">Tümü</span>
+                            <span class="cv-check__box"></span><span class="cv-check__label">@L["Tümü"]</span>
                         </label>
                         @foreach (var genre in Model.Genres)
                         {
                             <label class="cv-check">
                                 <input type="radio" name="genreId" value="@genre.GenreId" checked="@(Model.Filter.GenreId == genre.GenreId)">
-                                <span class="cv-check__box"></span><span class="cv-check__label">@genre.GenreTitle</span>
+                                <span class="cv-check__box"></span><span class="cv-check__label">@L[genre.GenreTitle]</span>
                             </label>
                         }
                     </div>
@@ -34,10 +34,10 @@
 
                 @* IMDb *@
                 <div class="filter-group">
-                    <div class="filter-group__toggle">En Düşük IMDb</div>
+                    <div class="filter-group__toggle">@L["En Düşük IMDb"]</div>
                     <div class="filter-group__body chip-group">
                         <label class="toggle-chip">
-                            <input type="radio" name="minImdb" value="" checked="@(Model.Filter.MinImdb == null)"><span>Tümü</span>
+                            <input type="radio" name="minImdb" value="" checked="@(Model.Filter.MinImdb == null)"><span>@L["Tümü"]</span>
                         </label>
                         @foreach (var rating in new[] { 9, 8, 7, 6 })
                         {
@@ -50,18 +50,18 @@
 
                 @* YIL *@
                 <div class="filter-group">
-                    <div class="filter-group__toggle">Yıl</div>
+                    <div class="filter-group__toggle">@L["Yıl"]</div>
                     <div class="filter-group__body year-range">
-                        <select class="cv-select" name="minYear" aria-label="En düşük yıl">
-                            <option value="">En az</option>
+                        <select class="cv-select" name="minYear" aria-label="@L["En düşük yıl"]">
+                            <option value="">@L["En az"]</option>
                             @for (var year = DateTime.Now.Year; year >= 1950; year--)
                             {
                                 <option value="@year" selected="@(Model.Filter.MinYear == year)">@year</option>
                             }
                         </select>
                         <span class="year-range__sep">–</span>
-                        <select class="cv-select" name="maxYear" aria-label="En yüksek yıl">
-                            <option value="">En çok</option>
+                        <select class="cv-select" name="maxYear" aria-label="@L["En yüksek yıl"]">
+                            <option value="">@L["En çok"]</option>
                             @for (var year = DateTime.Now.Year; year >= 1950; year--)
                             {
                                 <option value="@year" selected="@(Model.Filter.MaxYear == year)">@year</option>
@@ -70,7 +70,7 @@
                     </div>
                 </div>
 
-                <button class="btn-cv btn-cv--primary w-100 mt-3" type="submit">Filtrele</button>
+                <button class="btn-cv btn-cv--primary w-100 mt-3" type="submit">@L["Filtrele"]</button>
             </form>
         </div>
     </div>

@@ -2,8 +2,8 @@
 
 <section class="detail-section" id="cast">
     <div class="cv-container">
-        <span class="section-kicker">Kadro</span>
-        <h2 class="section-title mb-4">Oyuncular</h2>
+        <span class="section-kicker">@L["Kadro"]</span>
+        <h2 class="section-title mb-4">@L["Oyuncular"]</h2>
 
         @if (Model.Any())
         {
@@ -26,7 +26,7 @@
         }
         else
         {
-            <p class="cast-empty">Bu film için kadro bilgisi henüz eklenmedi.</p>
+            <p class="cast-empty">@L["Bu film için kadro bilgisi henüz eklenmedi."]</p>
         }
     </div>
 </section>

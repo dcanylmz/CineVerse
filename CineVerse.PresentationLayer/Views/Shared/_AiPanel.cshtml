@@ -4,22 +4,22 @@
     <div class="ai-panel__grid">
         <div>
             <span class="ai-label" lang="en">CineVerse AI</span>
-            <h2 class="ai-title">Ne İzleyeceğine Karar Veremedin mi?</h2>
-            <p class="ai-subtitle">Nasıl bir film istediğini kendi cümlenle yaz, sitemizdeki filmlerden sana uygun olanları seçelim.</p>
+            <h2 class="ai-title">@L["Ne İzleyeceğine Karar Veremedin mi?"]</h2>
+            <p class="ai-subtitle">@L["Nasıl bir film istediğini kendi cümlenle yaz, sitemizdeki filmlerden sana uygun olanları seçelim."]</p>
         </div>
 
         <div>
             <form class="ai-form" asp-controller="Ai" asp-action="Index" method="get"
-                  onsubmit="this.querySelector('button').textContent = 'Düşünüyor...'">
+                  data-wait="@L["Düşünüyor..."]" onsubmit="this.querySelector('button').textContent = this.dataset.wait">
                 <i class="bi bi-magic"></i>
                 <input class="ai-input" name="prompt" type="text" value="@Model" maxlength="140" required
-                       placeholder="Örn: 2000 sonrası psikolojik gerilim" aria-label="Nasıl bir film istiyorsun?">
-                <button class="btn-cv btn-cv--primary btn-cv--sm" type="submit"><i class="bi bi-stars"></i>Film Öner</button>
+                       placeholder="@L["Örn: 2000 sonrası psikolojik gerilim"]" aria-label="@L["Nasıl bir film istiyorsun?"]">
+                <button class="btn-cv btn-cv--primary btn-cv--sm" type="submit"><i class="bi bi-stars"></i>@L["Film Öner"]</button>
             </form>
             <div class="ai-chips">
                 @foreach (var example in new[] { "Aileyle izlenecek film", "Interstellar benzeri filmler", "İki saatten kısa sürükleyici film", "IMDb puanı 8 üzeri bilim kurgu" })
                 {
-                    <a class="ai-chip" asp-controller="Ai" asp-action="Index" asp-route-prompt="@example">@example</a>
+                    <a class="ai-chip" asp-controller="Ai" asp-action="Index" asp-route-prompt="@L[example].Value">@L[example]</a>
                 }
             </div>
         </div>

@@ -1,7 +1,7 @@
 ﻿@model CineVerse.PresentationLayer.Models.MovieListViewModel
 @{
     Layout = "~/Views/UILayout/Index.cshtml";
-    ViewData["Title"] = "Filmler";
+    ViewData["Title"] = L["Filmler"].Value;
 }
 
 @section Styles {
@@ -14,13 +14,13 @@
     <div class="cv-container">
         <div class="discovery-hero__inner">
             <div>
-                <span class="discovery-hero__eyebrow">Sinema Dünyası</span>
-                <h1 class="discovery-hero__title">Yeni Favori <span>Filmini Keşfet</span></h1>
-                <p class="discovery-hero__desc">Klasiklerden yeni yapımlara, izleyecek film burada.</p>
+                <span class="discovery-hero__eyebrow">@L["Sinema Dünyası"]</span>
+                <h1 class="discovery-hero__title">@L["Yeni Favori"] <span>@L["Filmini Keşfet"]</span></h1>
+                <p class="discovery-hero__desc">@L["Klasiklerden yeni yapımlara, izleyecek film burada."]</p>
                 <div class="hero-search">
                     <i class="bi bi-search hero-search__icon"></i>
-                    <input class="hero-search__input" name="search" type="search" value="@Model.Filter.Search" placeholder="Film adı yaz" aria-label="Film ara" form="filterForm">
-                    <button class="btn-cv btn-cv--primary" type="submit" form="filterForm"><i class="bi bi-search"></i><span>Film Ara</span></button>
+                    <input class="hero-search__input" name="search" type="search" value="@Model.Filter.Search" placeholder="@L["Film adı yaz"]" aria-label="@L["Filmlerde ara"]" form="filterForm">
+                    <button class="btn-cv btn-cv--primary" type="submit" form="filterForm"><i class="bi bi-search"></i><span>@L["Film Ara"]</span></button>
                 </div>
             </div>
         </div>
@@ -37,19 +37,19 @@
                 <div class="catalog-toolbar">
                     <div class="catalog-toolbar__top">
                         <div>
-                            <h2 class="catalog-title">Filmler</h2>
-                            <p class="catalog-count"><strong>@Model.TotalCount</strong> film bulundu</p>
+                            <h2 class="catalog-title">@L["Filmler"]</h2>
+                            <p class="catalog-count"><strong>@Model.TotalCount</strong> @L["film bulundu"]</p>
                         </div>
                         <div class="catalog-toolbar__controls">
-                            <button class="btn-filter-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterSidebar"><i class="bi bi-sliders2"></i>Filtreler</button>
+                            <button class="btn-filter-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterSidebar"><i class="bi bi-sliders2"></i>@L["Filtreler"]</button>
                             <div class="sort-control">
-                                <label for="sortBy">Sırala</label>
+                                <label for="sortBy">@L["Sırala"]</label>
                                 <select class="cv-select" id="sortBy" name="sortBy" form="filterForm" onchange="this.form.submit()">
-                                    <option value="">En Yeni</option>
-                                    <option value="oldest" selected="@(Model.Filter.SortBy == "oldest")">En Eski</option>
-                                    <option value="rating" selected="@(Model.Filter.SortBy == "rating")">En Yüksek IMDb</option>
-                                    <option value="popular" selected="@(Model.Filter.SortBy == "popular")">En Çok İzlenen</option>
-                                    <option value="title" selected="@(Model.Filter.SortBy == "title")">İsim (A-Z)</option>
+                                    <option value="">@L["En Yeni"]</option>
+                                    <option value="oldest" selected="@(Model.Filter.SortBy == "oldest")">@L["En Eski"]</option>
+                                    <option value="rating" selected="@(Model.Filter.SortBy == "rating")">@L["En Yüksek IMDb"]</option>
+                                    <option value="popular" selected="@(Model.Filter.SortBy == "popular")">@L["En Çok İzlenen"]</option>
+                                    <option value="title" selected="@(Model.Filter.SortBy == "title")">@L["İsim (A-Z)"]</option>
                                 </select>
                             </div>
                         </div>
@@ -67,8 +67,8 @@
 
                     if (Model.TotalPages > 1)
                     {
-                        <nav class="catalog-pagination" aria-label="Sayfalar">
-                            <p class="pagination-info">Sayfa <strong>@Model.Filter.PageNumber</strong> / @Model.TotalPages</p>
+                        <nav class="catalog-pagination" aria-label="@L["Sayfalar"]">
+                            <p class="pagination-info">@L["Sayfa"] <strong>@Model.Filter.PageNumber</strong> / @Model.TotalPages</p>
                             <div class="cv-pagination">
                                 @for (var i = 1; i <= Model.TotalPages; i++)
                                 {
@@ -89,10 +89,10 @@
                             <i class="bi bi-camera-reels"></i>
                             <i class="bi bi-search"></i>
                         </div>
-                        <h3>Film Bulunamadı</h3>
-                        <p>Aradığın kritere uygun film yok. Başka bir isim dene ya da tüm filmlere bak.</p>
+                        <h3>@L["Film Bulunamadı"]</h3>
+                        <p>@L["Aradığın kritere uygun film yok. Başka bir isim dene ya da tüm filmlere bak."]</p>
                         <div class="empty-state__actions">
-                            <a class="btn-cv btn-cv--primary btn-cv--sm" asp-controller="Movie" asp-action="MovieList">Tüm Filmler</a>
+                            <a class="btn-cv btn-cv--primary btn-cv--sm" asp-controller="Movie" asp-action="MovieList">@L["Tüm Filmler"]</a>
                         </div>
                     </div>
                 }

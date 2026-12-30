@@ -7,7 +7,7 @@
 <section class="content-section" id="genres">
     <div class="cv-container">
         <div class="section-head">
-            <h2 class="section-title"><span class="section-title__icon"><i class="bi bi-grid-1x2"></i></span>Popüler Kategoriler</h2>
+            <h2 class="section-title"><span class="section-title__icon"><i class="bi bi-grid-1x2"></i></span>@L["Popüler Kategoriler"]</h2>
         </div>
 
         <div class="genre-grid">
@@ -17,8 +17,8 @@
                     <div class="genre-card__content">
                         <div>
                             <i class="@genre.GenreIcon fs-2"></i>
-                            <h3 class="genre-card__name">@genre.GenreTitle</h3>
-                            <span class="genre-card__count">@genre.Movies.Count film</span>
+                            <h3 class="genre-card__name">@L[genre.GenreTitle]</h3>
+                            <span class="genre-card__count">@L["{0} film", genre.Movies.Count]</span>
                         </div>
                         <span class="genre-card__arrow"><i class="bi bi-arrow-right"></i></span>
                     </div>

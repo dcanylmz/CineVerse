@@ -2,8 +2,8 @@
 
 <section class="detail-section" id="review-form">
     <div class="cv-container">
-        <span class="section-kicker">Senin Yorumun</span>
-        <h2 class="section-title mb-4">Yorum Yaz</h2>
+        <span class="section-kicker">@L["Senin Yorumun"]</span>
+        <h2 class="section-title mb-4">@L["Yorum Yaz"]</h2>
 
         @if (TempData["ReviewSuccess"] != null)
         {
@@ -15,16 +15,16 @@
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="cv-label" asp-for="AppUserId">Kullanıcı</label>
+                    <label class="cv-label" asp-for="AppUserId">@L["Kullanıcı"]</label>
                     <select class="cv-select w-100" asp-for="AppUserId" asp-items="ViewBag.Users">
-                        <option value="0">Seç</option>
+                        <option value="0">@L["Seç"]</option>
                     </select>
                     <span class="field-error is-visible" asp-validation-for="AppUserId"></span>
                 </div>
                 <div class="col-md-6">
-                    <label class="cv-label" asp-for="ReviewRating">Puan</label>
+                    <label class="cv-label" asp-for="ReviewRating">@L["Puan"]</label>
                     <select class="cv-select w-100" asp-for="ReviewRating">
-                        <option value="0">Seç</option>
+                        <option value="0">@L["Seç"]</option>
                         @for (var i = 10; i >= 1; i--)
                         {
                             <option value="@i">@i</option>
@@ -33,21 +33,21 @@
                     <span class="field-error is-visible" asp-validation-for="ReviewRating"></span>
                 </div>
                 <div class="col-12">
-                    <label class="cv-label" asp-for="ReviewTitle">Başlık</label>
+                    <label class="cv-label" asp-for="ReviewTitle">@L["Başlık"]</label>
                     <input class="cv-input" asp-for="ReviewTitle">
                     <span class="field-error is-visible" asp-validation-for="ReviewTitle"></span>
                 </div>
                 <div class="col-12">
-                    <label class="cv-label" asp-for="ReviewComment">Yorum</label>
+                    <label class="cv-label" asp-for="ReviewComment">@L["Yorum"]</label>
                     <textarea class="cv-textarea" asp-for="ReviewComment"></textarea>
                     <span class="field-error is-visible" asp-validation-for="ReviewComment"></span>
                 </div>
                 <div class="col-12">
-                    <label class="d-flex align-items-center gap-2"><input type="checkbox" asp-for="ReviewContainsSpoiler">Spoiler içeriyor</label>
+                    <label class="d-flex align-items-center gap-2"><input type="checkbox" asp-for="ReviewContainsSpoiler">@L["Spoiler içeriyor"]</label>
                 </div>
             </div>
 
-            <button class="btn-cv btn-cv--primary mt-4" type="submit"><i class="bi bi-send"></i>Yorumu Gönder</button>
+            <button class="btn-cv btn-cv--primary mt-4" type="submit"><i class="bi bi-send"></i>@L["Yorumu Gönder"]</button>
         </form>
     </div>
 </section>

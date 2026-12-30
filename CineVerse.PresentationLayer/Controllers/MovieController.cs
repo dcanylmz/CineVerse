@@ -4,6 +4,7 @@ using CineVerse.PresentationLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace CineVerse.PresentationLayer.Controllers
 {
@@ -12,12 +13,14 @@ namespace CineVerse.PresentationLayer.Controllers
         private readonly IMovieService _movieService;
         private readonly IGenreService _genreService;
         private readonly IReviewService _reviewService;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public MovieController(IMovieService movieService, IGenreService genreService, IReviewService reviewService)
+        public MovieController(IMovieService movieService, IGenreService genreService, IReviewService reviewService, IStringLocalizer<SharedResource> localizer)
         {
             _movieService = movieService;
             _genreService = genreService;
             _reviewService = reviewService;
+            _localizer = localizer;
         }
 
         
@@ -70,13 +73,13 @@ namespace CineVerse.PresentationLayer.Controllers
             {
                 foreach (var error in ex.Errors)
                 {
-                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                    ModelState.AddModelError(error.PropertyName, _localizer[error.ErrorMessage]);
                 }
 
                 return View("MovieDetail", movie);
             }
 
-            TempData["ReviewSuccess"] = "Yorumun alındı. Onaylandıktan sonra yayınlanacak.";
+            TempData["ReviewSuccess"] = _localizer["Yorumun alındı. Onaylandıktan sonra yayınlanacak."].Value;
             return RedirectToAction("MovieDetail", "Movie", new { id = review.MovieId }, "review-form");
         }
     }

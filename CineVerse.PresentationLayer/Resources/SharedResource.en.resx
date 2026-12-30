@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Film Keşfet" xml:space="preserve">
+    <value>Discover Movies</value>
+  </data>
+  <data name="Ana menü" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="Ana Sayfa" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Filmler" xml:space="preserve">
+    <value>Movies</value>
+  </data>
+  <data name="Kategoriler" xml:space="preserve">
+    <value>Genres</value>
+  </data>
+  <data name="Trendler" xml:space="preserve">
+    <value>Trending</value>
+  </data>
+  <data name="AI Asistan" xml:space="preserve">
+    <value>AI Assistant</value>
+  </data>
+  <data name="Ara" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Filmlerde ara" xml:space="preserve">
+    <value>Search movies</value>
+  </data>
+  <data name="Menüyü aç" xml:space="preserve">
+    <value>Open menu</value>
+  </data>
+  <data name="Dil seçimi" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Filmleri keşfet, yorumları oku, sana uygun olanı bul." xml:space="preserve">
+    <value>Discover movies, read reviews and find the one for you.</value>
+  </data>
+  <data name="Keşfet" xml:space="preserve">
+    <value>Explore</value>
+  </data>
+  <data name="Tüm hakları saklıdır." xml:space="preserve">
+    <value>All rights reserved.</value>
+  </data>
+  <data name="{0} afişi" xml:space="preserve">
+    <value>{0} poster</value>
+  </data>
+  <data name="{0} detayı" xml:space="preserve">
+    <value>{0} details</value>
+  </data>
+  <data name="{0} kapak görseli" xml:space="preserve">
+    <value>{0} cover image</value>
+  </data>
+  <data name="{0} film" xml:space="preserve">
+    <value>{0} movies</value>
+  </data>
+  <data name="{0} dk" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Popüler Kategoriler" xml:space="preserve">
+    <value>Popular Genres</value>
+  </data>
+  <data name="Öne Çıkan" xml:space="preserve">
+    <value>Featured</value>
+  </data>
+  <data name="Detayları Gör" xml:space="preserve">
+    <value>View Details</value>
+  </data>
+  <data name="Önceki" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Sonraki" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Geri" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="İleri" xml:space="preserve">
+    <value>Forward</value>
+  </data>
+  <data name="Yeni Filmler" xml:space="preserve">
+    <value>New Releases</value>
+  </data>
+  <data name="En Yüksek Puanlılar" xml:space="preserve">
+    <value>Top Rated</value>
+  </data>
+  <data name="Trend Filmler" xml:space="preserve">
+    <value>Trending Movies</value>
+  </data>
+  <data name="Fragmanı İzle" xml:space="preserve">
+    <value>Watch Trailer</value>
+  </data>
+  <data name="Fragman" xml:space="preserve">
+    <value>Trailer</value>
+  </data>
+  <data name="{0} Fragmanı" xml:space="preserve">
+    <value>{0} Trailer</value>
+  </data>
+  <data name="Sinema Dünyası" xml:space="preserve">
+    <value>World of Cinema</value>
+  </data>
+  <data name="Yeni Favori" xml:space="preserve">
+    <value>Discover Your</value>
+  </data>
+  <data name="Filmini Keşfet" xml:space="preserve">
+    <value>Next Favorite Movie</value>
+  </data>
+  <data name="Klasiklerden yeni yapımlara, izleyecek film burada." xml:space="preserve">
+    <value>From classics to new releases, there is always something to watch.</value>
+  </data>
+  <data name="Film adı yaz" xml:space="preserve">
+    <value>Enter a movie title</value>
+  </data>
+  <data name="Film Ara" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="film bulundu" xml:space="preserve">
+    <value>movies found</value>
+  </data>
+  <data name="Filtreler" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="Sırala" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="En Yeni" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="En Eski" xml:space="preserve">
+    <value>Oldest</value>
+  </data>
+  <data name="En Yüksek IMDb" xml:space="preserve">
+    <value>Highest IMDb</value>
+  </data>
+  <data name="En Çok İzlenen" xml:space="preserve">
+    <value>Most Watched</value>
+  </data>
+  <data name="İsim (A-Z)" xml:space="preserve">
+    <value>Title (A-Z)</value>
+  </data>
+  <data name="Sayfalar" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Sayfa" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Film Bulunamadı" xml:space="preserve">
+    <value>Movie Not Found</value>
+  </data>
+  <data name="Aradığın kritere uygun film yok. Başka bir isim dene ya da tüm filmlere bak." xml:space="preserve">
+    <value>No movies match your search. Try another title or browse all movies.</value>
+  </data>
+  <data name="Tüm Filmler" xml:space="preserve">
+    <value>All Movies</value>
+  </data>
+  <data name="Aradığın film kaldırılmış ya da adres yanlış yazılmış olabilir." xml:space="preserve">
+    <value>The movie may have been removed, or the address may be wrong.</value>
+  </data>
+  <data name="Filmlere Dön" xml:space="preserve">
+    <value>Back to Movies</value>
+  </data>
+  <data name="Kapat" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Temizle" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Kategori" xml:space="preserve">
+    <value>Genre</value>
+  </data>
+  <data name="Tümü" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="En Düşük IMDb" xml:space="preserve">
+    <value>Minimum IMDb</value>
+  </data>
+  <data name="Yıl" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="En düşük yıl" xml:space="preserve">
+    <value>Earliest year</value>
+  </data>
+  <data name="En yüksek yıl" xml:space="preserve">
+    <value>Latest year</value>
+  </data>
+  <data name="En az" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="En çok" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Filtrele" xml:space="preserve">
+    <value>Apply Filters</value>
+  </data>
+  <data name="Kadro" xml:space="preserve">
+    <value>Cast</value>
+  </data>
+  <data name="Oyuncular" xml:space="preserve">
+    <value>Actors</value>
+  </data>
+  <data name="Bu film için kadro bilgisi henüz eklenmedi." xml:space="preserve">
+    <value>No cast information has been added for this movie yet.</value>
+  </data>
+  <data name="Topluluk" xml:space="preserve">
+    <value>Community</value>
+  </data>
+  <data name="Puanlar ve Yorumlar" xml:space="preserve">
+    <value>Ratings and Reviews</value>
+  </data>
+  <data name="Kullanıcı Puanı" xml:space="preserve">
+    <value>User Score</value>
+  </data>
+  <data name="Yorum sayısı" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="Spoiler&#x27;ı Göster" xml:space="preserve">
+    <value>Reveal Spoiler</value>
+  </data>
+  <data name="Bu film için henüz yorum yok." xml:space="preserve">
+    <value>There are no reviews for this movie yet.</value>
+  </data>
+  <data name="Bunlar da Var" xml:space="preserve">
+    <value>You May Also Like</value>
+  </data>
+  <data name="Benzer Filmler" xml:space="preserve">
+    <value>Similar Movies</value>
+  </data>
+  <data name="Senin Yorumun" xml:space="preserve">
+    <value>Your Review</value>
+  </data>
+  <data name="Yorum Yaz" xml:space="preserve">
+    <value>Write a Review</value>
+  </data>
+  <data name="Kullanıcı" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Seç" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Puan" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Başlık" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Yorum" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Spoiler içeriyor" xml:space="preserve">
+    <value>Contains spoilers</value>
+  </data>
+  <data name="Yorumu Gönder" xml:space="preserve">
+    <value>Submit Review</value>
+  </data>
+  <data name="AI Film Asistanı" xml:space="preserve">
+    <value>AI Movie Assistant</value>
+  </data>
+  <data name="Ne İzleyeceğine Karar Veremedin mi?" xml:space="preserve">
+    <value>Not Sure What to Watch?</value>
+  </data>
+  <data name="Nasıl bir film istediğini kendi cümlenle yaz, sitemizdeki filmlerden sana uygun olanları seçelim." xml:space="preserve">
+    <value>Describe what you are in the mood for in your own words, and we will pick the right movies from our catalog.</value>
+  </data>
+  <data name="Örn: 2000 sonrası psikolojik gerilim" xml:space="preserve">
+    <value>e.g. Psychological thrillers after 2000</value>
+  </data>
+  <data name="Nasıl bir film istiyorsun?" xml:space="preserve">
+    <value>What kind of movie would you like?</value>
+  </data>
+  <data name="Film Öner" xml:space="preserve">
+    <value>Find Movies</value>
+  </data>
+  <data name="Düşünüyor..." xml:space="preserve">
+    <value>Thinking...</value>
+  </data>
+  <data name="Aileyle izlenecek film" xml:space="preserve">
+    <value>A movie to watch with family</value>
+  </data>
+  <data name="Interstellar benzeri filmler" xml:space="preserve">
+    <value>Movies like Interstellar</value>
+  </data>
+  <data name="İki saatten kısa sürükleyici film" xml:space="preserve">
+    <value>A gripping movie under two hours</value>
+  </data>
+  <data name="IMDb puanı 8 üzeri bilim kurgu" xml:space="preserve">
+    <value>Sci-fi rated above 8 on IMDb</value>
+  </data>
+  <data name="Bu isteğe uygun film bulamadım. Başka bir şekilde sormayı dene." xml:space="preserve">
+    <value>I could not find a movie for this request. Try asking in a different way.</value>
+  </data>
+  <data name="Asistan şu an cevap veremiyor, lütfen biraz sonra tekrar dene." xml:space="preserve">
+    <value>The assistant cannot respond right now. Please try again shortly.</value>
+  </data>
+  <data name="Yorumun alındı. Onaylandıktan sonra yayınlanacak." xml:space="preserve">
+    <value>Your review has been received. It will be published once approved.</value>
+  </data>
+  <data name="Yorum başlığı boş geçilemez." xml:space="preserve">
+    <value>The review title is required.</value>
+  </data>
+  <data name="Yorum başlığı 5 ile 100 karakter arasında olmalıdır." xml:space="preserve">
+    <value>The review title must be between 5 and 100 characters.</value>
+  </data>
+  <data name="Yorum boş geçilemez." xml:space="preserve">
+    <value>The review is required.</value>
+  </data>
+  <data name="Yorum 20 ile 2000 karakter arasında olmalıdır." xml:space="preserve">
+    <value>The review must be between 20 and 2000 characters.</value>
+  </data>
+  <data name="Puan 1 ile 10 arasında olmalıdır." xml:space="preserve">
+    <value>The rating must be between 1 and 10.</value>
+  </data>
+  <data name="Yorum yapılacak film bulunamadı." xml:space="preserve">
+    <value>The movie to review could not be found.</value>
+  </data>
+  <data name="Lütfen bir kullanıcı seçin." xml:space="preserve">
+    <value>Please select a user.</value>
+  </data>
+  <data name="Bu filme zaten yorum yaptınız." xml:space="preserve">
+    <value>You have already reviewed this movie.</value>
+  </data>
+  <data name="Bu alan boş geçilemez." xml:space="preserve">
+    <value>This field is required.</value>
+  </data>
+  <data name="Geçerli bir değer girin." xml:space="preserve">
+    <value>Please enter a valid value.</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Bilim Kurgu" xml:space="preserve">
+    <value>Sci-Fi</value>
+  </data>
+  <data name="Komedi" xml:space="preserve">
+    <value>Comedy</value>
+  </data>
+  <data name="Romantik" xml:space="preserve">
+    <value>Romance</value>
+  </data>
+  <data name="Korku" xml:space="preserve">
+    <value>Horror</value>
+  </data>
+  <data name="Gerilim" xml:space="preserve">
+    <value>Thriller</value>
+  </data>
+  <data name="Macera" xml:space="preserve">
+    <value>Adventure</value>
+  </data>
+  <data name="Fantastik" xml:space="preserve">
+    <value>Fantasy</value>
+  </data>
+  <data name="Animasyon" xml:space="preserve">
+    <value>Animation</value>
+  </data>
+  <data name="Dram" xml:space="preserve">
+    <value>Drama</value>
+  </data>
+</root>

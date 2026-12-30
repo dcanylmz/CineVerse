@@ -18,13 +18,13 @@
     <div class="cv-container">
         <div class="detail-hero__inner">
             <figure class="detail-poster">
-                <img src="@Model.MoviePosterUrl" alt="@Model.MovieTitle afişi">
+                <img src="@Model.MoviePosterUrl" alt="@L["{0} afişi", Model.MovieTitle]">
             </figure>
 
             <div class="detail-hero__info">
                 <ol class="cv-breadcrumb">
-                    <li><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
-                    <li><a asp-controller="Movie" asp-action="MovieList">Filmler</a></li>
+                    <li><a asp-controller="Home" asp-action="Index">@L["Ana Sayfa"]</a></li>
+                    <li><a asp-controller="Movie" asp-action="MovieList">@L["Filmler"]</a></li>
                     <li><span aria-current="page">@Model.MovieTitle</span></li>
                 </ol>
 
@@ -37,20 +37,20 @@
 
                 <div class="meta-list detail-meta">
                     <span>@Model.MovieReleaseDate.ToString("dd.MM.yyyy")</span>
-                    <span class="meta-dot">@Model.MovieDuration dk</span>
+                    <span class="meta-dot">@L["{0} dk", Model.MovieDuration]</span>
                     <span class="age-rating">@Model.MovieAgeRating</span>
                     <span class="cv-badge cv-badge--outline">@Model.MovieQuality</span>
                 </div>
 
                 <div class="genre-badges">
-                    <a class="genre-badge" asp-controller="Movie" asp-action="MovieList" asp-route-genreId="@Model.GenreId">@Model.Genre?.GenreTitle</a>
+                    <a class="genre-badge" asp-controller="Movie" asp-action="MovieList" asp-route-genreId="@Model.GenreId">@L[Model.Genre?.GenreTitle ?? ""]</a>
                 </div>
 
                 <p class="detail-description">@Model.MovieDescription</p>
                 @if (trailerUrl != null)
                 {
                     <div class="detail-actions">
-                        <a class="btn-cv btn-cv--primary" href="#trailer"><i class="bi bi-play-fill"></i>Fragmanı İzle</a>
+                        <a class="btn-cv btn-cv--primary" href="#trailer"><i class="bi bi-play-fill"></i>@L["Fragmanı İzle"]</a>
                     </div>
                 }
             </div>
@@ -61,10 +61,10 @@
 {
     <section class="detail-section" id="trailer">
         <div class="cv-container">
-            <span class="section-kicker">Fragman</span>
-            <h2 class="section-title mb-4">@Model.MovieTitle Fragmanı</h2>
+            <span class="section-kicker">@L["Fragman"]</span>
+            <h2 class="section-title mb-4">@L["{0} Fragmanı", Model.MovieTitle]</h2>
             <div class="trailer-stage rounded-4 overflow-hidden">
-                <iframe class="w-100 h-100" src="@trailerUrl" title="@Model.MovieTitle fragmanı" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <iframe class="w-100 h-100" src="@trailerUrl" title="@L["{0} Fragmanı", Model.MovieTitle]" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
         </div>
     </section>

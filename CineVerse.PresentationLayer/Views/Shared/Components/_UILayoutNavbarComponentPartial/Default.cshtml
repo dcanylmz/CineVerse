@@ -1,8 +1,10 @@
 ﻿@{
     var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    var language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
 }
 <header>
-    <nav class="cv-navbar navbar navbar-expand-lg" id="site-navbar" aria-label="Ana menü">
+    <nav class="cv-navbar navbar navbar-expand-lg" id="site-navbar" aria-label="@L["Ana menü"]">
         <div class="cv-container">
             <a class="cv-logo" asp-area="" asp-controller="Home" asp-action="Index">
                 <span class="cv-logo__mark" aria-hidden="true">
@@ -13,20 +15,24 @@
 
             <div class="collapse navbar-collapse" id="primaryNav">
                 <ul class="navbar-nav cv-nav-links">
-                    <li class="nav-item"><a class="nav-link @(current == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
-                    <li class="nav-item"><a class="nav-link @(current == "Movie" ? "active" : "")" href="/Movie/MovieList">Filmler</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/#genres">Kategoriler</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/#trending">Trendler</a></li>
-                    <li class="nav-item"><a class="nav-link @(current == "Ai" ? "active" : "")" asp-area="" asp-controller="Ai" asp-action="Index">AI Asistan</a></li>
+                    <li class="nav-item"><a class="nav-link @(current == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">@L["Ana Sayfa"]</a></li>
+                    <li class="nav-item"><a class="nav-link @(current == "Movie" ? "active" : "")" href="/Movie/MovieList">@L["Filmler"]</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#genres">@L["Kategoriler"]</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#trending">@L["Trendler"]</a></li>
+                    <li class="nav-item"><a class="nav-link @(current == "Ai" ? "active" : "")" asp-area="" asp-controller="Ai" asp-action="Index">@L["AI Asistan"]</a></li>
                 </ul>
             </div>
 
             <div class="cv-nav-actions">
                 <form class="cv-search-form" action="/Movie/MovieList" method="get" role="search">
-                    <button class="nav-icon-btn" type="submit" aria-label="Ara"><i class="bi bi-search"></i></button>
-                    <input type="search" name="search" placeholder="Film ara" aria-label="Film ara">
+                    <button class="nav-icon-btn" type="submit" aria-label="@L["Ara"]"><i class="bi bi-search"></i></button>
+                    <input type="search" name="search" placeholder="@L["Filmlerde ara"]" aria-label="@L["Filmlerde ara"]">
                 </form>
-                <button class="cv-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-label="Menüyü aç">
+                <div class="lang-switch" role="group" aria-label="@L["Dil seçimi"]">
+                    <a class="@(language == "tr" ? "is-active" : "")" asp-area="" asp-controller="Language" asp-action="Change" asp-route-lang="tr" asp-route-returnUrl="@returnUrl" title="Türkçe">TR</a>
+                    <a class="@(language == "en" ? "is-active" : "")" asp-area="" asp-controller="Language" asp-action="Change" asp-route-lang="en" asp-route-returnUrl="@returnUrl" title="English">EN</a>
+                </div>
+                <button class="cv-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-label="@L["Menüyü aç"]">
                     <i class="bi bi-list"></i>
                 </button>
             </div>
