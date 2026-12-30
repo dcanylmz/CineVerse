@@ -11,11 +11,19 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
     {
         private readonly IMovieService _movieService;
         private readonly IGenreService _genreService;
+        private readonly IReportService _reportService;
 
-        public AdminMovieController(IMovieService movieService, IGenreService genreService)
+        public AdminMovieController(IMovieService movieService, IGenreService genreService, IReportService reportService)
         {
             _movieService = movieService;
             _genreService = genreService;
+            _reportService = reportService;
+        }
+
+        public IActionResult ExportPdf()
+        {
+            var pdf = _reportService.TCreateMovieReport();
+            return File(pdf, "application/pdf", $"film-raporu-{DateTime.Now:yyyy-MM-dd}.pdf");
         }
 
         public IActionResult MovieList()

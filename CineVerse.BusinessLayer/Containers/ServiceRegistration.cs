@@ -15,6 +15,7 @@ namespace CineVerse.BusinessLayer.Containers
     {
         public static void AddCineVerseServices(this IServiceCollection services)
         {
+            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
             services.AddDbContext<CineverseContext>();
 
             services.AddScoped<IActorDal, EfActorDal>();
@@ -37,6 +38,8 @@ namespace CineVerse.BusinessLayer.Containers
 
             services.AddScoped<IDashboardDal, EfDashboardDal>();
             services.AddScoped<IDashboardService, DashboardManager>();
+
+            services.AddScoped<IReportService, ReportManager>();
 
             services.AddScoped<IValidator<Genre>, CategoryValidator>();
             services.AddScoped<IValidator<Movie>, MovieValidator>();
