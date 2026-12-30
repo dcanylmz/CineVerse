@@ -12,6 +12,10 @@
         public bool ReviewStatus { get; set; }
         public int ReviewLikeCount { get; set; }
 
+        // AI analizinin sonucu, analiz edilmediyse boş kalır
+        public string? ReviewSentiment { get; set; }
+        public bool? ReviewAiSpoiler { get; set; }
+
         public int MovieId { get; set; }
         public Movie Movie { get; set; }
 

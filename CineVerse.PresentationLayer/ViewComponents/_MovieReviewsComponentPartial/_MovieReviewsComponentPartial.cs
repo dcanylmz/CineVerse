@@ -15,6 +15,7 @@ namespace CineVerse.PresentationLayer.ViewComponents._MovieReviewsComponentParti
         public IViewComponentResult Invoke(int movieId)
         {
             var review = _reviewService.TGetApprovedReviewsByMovieId(movieId);
+            ViewBag.MovieId = movieId;
             return View(review);
         }
     }

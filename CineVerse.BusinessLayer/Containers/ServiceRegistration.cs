@@ -22,6 +22,9 @@ namespace CineVerse.BusinessLayer.Containers
             services.AddHttpClient<ITmdbService, TmdbManager>();
             services.AddScoped<IRecommendationService, RecommendationManager>();
 
+            services.AddMemoryCache();
+            services.AddScoped<IReviewAnalysisService, ReviewAnalysisManager>();
+
             services.AddScoped<IActorDal, EfActorDal>();
             services.AddScoped<IActorService, ActorManager>();
 

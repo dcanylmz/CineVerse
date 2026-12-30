@@ -263,6 +263,9 @@ namespace CineVerse.DataAccessLayer.Migrations
                     b.Property<int>("MovieId")
                         .HasColumnType("int");
 
+                    b.Property<bool?>("ReviewAiSpoiler")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ReviewComment")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -281,6 +284,9 @@ namespace CineVerse.DataAccessLayer.Migrations
 
                     b.Property<int>("ReviewRating")
                         .HasColumnType("int");
+
+                    b.Property<string>("ReviewSentiment")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("ReviewStatus")
                         .HasColumnType("bit");

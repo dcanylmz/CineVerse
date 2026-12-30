@@ -372,4 +372,19 @@
   <data name="Bu site TMDB API kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır." xml:space="preserve">
     <value>This product uses the TMDB API but is not endorsed or certified by TMDB.</value>
   </data>
+  <data name="İzleyiciler ne diyor?" xml:space="preserve">
+    <value>What do viewers say?</value>
+  </data>
+  <data name="Yapay zekâ bu filmin yorumlarını birkaç cümleyle özetlesin." xml:space="preserve">
+    <value>Let AI sum up this movie's reviews in a few sentences.</value>
+  </data>
+  <data name="Yorumları Özetle" xml:space="preserve">
+    <value>Summarize Reviews</value>
+  </data>
+  <data name="Özet hazırlanıyor…" xml:space="preserve">
+    <value>Preparing the summary…</value>
+  </data>
+  <data name="Özet şu an hazırlanamadı, lütfen biraz sonra tekrar dene." xml:space="preserve">
+    <value>The summary could not be prepared right now, please try again later.</value>
+  </data>
 </root>

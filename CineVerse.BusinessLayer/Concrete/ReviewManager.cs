@@ -75,6 +75,18 @@ namespace CineVerse.BusinessLayer.Concrete
             _reviewDal.Update(review);
         }
 
+        public void TChangeSpoiler(int id)
+        {
+            var review = _reviewDal.GetById(id);
+            if (review == null)
+            {
+                return;
+            }
+
+            review.ReviewContainsSpoiler = !review.ReviewContainsSpoiler;
+            _reviewDal.Update(review);
+        }
+
         public List<Review> TGetApprovedReviewsByMovieId(int movieId)
         {
             return _reviewDal.GetApprovedReviewsByMovieId(movieId);

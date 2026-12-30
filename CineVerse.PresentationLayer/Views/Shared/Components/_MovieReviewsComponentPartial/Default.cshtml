@@ -13,6 +13,33 @@
                 <p class="rating-card__count mt-2">@L["Yorum sayısı"]: <strong>@Model.Count</strong></p>
             </div>
 
+            @if (Model.Count > 1)
+            {
+                <div class="review-card review-summary mb-4">
+                    <h3 class="review-card__title"><i class="bi bi-stars"></i>@L["İzleyiciler ne diyor?"]</h3>
+                    <p class="review-card__text" id="reviewSummaryText">@L["Yapay zekâ bu filmin yorumlarını birkaç cümleyle özetlesin."]</p>
+                    <button class="btn-cv btn-cv--primary btn-cv--xs mt-3 align-self-start" type="button" id="reviewSummaryBtn">@L["Yorumları Özetle"]</button>
+                </div>
+
+                <script>
+                    document.getElementById('reviewSummaryBtn').addEventListener('click', async function () {
+                        const text = document.getElementById('reviewSummaryText');
+                        this.disabled = true;
+                        text.textContent = @Json.Serialize(L["Özet hazırlanıyor…"].Value);
+
+                        try {
+                            const response = await fetch('/Ai/ReviewSummary?movieId=@ViewBag.MovieId');
+                            const result = await response.json();
+                            text.textContent = result.text;
+                            this.hidden = true;
+                        } catch {
+                            text.textContent = @Json.Serialize(L["Özet şu an hazırlanamadı, lütfen biraz sonra tekrar dene."].Value);
+                            this.disabled = false;
+                        }
+                    });
+                </script>
+            }
+
             <div class="reviews-grid">
                 @foreach (var review in Model)
                 {
