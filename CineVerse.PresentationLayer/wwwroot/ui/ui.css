@@ -1057,3 +1057,5 @@ body.has-toast .back-to-top { bottom: 6rem; }
 /* Orta genişlikte menü tek satıra sığsın */
 @media (min-width: 992px) and (max-width: 1299.98px) { .cv-nav-links { gap: 0; } .cv-nav-links .nav-link { padding-left: .55rem !important; padding-right: .55rem !important; font-size: .88rem; } .cv-search-form input { width: 105px; } }
 @media (min-width: 992px) and (max-width: 1099.98px) { .cv-nav-links .nav-link { padding-left: .4rem !important; padding-right: .4rem !important; font-size: .82rem; } .cv-navbar .cv-container { flex-wrap: nowrap; gap: .5rem; } .cv-search-form input { width: 70px; } }
+.beta-badge { display: inline-block; margin-left: .35rem; padding: .12rem .4rem; border-radius: 4px; background: var(--cv-accent-soft); border: 1px solid rgba(229, 9, 70, .5); color: #ff6b93; font-size: .58rem; font-weight: 700; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
+.ai-title .beta-badge { font-size: .8rem; padding: .25rem .6rem; }

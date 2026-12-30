@@ -14,7 +14,7 @@
     <div class="cv-container">
         <div class="ai-panel">
             <span class="ai-label" lang="en">CineVerse AI</span>
-            <h1 class="ai-title">@L["Birlikte Ne İzleyelim?"]</h1>
+            <h1 class="ai-title">@L["Birlikte Ne İzleyelim?"] <span class="beta-badge">Beta</span></h1>
             <p class="ai-subtitle">@L["İkiniz de ne izlemek istediğinizi yazın, ikinize de uyan filmleri bulalım."]</p>
 
             <form class="together-form" asp-controller="Ai" asp-action="Together" method="get"
@@ -37,6 +37,7 @@
 
                 <button class="btn-cv btn-cv--primary together-form__submit" type="submit"><i class="bi bi-people-fill"></i>@L["Ortak Filmi Bul"]</button>
             </form>
+            <p class="together-note"><i class="bi bi-info-circle"></i>@L["Bu özellik beta aşamasında. Öneriler yapay zekâ tarafından hazırlanır, bazen isabetsiz olabilir."]</p>
         </div>
 
         @if (Model.Message != null)
