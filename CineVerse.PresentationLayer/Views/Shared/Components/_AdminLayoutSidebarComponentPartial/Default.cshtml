@@ -4,7 +4,7 @@
 <aside class="admin-sidebar offcanvas-lg offcanvas-start" id="adminSidebar" tabindex="-1" aria-label="Administration navigation">
     <div class="sidebar__brand">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 14 16" fill="#fff"><path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" /></svg></span>
-        <a class="sidebar__brand-text" href="admin-dashboard.html" aria-label="CineVerse Administration dashboard">
+        <a class="sidebar__brand-text" asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" aria-label="CineVerse Administration dashboard">
             <span class="sidebar__brand-name">Cine<span>Verse</span></span>
             <span class="sidebar__brand-label">Administration</span>
         </a>
@@ -19,7 +19,6 @@
                 <li>
                     <a class="side-link @(current == "AdminDashboard" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" data-nav-item="Dashboard"><i class="bi bi-speedometer2"></i><span class="side-link__label">Dashboard</span></a>
                 </li>
-                <li><a class="side-link" data-nav-item="Dashboard"><i class="bi bi-speedometer2"></i><span class="side-link__label">Dashboard</span></a></li>
             </ul>
         </div>
         <div class="nav-group">
