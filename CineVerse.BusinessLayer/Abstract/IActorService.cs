@@ -7,5 +7,6 @@ namespace CineVerse.BusinessLayer.Abstract
 {
     public interface IActorService : IGenericService<Actor>
     {
+        Task<int> TFillPhotosAsync();
     }
 }

@@ -12,14 +12,16 @@ namespace CineVerse.BusinessLayer.Concrete
     {
         private readonly IActorDal _actorDal;
         private readonly IMovieActorDal _movieActorDal;
+        private readonly ITmdbService _tmdbService;
 
         private readonly IValidator<Actor> _validator;
 
-        public ActorManager(IActorDal actorDal, IValidator<Actor> validator, IMovieActorDal movieActorDal)
+        public ActorManager(IActorDal actorDal, IValidator<Actor> validator, IMovieActorDal movieActorDal, ITmdbService tmdbService)
         {
             _actorDal = actorDal;
             _validator = validator;
             _movieActorDal = movieActorDal;
+            _tmdbService = tmdbService;
         }
 
         public List<Actor> TGetListByFilter(Expression<Func<Actor, bool>> filter)
@@ -65,6 +67,28 @@ namespace CineVerse.BusinessLayer.Concrete
             _actorDal.Update(entity);
         }
 
+        // Fotoğrafı olmayan oyuncuları TMDB'de arar, kaç fotoğraf eklendiğini döner
+        public async Task<int> TFillPhotosAsync()
+        {
+            var actors = _actorDal.GetListByFilter(x => string.IsNullOrEmpty(x.ActorImageUrl));
+            var count = 0;
+
+            foreach (var actor in actors)
+            {
+                var photoUrl = await _tmdbService.TGetPersonPhotoUrlAsync(actor.ActorName + " " + actor.ActorSurname);
+
+                if (photoUrl == null)
+                {
+                    continue;
+                }
+
+                actor.ActorImageUrl = photoUrl;
+                _actorDal.Update(actor);
+                count++;
+            }
+
+            return count;
+        }
 
     }
 }

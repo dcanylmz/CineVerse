@@ -2,6 +2,7 @@
 using CineVerse.EntityLayer.Entities;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
 {
@@ -20,6 +21,28 @@ namespace CineVerse.PresentationLayer.Areas.Admin.Controllers
             var values = _actorService.TGetAll();
             return View(values);
         }
+        [HttpPost]
+        public async Task<IActionResult> FillPhotos()
+        {
+            try
+            {
+                var count = await _actorService.TFillPhotosAsync();
+                TempData["Success"] = count > 0
+                    ? $"{count} oyuncunun fotoğrafı eklendi."
+                    : "Eklenecek yeni fotoğraf bulunamadı.";
+            }
+            catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Unauthorized)
+            {
+                TempData["Error"] = "TMDB anahtarı bulunamadı ya da geçersiz.";
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+            {
+                TempData["Error"] = "TMDB'ye ulaşılamadı, lütfen tekrar dene.";
+            }
+
+            return RedirectToAction("ActorList");
+        }
+
         public IActionResult DeleteActor(int id)
         {
             var value = _actorService.TGetById(id);

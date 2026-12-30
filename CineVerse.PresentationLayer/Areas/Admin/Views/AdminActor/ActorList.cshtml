@@ -11,12 +11,19 @@
             <p>Toplam @Model.Count oyuncu</p>
         </div>
         <div class="page-header__actions">
+            <form asp-action="FillPhotos" method="post" onsubmit="this.querySelector('button').disabled = true;">
+                <button class="ad-btn" type="submit"><i class="bi bi-cloud-download"></i>Fotoğrafları TMDB'den Getir</button>
+            </form>
             <a class="ad-btn ad-btn--primary" asp-action="CreateActor"><i class="bi bi-plus-lg"></i>Yeni Oyuncu Ekle</a>
         </div>
     </section>
     @if (TempData["Error"] != null)
     {
         <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
     }
     <section class="ad-card table-card">
         <div class="table-wrap">
@@ -38,7 +45,15 @@
                         {
                             <tr>
                                 <td class="col-id"><span class="id-chip">#@item.ActorId</span></td>
-                                <td>@item.ActorName @item.ActorSurname</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        @if (!string.IsNullOrEmpty(item.ActorImageUrl))
+                                        {
+                                            <img src="@item.ActorImageUrl" alt="" loading="lazy" style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%;">
+                                        }
+                                        <span>@item.ActorName @item.ActorSurname</span>
+                                    </div>
+                                </td>
                                 <td>@item.ActorNationality</td>
                                 <td>@(item.ActorBirthDate?.ToString("dd.MM.yyyy") ?? "-")</td>
                                 <td class="col-status">
