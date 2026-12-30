@@ -369,7 +369,7 @@
   <data name="Ne izlesem?" xml:space="preserve">
     <value>What should I watch?</value>
   </data>
-  <data name="Film görselleri TMDB kaynaklıdır." xml:space="preserve">
-    <value>Movie images are sourced from TMDB.</value>
+  <data name="Bu site TMDB API kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır." xml:space="preserve">
+    <value>This product uses the TMDB API but is not endorsed or certified by TMDB.</value>
   </data>
 </root>
