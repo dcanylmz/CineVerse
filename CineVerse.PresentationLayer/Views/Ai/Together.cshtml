@@ -1,0 +1,69 @@
+﻿@model CineVerse.PresentationLayer.Models.TogetherViewModel
+@{
+    Layout = "~/Views/UILayout/Index.cshtml";
+    ViewData["Title"] = L["Birlikte Ne İzleyelim?"].Value;
+    var firstName = string.IsNullOrWhiteSpace(Model.FirstName) ? L["1. kişi"].Value : Model.FirstName;
+    var secondName = string.IsNullOrWhiteSpace(Model.SecondName) ? L["2. kişi"].Value : Model.SecondName;
+}
+
+@section Styles {
+    <link href="~/ui/together.css" rel="stylesheet" asp-append-version="true">
+}
+
+<section class="content-section" style="padding-top: 130px; min-height: 80vh;">
+    <div class="cv-container">
+        <div class="ai-panel">
+            <span class="ai-label" lang="en">CineVerse AI</span>
+            <h1 class="ai-title">@L["Birlikte Ne İzleyelim?"]</h1>
+            <p class="ai-subtitle">@L["İkiniz de ne izlemek istediğinizi yazın, ikinize de uyan filmleri bulalım."]</p>
+
+            <form class="together-form" asp-controller="Ai" asp-action="Together" method="get"
+                  data-wait="@L["Ortak film aranıyor…"]" onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = this.dataset.wait">
+                <div class="together-person">
+                    <span class="together-person__no">1</span>
+                    <input class="together-input" name="firstName" type="text" value="@Model.FirstName" maxlength="20"
+                           placeholder="@L["İsim (isteğe bağlı)"]" aria-label="@L["1. kişinin adı"]">
+                    <textarea class="together-input" name="firstRequest" rows="3" maxlength="140" required
+                              placeholder="@L["Örn: Aksiyon severim, uzun filmden sıkılırım"]" aria-label="@L["1. kişi ne izlemek istiyor?"]">@Model.FirstRequest</textarea>
+                </div>
+
+                <div class="together-person">
+                    <span class="together-person__no">2</span>
+                    <input class="together-input" name="secondName" type="text" value="@Model.SecondName" maxlength="20"
+                           placeholder="@L["İsim (isteğe bağlı)"]" aria-label="@L["2. kişinin adı"]">
+                    <textarea class="together-input" name="secondRequest" rows="3" maxlength="140" required
+                              placeholder="@L["Örn: Romantik olsun ama ağlatmasın"]" aria-label="@L["2. kişi ne izlemek istiyor?"]">@Model.SecondRequest</textarea>
+                </div>
+
+                <button class="btn-cv btn-cv--primary together-form__submit" type="submit"><i class="bi bi-people-fill"></i>@L["Ortak Filmi Bul"]</button>
+            </form>
+        </div>
+
+        @if (Model.Message != null)
+        {
+            <p class="mt-4 text-center">@Model.Message</p>
+        }
+
+        <div class="together-results">
+            @foreach (var item in Model.Matches)
+            {
+                <a class="together-card" asp-controller="Movie" asp-action="MovieDetail" asp-route-id="@item.MovieId">
+                    <img class="together-card__poster" src="@(string.IsNullOrEmpty(item.Movie!.MovieCoverImageUrl) ? item.Movie.MoviePosterUrl : item.Movie.MovieCoverImageUrl)" alt="@L["{0} afişi", item.Movie.DisplayTitle()]">
+                    <div class="together-card__body">
+                        <h2 class="together-card__title">@item.Movie.DisplayTitle()</h2>
+                        <p class="ai-result__meta">@item.Movie.MovieReleaseDate.Year · @L[item.Movie.Genre?.GenreTitle ?? ""] · @L["{0} dk", item.Movie.MovieDuration] · IMDb @item.Movie.MovieImdbRating.ToString("0.0")</p>
+
+                        <div class="together-score">
+                            <span>@L["Uyum"]</span>
+                            <div class="together-score__bar"><span style="width: @(item.Score)%"></span></div>
+                            <strong>@L["%{0}", item.Score]</strong>
+                        </div>
+
+                        <p class="together-reason"><strong>@firstName</strong>@item.FirstReason</p>
+                        <p class="together-reason"><strong>@secondName</strong>@item.SecondReason</p>
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+</section>

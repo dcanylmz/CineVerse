@@ -1054,3 +1054,6 @@ body.has-toast .back-to-top { bottom: 6rem; }
 .lang-switch a:hover { color: #fff; }
 .lang-switch a.is-active { background: var(--cv-accent); color: #fff; }
 @media (max-width: 479.98px) { .lang-switch a { min-width: 28px; padding: 0 .3rem; } .cv-search-form input { width: 84px; } }
+/* Orta genişlikte menü tek satıra sığsın */
+@media (min-width: 992px) and (max-width: 1299.98px) { .cv-nav-links { gap: 0; } .cv-nav-links .nav-link { padding-left: .55rem !important; padding-right: .55rem !important; font-size: .88rem; } .cv-search-form input { width: 105px; } }
+@media (min-width: 992px) and (max-width: 1099.98px) { .cv-nav-links .nav-link { padding-left: .4rem !important; padding-right: .4rem !important; font-size: .82rem; } .cv-navbar .cv-container { flex-wrap: nowrap; gap: .5rem; } .cv-search-form input { width: 70px; } }

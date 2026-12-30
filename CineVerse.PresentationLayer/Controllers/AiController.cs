@@ -19,6 +19,39 @@ namespace CineVerse.PresentationLayer.Controllers
             _localizer = localizer;
         }
 
+        // Birlikte Ne İzleyelim: iki kişinin isteğine uyan ortak filmler
+        public async Task<IActionResult> Together(string? firstName, string? firstRequest, string? secondName, string? secondRequest)
+        {
+            var model = new TogetherViewModel
+            {
+                FirstName = firstName,
+                FirstRequest = firstRequest,
+                SecondName = secondName,
+                SecondRequest = secondRequest
+            };
+
+            if (string.IsNullOrWhiteSpace(firstRequest) || string.IsNullOrWhiteSpace(secondRequest))
+            {
+                return View(model);
+            }
+
+            try
+            {
+                model.Matches = await _recommendationService.TMatchAsync(firstRequest, secondRequest);
+
+                if (!model.Matches.Any())
+                {
+                    model.Message = _localizer["İkinize de uyan bir film bulamadım. İsteklerinizi biraz değiştirip tekrar deneyin."];
+                }
+            }
+            catch (Exception ex) when (ex is HttpRequestException or JsonException or TaskCanceledException)
+            {
+                model.Message = _localizer["Asistan şu an cevap veremiyor, lütfen biraz sonra tekrar dene."];
+            }
+
+            return View(model);
+        }
+
         // Film detayındaki "Yorumları özetle" düğmesi çağırır
         public async Task<IActionResult> ReviewSummary(int movieId)
         {

@@ -387,4 +387,58 @@
   <data name="Özet şu an hazırlanamadı, lütfen biraz sonra tekrar dene." xml:space="preserve">
     <value>The summary could not be prepared right now, please try again later.</value>
   </data>
+  <data name="Birlikte Ne İzleyelim?" xml:space="preserve">
+    <value>What Should We Watch Together?</value>
+  </data>
+  <data name="Birlikte İzle" xml:space="preserve">
+    <value>Watch Together</value>
+  </data>
+  <data name="İkiniz de ne izlemek istediğinizi yazın, ikinize de uyan filmleri bulalım." xml:space="preserve">
+    <value>Each of you writes what you want to watch, and we find movies that suit you both.</value>
+  </data>
+  <data name="İsim (isteğe bağlı)" xml:space="preserve">
+    <value>Name (optional)</value>
+  </data>
+  <data name="1. kişinin adı" xml:space="preserve">
+    <value>Name of person 1</value>
+  </data>
+  <data name="2. kişinin adı" xml:space="preserve">
+    <value>Name of person 2</value>
+  </data>
+  <data name="1. kişi ne izlemek istiyor?" xml:space="preserve">
+    <value>What does person 1 want to watch?</value>
+  </data>
+  <data name="2. kişi ne izlemek istiyor?" xml:space="preserve">
+    <value>What does person 2 want to watch?</value>
+  </data>
+  <data name="Örn: Aksiyon severim, uzun filmden sıkılırım" xml:space="preserve">
+    <value>E.g. I love action, long movies bore me</value>
+  </data>
+  <data name="Örn: Romantik olsun ama ağlatmasın" xml:space="preserve">
+    <value>E.g. Something romantic that won't make me cry</value>
+  </data>
+  <data name="Ortak film aranıyor…" xml:space="preserve">
+    <value>Finding your movie…</value>
+  </data>
+  <data name="Ortak Filmi Bul" xml:space="preserve">
+    <value>Find Our Movie</value>
+  </data>
+  <data name="1. kişi" xml:space="preserve">
+    <value>Person 1</value>
+  </data>
+  <data name="2. kişi" xml:space="preserve">
+    <value>Person 2</value>
+  </data>
+  <data name="Uyum" xml:space="preserve">
+    <value>Match</value>
+  </data>
+  <data name="İkinize de uyan bir film bulamadım. İsteklerinizi biraz değiştirip tekrar deneyin." xml:space="preserve">
+    <value>I couldn't find a movie that suits you both. Change your wishes a little and try again.</value>
+  </data>
+  <data name="İki kişi misiniz? Birlikte film seçin" xml:space="preserve">
+    <value>Two of you? Pick a movie together</value>
+  </data>
+  <data name="%{0}" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
 </root>

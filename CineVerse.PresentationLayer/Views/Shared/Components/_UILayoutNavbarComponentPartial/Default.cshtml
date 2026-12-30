@@ -1,5 +1,6 @@
 ﻿@{
     var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isTogether = ViewContext.RouteData.Values["action"]?.ToString() == "Together";
     var language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
 }
@@ -19,7 +20,8 @@
                     <li class="nav-item"><a class="nav-link @(current == "Movie" ? "active" : "")" href="/Movie/MovieList">@L["Filmler"]</a></li>
                     <li class="nav-item"><a class="nav-link" href="/#genres">@L["Kategoriler"]</a></li>
                     <li class="nav-item"><a class="nav-link" href="/#trending">@L["Trendler"]</a></li>
-                    <li class="nav-item"><a class="nav-link @(current == "Ai" ? "active" : "")" asp-area="" asp-controller="Ai" asp-action="Index">@L["AI Asistan"]</a></li>
+                    <li class="nav-item"><a class="nav-link @(current == "Ai" && !isTogether ? "active" : "")" asp-area="" asp-controller="Ai" asp-action="Index">@L["AI Asistan"]</a></li>
+                    <li class="nav-item"><a class="nav-link @(isTogether ? "active" : "")" asp-area="" asp-controller="Ai" asp-action="Together">@L["Birlikte İzle"]</a></li>
                 </ul>
             </div>
 

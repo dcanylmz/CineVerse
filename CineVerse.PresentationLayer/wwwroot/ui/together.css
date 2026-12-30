@@ -1,0 +1,25 @@
+/* Birlikte Ne İzleyelim? */
+.together-form { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+.together-form__submit { grid-column: 1 / -1; justify-self: center; }
+.together-person { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; padding: 1.1rem; border: 1px solid var(--cv-border-strong); border-radius: var(--cv-radius-lg); background: rgba(8, 11, 18, .55); }
+.together-person textarea { grid-column: 1 / -1; resize: none; }
+.together-person__no { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cv-accent); color: #fff; font-weight: 700; }
+.together-input { width: 100%; padding: .65rem .85rem; color: #fff; background: var(--cv-bg-2); border: 1px solid var(--cv-border); border-radius: var(--cv-radius); outline: 0; }
+.together-input:focus { border-color: rgba(229, 9, 70, .7); }
+.together-input::placeholder { color: var(--cv-text-3); }
+
+.together-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.together-card { display: flex; flex-direction: column; overflow: hidden; color: #fff; background: var(--cv-bg-2); border: 1px solid var(--cv-border); border-radius: var(--cv-radius-lg); transition: border-color .25s, transform .25s; }
+.together-card:hover { color: #fff; border-color: rgba(229, 9, 70, .5); transform: translateY(-3px); }
+.together-card__poster { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 25%; }
+.together-card__body { padding: 1.1rem 1.2rem 1.3rem; }
+.together-card__title { font-family: var(--cv-font-display); font-size: 1.15rem; font-weight: 700; margin: 0 0 .3rem; }
+.together-score { display: flex; align-items: center; gap: .7rem; margin: 1rem 0; font-size: .85rem; color: var(--cv-text-2); }
+.together-score__bar { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.together-score__bar span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cv-accent), #3ddc97); }
+.together-score strong { color: #3ddc97; font-size: 1.05rem; }
+.together-reason { margin: 0 0 .7rem; font-size: .88rem; line-height: 1.55; color: rgba(255, 255, 255, .8); }
+.together-reason strong { display: block; color: #ff6b93; font-size: .78rem; }
+
+@media (max-width: 991.98px) { .together-results { grid-template-columns: 1fr; } }
+@media (max-width: 767.98px) { .together-form { grid-template-columns: 1fr; } .together-form__submit { width: 100%; } }

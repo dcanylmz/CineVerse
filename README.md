@@ -20,6 +20,7 @@ Yapay zekâ destekli film asistanı, Türkçe ve İngilizce arayüz, PDF raporu 
 - **Ana sayfa:** öne çıkan filmler için slider, trend filmler, popüler kategoriler, yeni filmler ve en yüksek puanlılar
 - **Film listesi:** film adına göre arama, kategori, IMDb puanı ve yıl filtreleri, sıralama ve sayfalama
 - **Film detayı:** film bilgileri, fragman, oyuncu kadrosu, onaylı yorumlar, kullanıcı puanı ortalaması ve benzer filmler
+- **Birlikte Ne İzleyelim?:** iki kişi ne izlemek istediğini yazar, AI ikisine de uyan filmleri uyum puanı ve kişiye özel nedenleriyle önerir
 - **AI yorum özeti:** film detayında izleyici yorumlarını birkaç cümleyle özetler
 - **Yorum yazma:** yorumlar yönetici onayından sonra yayınlanır, bir kullanıcı aynı filme yalnızca bir yorum yazabilir
 - **AI Film Asistanı:** ziyaretçi ne izlemek istediğini kendi cümlesiyle yazar, asistan sitedeki filmlerden öneri yapar ve nedenini açıklar
