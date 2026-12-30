@@ -21,12 +21,23 @@ namespace CineVerse.DataAccessLayer.EntityFramework
                 GenreCount = _context.Genres.Count(),
                 ReviewCount = _context.Reviews.Count(),
                 PendingReviewCount = _context.Reviews.Count(x => !x.ReviewIsApproved),
+                
                 MoviesByGenre = _context.Genres
                     .OrderByDescending(x => x.Movies.Count)
                     .Select(x => new ChartItem
                     {
                         Label = x.GenreTitle,
                         Count = x.Movies.Count
+                    })
+                    .ToList(),
+                
+                MoviesByDecade = _context.Movies
+                    .GroupBy(x => x.MovieReleaseDate.Year / 10 * 10)
+                    .OrderBy(g => g.Key)
+                    .Select(g => new ChartItem
+                    {
+                        Label = g.Key.ToString(),
+                        Count = g.Count()
                     })
                     .ToList()
             };

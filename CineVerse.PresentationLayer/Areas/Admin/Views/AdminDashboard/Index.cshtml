@@ -54,6 +54,14 @@
                 </div>
             </section>
         </div>
+        <div class="col-lg-6">
+            <section class="ad-card p-4">
+                <h2 class="h5 mb-3">On Yıllara Göre Filmler</h2>
+                <div style="height: 320px;">
+                    <canvas id="decadeChart"></canvas>
+                </div>
+            </section>
+        </div>
     </div>
 
 </main>
@@ -82,4 +90,30 @@
             }
         }
     });
+    
+
+        const decadeData = @Json.Serialize(Model.MoviesByDecade);
+
+        new Chart(document.getElementById('decadeChart'), {
+            type: 'line',
+            data: {
+                labels: decadeData.map(x => x.label),
+                datasets: [{
+                    label: 'Film sayısı',
+                    data: decadeData.map(x => x.count),
+                    borderColor: '#38BDF8',
+                    backgroundColor: 'rgba(56, 189, 248, .15)',
+                    fill: true,
+                    tension: .3
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: '#94A3B8' }, grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { color: '#94A3B8', precision: 0 }, grid: { color: '#252B38' } }
+                }
+           }
+       });
 </script>
