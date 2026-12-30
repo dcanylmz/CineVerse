@@ -366,4 +366,10 @@
   <data name="Dram" xml:space="preserve">
     <value>Drama</value>
   </data>
+  <data name="Ne izlesem?" xml:space="preserve">
+    <value>What should I watch?</value>
+  </data>
+  <data name="Film görselleri TMDB kaynaklıdır." xml:space="preserve">
+    <value>Movie images are sourced from TMDB.</value>
+  </data>
 </root>

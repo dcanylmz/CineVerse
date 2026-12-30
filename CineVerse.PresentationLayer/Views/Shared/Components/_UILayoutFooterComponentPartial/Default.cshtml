@@ -1,23 +1,47 @@
-﻿<footer class="cv-footer" id="site-footer">
+﻿@model CineVerse.PresentationLayer.ViewComponents._UILayoutFooterComponentPartial.FooterViewModel
+
+<footer class="cv-footer" id="site-footer">
     <div class="cv-container">
         <div class="row g-5">
-            <div class="col-lg-8 cv-footer__brand">
+            <div class="col-lg-4 cv-footer__brand">
                 <a class="cv-logo" href="/">
                     <span class="cv-logo__text">Cine<span>Verse</span></span>
                 </a>
                 <p>@L["Filmleri keşfet, yorumları oku, sana uygun olanı bul."]</p>
+                <a class="btn-cv btn-cv--primary" href="/Ai/Index"><i class="bi bi-stars"></i>@L["Ne izlesem?"]</a>
             </div>
-            <div class="col-lg-4">
+            <div class="col-6 col-lg-2">
                 <h3>@L["Keşfet"]</h3>
                 <ul>
                     <li><a href="/">@L["Ana Sayfa"]</a></li>
                     <li><a href="/Movie/MovieList">@L["Filmler"]</a></li>
                     <li><a href="/#genres">@L["Kategoriler"]</a></li>
+                    <li><a href="/#trending">@L["Trendler"]</a></li>
+                    <li><a href="/Ai/Index">@L["AI Asistan"]</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h3>@L["Popüler Kategoriler"]</h3>
+                <ul>
+                    @foreach (var genre in Model.Genres)
+                    {
+                        <li><a href="/Movie/MovieList?genreId=@genre.GenreId">@L[genre.GenreTitle]</a></li>
+                    }
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h3>@L["En Yüksek Puanlılar"]</h3>
+                <ul>
+                    @foreach (var movie in Model.Movies)
+                    {
+                        <li><a href="/Movie/MovieDetail/@movie.MovieId">@movie.DisplayTitle()</a></li>
+                    }
                 </ul>
             </div>
         </div>
         <div class="cv-footer__bottom">
             <span>&copy; @DateTime.Now.Year CineVerse. @L["Tüm hakları saklıdır."]</span>
+            <span>@L["Film görselleri TMDB kaynaklıdır."]</span>
         </div>
     </div>
 </footer>
