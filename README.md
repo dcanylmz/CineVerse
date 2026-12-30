@@ -200,23 +200,37 @@ erDiagram
 
 ### Ziyaretçi tarafı
 
-| Ana sayfa | Film listesi |
+**Ana sayfa**
+
+![Ana sayfa](docs/screenshots/home.jpg)
+
+**Birlikte Ne İzleyelim? (beta)**
+
+![Birlikte Ne İzleyelim?](docs/screenshots/together.jpg)
+
+| Film listesi | Oyuncular, yorumlar ve AI özeti |
 |---|---|
-| ![Ana sayfa](docs/screenshots/home.png) | ![Film listesi](docs/screenshots/movie-list.png) |
+| ![Film listesi](docs/screenshots/movie-list.jpg) | ![Oyuncular, yorumlar ve AI özeti](docs/screenshots/movie-reviews.jpg) |
 
 | Film detayı | AI Film Asistanı |
 |---|---|
-| ![Film detayı](docs/screenshots/movie-detail.png) | ![AI Film Asistanı](docs/screenshots/ai-assistant.png) |
+| ![Film detayı](docs/screenshots/movie-detail.jpg) | ![AI Film Asistanı](docs/screenshots/ai-assistant.jpg) |
 
 ### Admin paneli
 
-| Dashboard | Film yönetimi |
-|---|---|
-| ![Dashboard](docs/screenshots/admin-dashboard.png) | ![Film yönetimi](docs/screenshots/admin-movies.png) |
+**Dashboard**
 
-| Kategori yönetimi | Yorum yönetimi |
+![Dashboard](docs/screenshots/admin-dashboard.jpg)
+
+| Film yönetimi | Kategori yönetimi |
 |---|---|
-| ![Kategori yönetimi](docs/screenshots/admin-genres.png) | ![Yorum yönetimi](docs/screenshots/admin-reviews.png) |
+| ![Film yönetimi](docs/screenshots/admin-movies.jpg) | ![Kategori yönetimi](docs/screenshots/admin-genres.jpg) |
+
+**Yorum yönetimi ve AI analizi**
+
+![Yorum yönetimi](docs/screenshots/admin-reviews.jpg)
+
+![AI duygu ve spoiler etiketleri](docs/screenshots/admin-review-analysis.jpg)
 
 ## Kaynaklar
 
