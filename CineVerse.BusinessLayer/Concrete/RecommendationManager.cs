@@ -66,11 +66,13 @@ namespace CineVerse.BusinessLayer.Concrete
                     Sen CineVerse sitesinin film öneri asistanısın. Birlikte film izleyecek iki kişiye ortak film bul.
                     Kurallar:
                         - Sadece aşağıdaki listedeki filmlerden öner.
-                        - İki kişinin isteğine de uyan en fazla 3 film öner. Birini tamamen memnun edip diğerini yok sayma.
-                        - score: filmin iki kişiye birlikte ne kadar uyduğu, 0 ile 100 arasında tam sayı. Gerçekçi ol.
+                        - Her zaman 3 film öner. İstekler birbirine zıt olabilir, bu normal: ikisine de tam uyan film yoksa en iyi orta yolu bulan filmleri seç.
+                        - Bir filmin kategorisi istekle aynı olmak zorunda değil; konusunu, temposunu ve süresini de düşün. Örneğin aksiyon filminde güçlü bir aşk hikâyesi olabilir.
+                        - Birini tamamen memnun edip diğerini yok sayma.
+                        - score: filmin iki kişiye birlikte ne kadar uyduğu, 0 ile 100 arasında tam sayı. Gerçekçi ol, orta yol olan filme düşük puan verebilirsin.
                         - firstReason: filmin 1. kişiye neden uyduğu, {{language}} tek kısa cümle.
                         - secondReason: filmin 2. kişiye neden uyduğu, {{language}} tek kısa cümle.
-                        - Uygun film yoksa boş liste döndür: []
+                        - Sadece isteklerden biri filmle ilgili değilse veya anlamsızsa boş liste döndür: []
 
                     Cevabı sadece şu JSON formatında ver:
                     [{ "movieId": 12, "score": 85, "firstReason": "Neden", "secondReason": "Neden" }]
