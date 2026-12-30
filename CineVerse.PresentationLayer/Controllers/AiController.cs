@@ -19,8 +19,15 @@ namespace CineVerse.PresentationLayer.Controllers
                 return Content("Adresin sonuna ?prompt=Merhaba yaz.");
             }
 
-            var answer = await _recommendationService.TRecommendAsync(prompt);
-            return Content(answer);
+            try
+            {
+                var answer = await _recommendationService.TRecommendAsync(prompt);
+                return Content(answer);
+            }
+            catch (HttpRequestException)
+            {
+                return Content("Asistan şu an çok yoğun, lütfen biraz sonra tekrar dene.");
+            }
         }
     }
 }

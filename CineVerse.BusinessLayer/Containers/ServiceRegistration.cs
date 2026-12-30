@@ -19,7 +19,7 @@ namespace CineVerse.BusinessLayer.Containers
             services.AddDbContext<CineverseContext>();
 
             services.AddHttpClient<IAiService, GeminiManager>();
-            services.AddHttpClient<IRecommendationService, RecommendationManager>();
+            services.AddScoped<IRecommendationService, RecommendationManager>();
 
             services.AddScoped<IActorDal, EfActorDal>();
             services.AddScoped<IActorService, ActorManager>();

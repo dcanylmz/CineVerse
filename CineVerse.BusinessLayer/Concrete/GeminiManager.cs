@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Net;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
@@ -18,32 +19,42 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public async Task<string> TAskAsync(string prompt)
         {
-            // 1. Adres
             var url = $"https://generativelanguage.googleapis.com/v1beta/models/{_configuration["AiSettings:Model"]}:generateContent";
 
-            // 2. İsteği hazırla
-            var request = new HttpRequestMessage(HttpMethod.Post, url);
-            request.Headers.Add("x-goog-api-key", _configuration["AiSettings:ApiKey"]);
-            request.Content = JsonContent.Create(new
+            for (var attempt = 1; ; attempt++)
             {
-                contents = new[]
+                var request = new HttpRequestMessage(HttpMethod.Post, url);
+                request.Headers.Add("x-goog-api-key", _configuration["AiSettings:ApiKey"]);
+                request.Content = JsonContent.Create(new
                 {
-                    new { parts = new[] { new { text = prompt } } }
+                    contents = new[]
+                    {
+                new { parts = new[] { new { text = prompt } } }
+            }
+                });
+
+                var response = await _httpClient.SendAsync(request);
+
+                // Sunucu yoğunsa 2 saniye bekleyip tekrar dene (en fazla 3 kere)
+                if (response.StatusCode == HttpStatusCode.ServiceUnavailable && attempt < 3)
+                {
+                    await Task.Delay(2000);
+                    continue;
                 }
-            });
 
-            // 3. Gönder ve bekle
-            var response = await _httpClient.SendAsync(request);
-            response.EnsureSuccessStatusCode();
+                response.EnsureSuccessStatusCode();
 
-            // 4. Cevabın içinden yazıyı al
-            var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+                var json = await response.Content.ReadFromJsonAsync<JsonElement>();
 
-            return json.GetProperty("candidates")[0]
-                .GetProperty("content")
-                .GetProperty("parts")[0]
-                .GetProperty("text")
-                .GetString() ?? "";
+                // Cevap birkaç parça gelebilir, hepsini birleştir
+                var parts = json.GetProperty("candidates")[0]
+                    .GetProperty("content")
+                    .GetProperty("parts")
+                    .EnumerateArray()
+                    .Select(x => x.GetProperty("text").GetString());
+
+                return string.Join("", parts);
+            }
         }
     }
 }
