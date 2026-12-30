@@ -158,13 +158,7 @@ namespace CineVerse.DataAccessLayer.Seed
         }
         private static void SeedCovers(CineverseContext context)
         {
-            var covers = new Dictionary<string, string>
-            {
-                ["Esaretin Bedeli"] = "https://image.tmdb.org/t/p/w1280/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg",
-                ["Kara Şövalye"] = "https://image.tmdb.org/t/p/w1280/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg",
-                ["Başlangıç"] = "https://image.tmdb.org/t/p/w1280/s3TBrRGB1iav7gFOCNx3H31MoES.jpg",
-                ["Yıldızlararası"] = "https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
-            };
+            var covers = MediaSeedData.GetCovers();
 
             foreach (var cover in covers)
             {
@@ -198,14 +192,7 @@ namespace CineVerse.DataAccessLayer.Seed
 
         private static void SeedTrailers(CineverseContext context)
         {
-            var trailers = new Dictionary<string, string>
-            {
-                ["Başlangıç"] = "https://www.youtube.com/watch?v=YoHD9XEInc0",
-                ["Yıldızlararası"] = "https://www.youtube.com/watch?v=zSWdZVtXT7E",
-                ["Kara Şövalye"] = "https://www.youtube.com/watch?v=EXeTwQWrcwY",
-                ["Esaretin Bedeli"] = "https://www.youtube.com/watch?v=PLl99DlL6b4",
-                ["Matrix"] = "https://www.youtube.com/watch?v=vKQi3bBA1y8"
-            };
+            var trailers = MediaSeedData.GetTrailers();
 
             foreach (var trailer in trailers)
             {
