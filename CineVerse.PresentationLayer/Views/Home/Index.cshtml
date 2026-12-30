@@ -6,6 +6,13 @@
 @await Component.InvokeAsync("_HomeHeroComponentPartial")
 
 @await Component.InvokeAsync("_HomeTrendingComponentPartial")
+
+<section class="content-section" id="ai">
+    <div class="cv-container">
+        <partial name="_AiPanel" model="@("")" />
+    </div>
+</section>
+
 @await Component.InvokeAsync("_HomeGenresComponentPartial")
 @await Component.InvokeAsync("_HomeLatestComponentPartial")
 @await Component.InvokeAsync("_HomeTopRatedComponentPartial")

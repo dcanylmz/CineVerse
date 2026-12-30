@@ -1,4 +1,5 @@
 ﻿using CineVerse.BusinessLayer.Abstract;
+using CineVerse.PresentationLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
@@ -15,21 +16,28 @@ namespace CineVerse.PresentationLayer.Controllers
 
         public async Task<IActionResult> Index(string? prompt)
         {
-            if (string.IsNullOrEmpty(prompt))
+            var model = new AiViewModel { Prompt = prompt };
+
+            if (string.IsNullOrWhiteSpace(prompt))
             {
-                return Content("Adresin sonuna ?prompt=Merhaba yaz.");
+                return View(model);
             }
 
             try
             {
-                var recommendations = await _recommendationService.TRecommendAsync(prompt);
-                var lines = recommendations.Select(x => $"{x.Movie!.MovieTitle} → {x.Reason}");
-                return Content(string.Join("\n", lines));
+                model.Recommendations = await _recommendationService.TRecommendAsync(prompt);
+
+                if (!model.Recommendations.Any())
+                {
+                    model.Message = "Bu isteğe uygun film bulamadım. Başka bir şekilde sormayı dene.";
+                }
             }
             catch (Exception ex) when (ex is HttpRequestException or JsonException)
             {
-                return Content("Asistan şu an cevap veremiyor, lütfen biraz sonra tekrar dene.");
+                model.Message = "Asistan şu an cevap veremiyor, lütfen biraz sonra tekrar dene.";
             }
+
+            return View(model);
         }
     }
 }
