@@ -8,7 +8,7 @@
             {
                 <article class="hero-slide">
                     <div class="hero-slide__media">
-                        <img src="@movie.MovieCoverImageUrl" alt="@L["{0} kapak görseli", movie.MovieTitle]">
+                        <img src="@movie.MovieCoverImageUrl" alt="@L["{0} kapak görseli", movie.DisplayTitle()]">
                     </div>
                     <div class="hero-slide__overlay hero-slide__overlay--h"></div>
                     <div class="hero-slide__overlay hero-slide__overlay--v"></div>
@@ -18,7 +18,7 @@
                                 <span class="cv-badge cv-badge--accent"><i class="bi bi-fire"></i>@L["Öne Çıkan"]</span>
                                 <span class="cv-badge cv-badge--outline">@movie.MovieQuality</span>
                             </div>
-                            <h1 class="hero-title">@movie.MovieTitle</h1>
+                            <h1 class="hero-title">@movie.DisplayTitle()</h1>
                             <div class="meta-list hero-meta">
                                 <span class="imdb"><span class="imdb__logo">IMDb</span>@movie.MovieImdbRating.ToString("0.0")</span>
                                 <span class="meta-dot">@movie.MovieReleaseDate.Year</span>
@@ -26,7 +26,7 @@
                                 <span class="meta-dot">@L["{0} dk", movie.MovieDuration]</span>
                                 <span class="age-rating">@movie.MovieAgeRating</span>
                             </div>
-                            <p class="hero-desc">@movie.MovieDescription</p>
+                            <p class="hero-desc">@movie.DisplayDescription()</p>
                             <div class="hero-actions">
                                 <a class="btn-cv btn-cv--primary" href="/Movie/MovieDetail/@movie.MovieId"><i class="bi bi-info-circle"></i>@L["Detayları Gör"]</a>
                             </div>

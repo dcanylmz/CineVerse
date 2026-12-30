@@ -18,9 +18,9 @@
             {
                 <div class="col-md-6">
                     <a class="ai-result h-100" asp-controller="Movie" asp-action="MovieDetail" asp-route-id="@item.MovieId">
-                        <img src="@item.Movie!.MoviePosterUrl" alt="@L["{0} afişi", item.Movie.MovieTitle]">
+                        <img src="@item.Movie!.MoviePosterUrl" alt="@L["{0} afişi", item.Movie.DisplayTitle()]">
                         <div>
-                            <h3 class="ai-result__title">@item.Movie.MovieTitle</h3>
+                            <h3 class="ai-result__title">@item.Movie.DisplayTitle()</h3>
                             <p class="ai-result__meta mb-1">@item.Movie.MovieReleaseDate.Year · @L[item.Movie.Genre?.GenreTitle ?? ""] · @L["{0} dk", item.Movie.MovieDuration] · IMDb @item.Movie.MovieImdbRating.ToString("0.0")</p>
                             <p class="small mb-0">@item.Reason</p>
                         </div>

@@ -12,6 +12,7 @@ namespace CineVerse.DataAccessLayer.Seed
             SeedMovies(context);
             SeedCovers(context);
             SeedTrailers(context);
+            SeedDescriptions(context);
             SeedCast(context);
             SeedUsers(context);
             SeedReviews(context);
@@ -177,6 +178,24 @@ namespace CineVerse.DataAccessLayer.Seed
 
             context.SaveChanges();
         }
+        // Filmlerin İngilizce açıklamaları; sadece boş olanlar doldurulur
+        private static void SeedDescriptions(CineverseContext context)
+        {
+            var descriptions = DescriptionSeedData.GetDescriptions();
+
+            foreach (var description in descriptions)
+            {
+                var movie = context.Movies.FirstOrDefault(x => x.MovieTitle == description.Key);
+
+                if (movie != null && string.IsNullOrEmpty(movie.MovieDescriptionEn))
+                {
+                    movie.MovieDescriptionEn = description.Value;
+                }
+            }
+
+            context.SaveChanges();
+        }
+
         private static void SeedTrailers(CineverseContext context)
         {
             var trailers = new Dictionary<string, string>

@@ -1,13 +1,13 @@
 ﻿@model CineVerse.EntityLayer.Entities.Movie
 
 <article class="poster-card">
-    <div class="poster-card__media" data-fallback-title="@Model.MovieTitle">
-        <img src="@Model.MoviePosterUrl" alt="@L["{0} afişi", Model.MovieTitle]" loading="lazy">
-        <a class="poster-card__link" href="/Movie/MovieDetail/@Model.MovieId" aria-label="@L["{0} detayı", Model.MovieTitle]"></a>
+    <div class="poster-card__media" data-fallback-title="@Model.DisplayTitle()">
+        <img src="@Model.MoviePosterUrl" alt="@L["{0} afişi", Model.DisplayTitle()]" loading="lazy">
+        <a class="poster-card__link" href="/Movie/MovieDetail/@Model.MovieId" aria-label="@L["{0} detayı", Model.DisplayTitle()]"></a>
         <div class="poster-card__badges"><span class="cv-badge cv-badge--quality">@Model.MovieQuality</span></div>
     </div>
     <div class="poster-card__body">
-        <h3 class="poster-card__title"><a href="/Movie/MovieDetail/@Model.MovieId">@Model.MovieTitle</a></h3>
+        <h3 class="poster-card__title"><a href="/Movie/MovieDetail/@Model.MovieId">@Model.DisplayTitle()</a></h3>
         <div class="poster-card__meta">
             <span>@Model.MovieReleaseDate.Year</span>
             <span class="imdb meta-dot"><i class="bi bi-star-fill rating-star"></i>@Model.MovieImdbRating.ToString("0.0")</span>
