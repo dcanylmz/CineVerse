@@ -35,6 +35,9 @@ namespace CineVerse.BusinessLayer.Containers
             services.AddScoped<IAppUserDal, EfAppUserDal>();
             services.AddScoped<IAppUserService, AppUserManager>();
 
+            services.AddScoped<IDashboardDal, EfDashboardDal>();
+            services.AddScoped<IDashboardService, DashboardManager>();
+
             services.AddScoped<IValidator<Genre>, CategoryValidator>();
             services.AddScoped<IValidator<Movie>, MovieValidator>();
             services.AddScoped<IValidator<Actor>, ActorValidator>();

@@ -1,0 +1,47 @@
+﻿@model CineVerse.EntityLayer.Dashboard.DashboardStats
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<main class="admin-content" id="adminContent">
+    <section class="page-header">
+        <div>
+            <h1>Dashboard</h1>
+            <p>CineVerse'in genel durumu</p>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <article class="ad-card stat-card">
+            <span class="stat-card__icon tone-accent"><i class="bi bi-film"></i></span>
+            <div class="stat-card__body">
+                <span class="stat-card__label">Toplam Film</span>
+                <div class="stat-card__value"><span>@Model.MovieCount</span></div>
+            </div>
+        </article>
+
+        <article class="ad-card stat-card">
+            <span class="stat-card__icon tone-info"><i class="bi bi-tags"></i></span>
+            <div class="stat-card__body">
+                <span class="stat-card__label">Kategori</span>
+                <div class="stat-card__value"><span>@Model.GenreCount</span></div>
+            </div>
+        </article>
+
+        <article class="ad-card stat-card">
+            <span class="stat-card__icon tone-success"><i class="bi bi-chat-square-quote"></i></span>
+            <div class="stat-card__body">
+                <span class="stat-card__label">Yorum</span>
+                <div class="stat-card__value"><span>@Model.ReviewCount</span></div>
+            </div>
+        </article>
+
+        <article class="ad-card stat-card">
+            <span class="stat-card__icon tone-warning"><i class="bi bi-hourglass-split"></i></span>
+            <div class="stat-card__body">
+                <span class="stat-card__label">Onay Bekleyen</span>
+                <div class="stat-card__value"><span>@Model.PendingReviewCount</span></div>
+            </div>
+        </article>
+    </section>
+</main>

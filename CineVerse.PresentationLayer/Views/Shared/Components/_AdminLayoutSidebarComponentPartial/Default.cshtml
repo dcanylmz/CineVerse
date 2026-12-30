@@ -16,7 +16,10 @@
         <div class="nav-group">
             <span class="nav-group__label">Overview</span>
             <ul>
-                <li><a class="side-link" href="admin-dashboard.html" data-nav-item="Dashboard"><i class="bi bi-speedometer2"></i><span class="side-link__label">Dashboard</span></a></li>
+                <li>
+                    <a class="side-link @(current == "AdminDashboard" ? "is-active" : "")" asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" data-nav-item="Dashboard"><i class="bi bi-speedometer2"></i><span class="side-link__label">Dashboard</span></a>
+                </li>
+                <li><a class="side-link" data-nav-item="Dashboard"><i class="bi bi-speedometer2"></i><span class="side-link__label">Dashboard</span></a></li>
             </ul>
         </div>
         <div class="nav-group">

@@ -1,0 +1,27 @@
+﻿using CineVerse.DataAccessLayer.Abstract;
+using CineVerse.DataAccessLayer.Context;
+using CineVerse.EntityLayer.Dashboard;
+
+namespace CineVerse.DataAccessLayer.EntityFramework
+{
+    public class EfDashboardDal : IDashboardDal
+    {
+        private readonly CineverseContext _context;
+
+        public EfDashboardDal(CineverseContext context)
+        {
+            _context = context;
+        }
+
+        public DashboardStats GetStats()
+        {
+            return new DashboardStats
+            {
+                MovieCount = _context.Movies.Count(),
+                GenreCount = _context.Genres.Count(),
+                ReviewCount = _context.Reviews.Count(),
+                PendingReviewCount = _context.Reviews.Count(x => !x.ReviewIsApproved)
+            };
+        }
+    }
+}
